@@ -1,0 +1,114 @@
+<div class="error-container">
+  <div class="error-content">
+    <img src="/logo-512.png" class="logo" alt="Digit Talent - Logo" />
+    <h2>Something went wrong</h2>
+    <p>
+      An unexpected error occurred in Digit Talent. Your data is safe. Try reloading the page — if the problem
+      continues, contact us.
+    </p>
+    <a href="/" onclick="window.location.reload(); return false;">Reload</a>
+    <a class="secondary" href="https://www.digit-talent.com">Go Home</a>
+  </div>
+
+  <div class="error-icon">
+    <img src="/500-error.svg" alt="Error" />
+  </div>
+</div>
+
+<style>
+  body {
+    margin: 0;
+  }
+  .error-container {
+    max-width: 964px;
+    margin: auto;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+  }
+
+  :global(.dark) .error-container {
+    background-color: black;
+  }
+
+  .error-content {
+    padding: 0.5rem;
+    width: 100%;
+  }
+
+  .error-content h2 {
+    width: 100%;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .error-content p {
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 1.5rem 0;
+    color: rgb(75, 85, 99);
+  }
+
+  :global(.dark) .error-content p {
+    color: white;
+  }
+
+  .error-content .logo {
+    width: 5rem;
+  }
+
+  .error-content a {
+    background-color: #f26a21;
+    padding: 0.75rem 2.25rem;
+    border-radius: 9999px;
+    color: white;
+    margin-top: 0.75rem;
+    margin-right: 0.5rem;
+    transition: all 0.2s;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .error-content a:hover {
+    filter: brightness(1.05);
+    text-decoration: none;
+  }
+
+  .error-content a.secondary {
+    background-color: #0a2540;
+  }
+
+  .error-icon {
+    width: 18rem;
+  }
+
+  @media (min-width: 768px) {
+    .error-container {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    .error-content {
+      width: 50%;
+      padding: 0;
+    }
+
+    .error-content h2 {
+      font-size: 1.875rem;
+    }
+
+    .error-content p {
+      font-size: 1.125rem;
+    }
+
+    .error-icon {
+      width: 24rem;
+    }
+  }
+</style>
