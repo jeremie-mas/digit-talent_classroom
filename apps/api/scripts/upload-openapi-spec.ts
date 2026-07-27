@@ -83,12 +83,12 @@ function filterPublicApiSpec(spec: Record<string, unknown>) {
 
   const tags = Array.isArray(spec.tags)
     ? spec.tags.filter((tag) => {
-        if (!tag || typeof tag !== 'object' || !('name' in tag)) {
-          return false;
-        }
+      if (!tag || typeof tag !== 'object' || !('name' in tag)) {
+        return false;
+      }
 
-        return typeof tag.name === 'string' && tag.name.startsWith('Public API');
-      })
+      return typeof tag.name === 'string' && tag.name.startsWith('Public API');
+    })
     : undefined;
 
   return enrichPublicApiOpenApiSpec({
@@ -130,17 +130,17 @@ class OpenAPISpecGenerator {
       const spec = await generateSpecs(app, {
         documentation: {
           info: {
-            title: 'ClassroomIO API',
+            title: 'digit-talent API',
             version: '1.0.0',
-            description: 'Manage your organization on classroomio via the API',
+            description: 'Manage your organization on digit-talent via the API',
             contact: {
-              name: 'ClassroomIO',
-              url: 'https://classroomio.com'
+              name: 'digit-talent',
+              url: 'https://digit-talent.com'
             }
           },
           servers: [
             {
-              url: 'https://api.classroomio.com',
+              url: 'https://api.digit-talent.com',
               description: 'Production environment'
             },
             {

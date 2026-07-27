@@ -1,4 +1,4 @@
-# ClassroomIO Backend
+# digit-talent Backend
 
 ## Supported Features
 

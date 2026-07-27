@@ -1,6 +1,6 @@
-# Publishing ClassroomIO Docker Images to Docker Hub
+# Publishing digit-talent Docker Images to Docker Hub
 
-This guide explains how to publish the ClassroomIO API and Dashboard Docker images to Docker Hub.
+This guide explains how to publish the digit-talent API and Dashboard Docker images to Docker Hub.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ docker login
 Use the provided script to build and push both images:
 
 ```bash
-# Default (uses 'classroomio' as username and 'latest' as version)
+# Default (uses 'digit-talent' as username and 'latest' as version)
 ./docker/docker-push.sh
 
 # Custom username
@@ -32,14 +32,14 @@ DOCKERHUB_USERNAME=your-username ./docker/docker-push.sh
 VERSION=v0.1.0 ./docker/docker-push.sh
 
 # Both custom username and version
-DOCKERHUB_USERNAME=classroomio VERSION=v0.1.0 ./docker/docker-push.sh
+DOCKERHUB_USERNAME=digit-talent VERSION=v0.1.0 ./docker/docker-push.sh
 ```
 
 ### Step 3: Verify Images
 
 Check your Docker Hub repository at:
-- https://hub.docker.com/r/classroomio/api
-- https://hub.docker.com/r/classroomio/dashboard
+- https://hub.docker.com/r/digit-talent/api
+- https://hub.docker.com/r/digit-talent/dashboard
 
 ## Method 2: GitHub Actions (Automated)
 
@@ -83,15 +83,15 @@ git push origin v0.1.0
 ### Build API Image
 
 ```bash
-docker build -f docker/Dockerfile.api -t classroomio/api:latest .
-docker push classroomio/api:latest
+docker build -f docker/Dockerfile.api -t digit-talent/api:latest .
+docker push digit-talent/api:latest
 ```
 
 ### Build Dashboard Image
 
 ```bash
-docker build -f docker/Dockerfile.dashboard -t classroomio/dashboard:latest .
-docker push classroomio/dashboard:latest
+docker build -f docker/Dockerfile.dashboard -t digit-talent/dashboard:latest .
+docker push digit-talent/dashboard:latest
 ```
 
 ## Using Published Images
@@ -99,8 +99,8 @@ docker push classroomio/dashboard:latest
 ### Pull Images
 
 ```bash
-docker pull classroomio/api:latest
-docker pull classroomio/dashboard:latest
+docker pull digit-talent/api:latest
+docker pull digit-talent/dashboard:latest
 ```
 
 ### Deploy with Compose
@@ -181,7 +181,7 @@ docker image prune -a
 3. **Enable 2FA** on your Docker Hub account
 4. **Scan images** for vulnerabilities:
    ```bash
-   docker scan classroomio/api:latest
+   docker scan digit-talent/api:latest
    ```
 5. **Use specific version tags** in production, not `latest`
 

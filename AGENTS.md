@@ -146,9 +146,9 @@ pnpm --filter @cio/api build
 ### Step 7: Frontend Types & API Class
 ```typescript
 // apps/dashboard/src/lib/features/account/utils/types.ts
-import { classroomio } from '$lib/utils/services/api';
+import { digit-talent } from '$lib/utils/services/api';
 
-export type UpdateProfileRequest = typeof classroomio.account.user.$put;
+export type UpdateProfileRequest = typeof digit-talent.account.user.$put;
 ```
 
 ```typescript
@@ -163,7 +163,7 @@ class AccountApi extends BaseApiWithErrors {
       return;
     }
     await this.execute<UpdateProfileRequest>({
-      requestFn: () => classroomio.account.user.$put({ json: result.data }),
+      requestFn: () => digit-talent.account.user.$put({ json: result.data }),
       logContext: 'updating profile',
       onSuccess: () => {
         snackbar.success('Profile updated');
@@ -184,13 +184,13 @@ Define all request and response-related types in the feature’s `utils/types.ts
 
 ```typescript
 // apps/dashboard/src/lib/features/org/utils/types.ts
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetTeamRequest = typeof classroomio.organization.team.$get;
-export type CreateOrgRequest = typeof classroomio.organization.$post;
-export type UpdateOrgRequest = typeof classroomio.organization.$put;
+export type GetTeamRequest = typeof digit-talent.organization.team.$get;
+export type CreateOrgRequest = typeof digit-talent.organization.$post;
+export type UpdateOrgRequest = typeof digit-talent.organization.$put;
 
-export type DeleteTeamRequest = (typeof classroomio.organization)['team'][':memberId']['$delete'];
+export type DeleteTeamRequest = (typeof digit-talent.organization)['team'][':memberId']['$delete'];
 
 export type GetTeamSuccess = Extract<InferResponseType<GetTeamRequest>, { success: true }>;
 export type OrganizationTeamMembers = GetTeamSuccess['data'];
@@ -203,7 +203,7 @@ export type OrganizationTeamMembers = GetTeamSuccess['data'];
 **Never define types in `.svelte.ts` files.** Put them in `{domain}/utils/types.ts` and infer from API return types.
 
 Pattern:
-1. Define request type: `typeof classroomio.{route}.$method`
+1. Define request type: `typeof digit-talent.{route}.$method`
 2. Infer response type: `InferResponseType<RequestType>`
 3. Extract success response: `Extract<ResponseType, { success: true }>`
 4. Extract data type: `SuccessType['data']`
@@ -404,18 +404,18 @@ Use `.server.ts` files for server-side code to isolate API keys.
 
 Every transactional email in `packages/email/src/emails` is one of two kinds — decide deliberately, because it changes the branding, the schema, and the `from` address.
 
-- **System emails** — ClassroomIO (the platform) addressing a user/account owner/admin about their *ClassroomIO account*: auth (verify/reset password), billing, **plan limits & usage**, license, workspace. These are **ClassroomIO-branded**:
+- **System emails** — digit-talent (the platform) addressing a user/account owner/admin about their *digit-talent account*: auth (verify/reset password), billing, **plan limits & usage**, license, workspace. These are **digit-talent-branded**:
   - No `branding` field in the schema.
-  - Render with `getDefaultTemplate(content)` (no branding arg) — falls back to the ClassroomIO logo + default button color.
+  - Render with `getDefaultTemplate(content)` (no branding arg) — falls back to the digit-talent logo + default button color.
   - Send from the default `EMAIL_FROM`; do **not** override `from` with the org name.
   - Examples: `welcome`, `forgot-password`, `on-password-reset`, `studentLimitReached`.
 - **Org-branded emails** — an *organization* addressing its own members (students/tutors): course invites, welcome/completion, newsfeed, cohort, session reminders. These carry the org's identity:
   - Add a `branding: ZEmailBranding` field.
   - Render with `getDefaultTemplate(content, fields.branding)`.
-  - Callers build branding via `buildEmailBranding({ name, avatarUrl, theme })` and send with `from: buildEmailFromName('<Org> (via ClassroomIO.com)')`.
+  - Callers build branding via `buildEmailBranding({ name, avatarUrl, theme })` and send with `from: buildEmailFromName('<Org> (via digit-talent.com)')`.
   - Examples: `teacherStudentJoined`, `studentCourseWelcome`, `studentCourseInvite`, `verifyEmail` (org-scoped signup).
 
-Rule of thumb: if the recipient is being addressed **as a ClassroomIO customer** (account/billing/limits), it's a system email → ClassroomIO branding. If they're addressed **as a member of a specific org**, it's org-branded.
+Rule of thumb: if the recipient is being addressed **as a digit-talent customer** (account/billing/limits), it's a system email → digit-talent branding. If they're addressed **as a member of a specific org**, it's org-branded.
 
 ## Best Practices Summary
 
@@ -551,7 +551,7 @@ A single flag, `PUBLIC_IS_SELFHOSTED`, switches the whole product between **self
 
 - **Self-hosted (`PUBLIC_IS_SELFHOSTED=true`)** — the README contributor default:
   - Single organization, single domain: creating a 2nd org is blocked (`onboarding.ts`), the "add org" UI is hidden, and the org is auto-assigned a `selfhosted` `ENTERPRISE` plan.
-  - Enterprise features `sso`, `token-auth`, `no-tracking` are gated behind `LICENSE_KEY`, verified against the external `https://enterprise-api.classroomio.dev`. Without a key, `requireLicense` returns 403.
+  - Enterprise features `sso`, `token-auth`, `no-tracking` are gated behind `LICENSE_KEY`, verified against the external `https://enterprise-api.digit-talent.dev`. Without a key, `requireLicense` returns 403.
   - Polar billing and PostHog/Umami analytics are off.
 - **Cloud (`PUBLIC_IS_SELFHOSTED` unset or `false`)**:
   - Multi-tenant: multiple orgs per user, "add org" shown; org is resolved from the **subdomain** (`acme.<PRIVATE_APP_HOST>`) or a custom domain. Locally there are no subdomains, so an org public site is simulated with the `?org=<siteName>` query param (sets the `_orgSiteName` cookie — see `layout-setup.ts`).

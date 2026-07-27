@@ -1,16 +1,16 @@
 ---
 title: Docker
-description: Self-host ClassroomIO with Docker — pull pre-built images (recommended) or build from source.
+description: Self-host digit-talent with Docker — pull pre-built images (recommended) or build from source.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Docker is one way to self-host ClassroomIO. There are two paths:
+Docker is one way to self-host digit-talent. There are two paths:
 
-- **Run from pre-built images (recommended)** — pull the published `classroomio/{api,dashboard,jobs}` images. You only need one compose file and a `.env`; no repository clone and no heavy local build.
+- **Run from pre-built images (recommended)** — pull the published `digit-talent/{api,dashboard,jobs}` images. You only need one compose file and a `.env`; no repository clone and no heavy local build.
 - **Build from source** — clone the repo and build the images yourself (needs ~8 GB RAM for the dashboard build).
 
-![Selfhost ClassroomIO](/selfhost-classroomio.webp)
+![Selfhost digit-talent](/selfhost-digit-talent.webp)
 
 ## Run from Pre-built Images (recommended)
 
@@ -23,8 +23,8 @@ Docker is one way to self-host ClassroomIO. There are two paths:
 1. Download the pull-based compose file and an env template:
 
 ```zsh title="Terminal"
-curl -O https://raw.githubusercontent.com/classroomio/classroomio/main/docker-compose.images.yaml
-curl -o .env https://raw.githubusercontent.com/classroomio/classroomio/main/.env.example
+curl -O https://raw.githubusercontent.com/digit-talent/digit-talent/main/docker-compose.images.yaml
+curl -o .env https://raw.githubusercontent.com/digit-talent/digit-talent/main/.env.example
 ```
 
 2. Edit `.env`. At minimum set `CIO_VERSION` (pin a release), `DASHBOARD_ORIGIN`, the auth secrets, and SMTP:
@@ -83,8 +83,8 @@ Use this if you want to build the images locally (e.g. to run code changes).
 1. Clone the repository:
 
 ```zsh title="Terminal"
-git clone https://github.com/classroomio/classroomio.git
-cd classroomio
+git clone https://github.com/digit-talent/digit-talent.git
+cd digit-talent
 ```
 
 2. Copy the env template and edit it:
@@ -104,13 +104,13 @@ Open `.env` and set `DASHBOARD_ORIGIN` for your domain. For local development th
 The script builds and starts Postgres, Redis, MinIO (object storage), the API, the dashboard, and the background **jobs** worker.
 
 <Callout title="Default is pull, not build">
-  Run without `--build` and the script **pulls** the published `classroomio/*` images at the
+  Run without `--build` and the script **pulls** the published `digit-talent/*` images at the
   `CIO_VERSION` in your `.env` instead of building locally — that's the faster default path.
 </Callout>
 
 ## Upgrading to a New Version
 
-ClassroomIO publishes versioned images. `CIO_VERSION` controls which tag you run:
+digit-talent publishes versioned images. `CIO_VERSION` controls which tag you run:
 
 - Pin an exact release (e.g. `1.0.0`) in production so a merge to `main` never restarts you onto changed images unattended.
 - `latest` = the freshest `main` build — it moves on every merge (rolling; may include unreleased code). Version tags (`1.0.0`, `1.0`, `1`) are the immutable, pinned releases.
@@ -134,7 +134,7 @@ docker compose -f docker-compose.images.yaml --env-file .env --profile minio up 
 
 ## One `.env`, One Command
 
-Docker self-hosting uses a single root `.env` file. Every `docker compose` command reads it via `--env-file .env` — you never need separate env files per service. See [`.env.example`](https://github.com/classroomio/classroomio/blob/main/.env.example) for the full template.
+Docker self-hosting uses a single root `.env` file. Every `docker compose` command reads it via `--env-file .env` — you never need separate env files per service. See [`.env.example`](https://github.com/digit-talent/digit-talent/blob/main/.env.example) for the full template.
 
 ## Environment Variables
 
@@ -142,7 +142,7 @@ Docker self-hosting uses a single root `.env` file. Every `docker compose` comma
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `POSTGRES_DB` | Database name | `classroomio` |
+| `POSTGRES_DB` | Database name | `digit-talent` |
 | `POSTGRES_USER` | Database user | `postgres` |
 | `POSTGRES_PASSWORD` | Database password | `postgres` |
 | `BETTER_AUTH_SECRET` | Auth session signing secret (required — stack won't start if empty) | — |
@@ -226,7 +226,7 @@ Set these in the root `.env` to raise or lower upload caps (values are in **mega
 
 <Callout type="warn" title="Reverse proxy limits">
   If you raise these values, also increase your reverse proxy body-size limit (e.g. nginx
-  `client_max_body_size`) so large uploads are not rejected before they reach ClassroomIO.
+  `client_max_body_size`) so large uploads are not rejected before they reach digit-talent.
 </Callout>
 
 ## Common Commands
@@ -242,7 +242,7 @@ Set these in the root `.env` to raise or lower upload caps (values are in **mega
 ./run-docker-full-stack.sh --no-minio
 ```
 
-See [docker/docs/SELF_HOST.md](https://github.com/classroomio/classroomio/blob/main/docker/docs/SELF_HOST.md) for the full Docker reference including troubleshooting.
+See [docker/docs/SELF_HOST.md](https://github.com/digit-talent/digit-talent/blob/main/docker/docs/SELF_HOST.md) for the full Docker reference including troubleshooting.
 
 ## Troubleshooting: "No space left on device"
 

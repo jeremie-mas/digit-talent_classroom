@@ -2,10 +2,9 @@
   "pages": [
     "---Introduction---",
     "home",
-    "what-is-classroomio",
+    "what-is-digit-talent",
     "terminology",
     "quickstart",
-
     "---Core Features---",
     "course",
     "cohorts",
@@ -17,10 +16,8 @@
     "organization",
     "student-dashboard",
     "enterprise-sso",
-
     "---Get started---",
     "create-first-course",
-
     "---Build a course---",
     "course-types",
     "create-exercise",
@@ -28,30 +25,24 @@
     "course-progression",
     "use-math-in-editor",
     "certificates",
-
     "---Live classes---",
     "live-class",
     "take-attendance",
-
     "---Enrollment & students---",
     "course-enrollment",
     "welcome-email",
     "invite-students",
-
     "---Publish your academy---",
     "course-landingpage",
     "org-landing-page",
     "academy-sharing-and-branding",
     "custom-domain",
-
     "---Organization & team---",
     "customize-organization",
     "invite-team-member",
     "roles-and-permissions",
-
     "---Contributor guides---",
     "contributor-guides",
-
     "---Self Hosting---",
     "self-hosted"
   ]

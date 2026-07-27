@@ -21,8 +21,8 @@ var __awaiter =
       return value instanceof P
         ? value
         : new P(function (resolve) {
-            resolve(value);
-          });
+          resolve(value);
+        });
     }
     return new (P || (P = Promise))(function (resolve, reject) {
       function fulfilled(value) {
@@ -49,14 +49,14 @@ var __generator =
   (this && this.__generator) ||
   function (thisArg, body) {
     var _ = {
-        label: 0,
-        sent: function () {
-          if (t[0] & 1) throw t[1];
-          return t[1];
-        },
-        trys: [],
-        ops: []
+      label: 0,
+      sent: function () {
+        if (t[0] & 1) throw t[1];
+        return t[1];
       },
+      trys: [],
+      ops: []
+    },
       f,
       y,
       t,
@@ -66,9 +66,9 @@ var __generator =
       (g['throw'] = verb(1)),
       (g['return'] = verb(2)),
       typeof Symbol === 'function' &&
-        (g[Symbol.iterator] = function () {
-          return this;
-        }),
+      (g[Symbol.iterator] = function () {
+        return this;
+      }),
       g
     );
     function verb(n) {
@@ -82,7 +82,7 @@ var __generator =
         try {
           if (
             ((f = 1),
-            y &&
+              y &&
               (t = op[0] & 2 ? y['return'] : op[0] ? y['throw'] || ((t = y['return']) && t.call(y), 0) : y.next) &&
               !(t = t.call(y, op[1])).done)
           )
@@ -159,18 +159,18 @@ function filterPublicApiSpec(spec) {
   );
   var tags = Array.isArray(spec.tags)
     ? spec.tags.filter(function (tag) {
-        if (!tag || typeof tag !== 'object' || !('name' in tag)) {
-          return false;
-        }
-        return typeof tag.name === 'string' && tag.name.startsWith('Public API');
-      })
+      if (!tag || typeof tag !== 'object' || !('name' in tag)) {
+        return false;
+      }
+      return typeof tag.name === 'string' && tag.name.startsWith('Public API');
+    })
     : undefined;
   return __assign(__assign({}, spec), {
     openapi: (_b = spec.openapi) !== null && _b !== void 0 ? _b : '3.1.0',
     info: {
-      title: 'ClassroomIO Public API',
+      title: 'digit-talent Public API',
       version: '1.0.0',
-      description: 'Public API for managing organizations, audience members, and courses in ClassroomIO.'
+      description: 'Public API for managing organizations, audience members, and courses in digit-talent.'
     },
     paths: publicApiPaths,
     tags: tags
@@ -209,17 +209,17 @@ var OpenAPISpecGenerator = /** @class */ (function () {
               (0, hono_openapi_1.generateSpecs)(app_1.app, {
                 documentation: {
                   info: {
-                    title: 'ClassroomIO API',
+                    title: 'digit-talent API',
                     version: '1.0.0',
-                    description: 'Manage your organization on classroomio via the API',
+                    description: 'Manage your organization on digit-talent via the API',
                     contact: {
-                      name: 'ClassroomIO',
-                      url: 'https://classroomio.com'
+                      name: 'digit-talent',
+                      url: 'https://digit-talent.com'
                     }
                   },
                   servers: [
                     {
-                      url: 'https://api.classroomio.com',
+                      url: 'https://api.digit-talent.com',
                       description: 'Production environment'
                     },
                     {

@@ -1,10 +1,10 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetOrgAiTutorRequest = (typeof classroomio.organization)['ai-tutor']['$get'];
-export type UpdateOrgAiTutorRequest = (typeof classroomio.organization)['ai-tutor']['$put'];
+export type GetOrgAiTutorRequest = (typeof digit-talent.organization)['ai-tutor']['$get'];
+export type UpdateOrgAiTutorRequest = (typeof digit-talent.organization)['ai-tutor']['$put'];
 
-export type GetCourseAiTutorRequest = (typeof classroomio.course)[':courseId']['ai-tutor']['$get'];
-export type UpdateCourseAiTutorRequest = (typeof classroomio.course)[':courseId']['ai-tutor']['$put'];
+export type GetCourseAiTutorRequest = (typeof digit-talent.course)[':courseId']['ai-tutor']['$get'];
+export type UpdateCourseAiTutorRequest = (typeof digit-talent.course)[':courseId']['ai-tutor']['$put'];
 
 export type GetOrgAiTutorSuccess = Extract<InferResponseType<GetOrgAiTutorRequest>, { success: true }>;
 export type OrgAiTutorSettings = GetOrgAiTutorSuccess['data'];
@@ -13,9 +13,9 @@ export type GetCourseAiTutorSuccess = Extract<InferResponseType<GetCourseAiTutor
 export type CourseAiTutorView = GetCourseAiTutorSuccess['data'];
 export type CourseAiTutorOverride = CourseAiTutorView['override'];
 
-export type GetTutorLeaderboardRequest = (typeof classroomio.agent)['tutor-usage']['leaderboard']['$get'];
-export type GetTutorSummaryRequest = (typeof classroomio.agent)['tutor-usage']['summary']['$get'];
-export type GetTutorLearnerDetailRequest = (typeof classroomio.agent)['tutor-usage'][':userId']['$get'];
+export type GetTutorLeaderboardRequest = (typeof digit-talent.agent)['tutor-usage']['leaderboard']['$get'];
+export type GetTutorSummaryRequest = (typeof digit-talent.agent)['tutor-usage']['summary']['$get'];
+export type GetTutorLearnerDetailRequest = (typeof digit-talent.agent)['tutor-usage'][':userId']['$get'];
 
 export type TutorLeaderboardSuccess = Extract<InferResponseType<GetTutorLeaderboardRequest>, { success: true }>;
 export type TutorLeaderboardData = TutorLeaderboardSuccess['data'];

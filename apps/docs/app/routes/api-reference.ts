@@ -17,7 +17,7 @@ export async function loader() {
   return new Response(
     getHtmlDocument({
       content: JSON.stringify(spec),
-      pageTitle: 'ClassroomIO Public API Reference',
+      pageTitle: 'digit-talent Public API Reference',
       theme: 'none',
       authentication: {
         preferredSecurityScheme: PUBLIC_API_BEARER_SCHEME

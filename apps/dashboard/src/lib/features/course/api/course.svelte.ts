@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
 
 import type {
   Course,
@@ -207,7 +207,7 @@ export class CourseApi extends BaseApiWithErrors {
   async get(courseId: string) {
     await this.execute<GetCourseRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].$get({
+        digit - talent.course[':courseId'].$get({
           param: { courseId },
           query: {}
         }),
@@ -299,7 +299,7 @@ export class CourseApi extends BaseApiWithErrors {
   async enroll(courseId: string, body: { inviteToken?: string } = {}) {
     return this.execute<EnrollCourseRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].enroll.$post({
+        digit - talent.course[':courseId'].enroll.$post({
           param: { courseId },
           json: body
         }),
@@ -337,7 +337,7 @@ export class CourseApi extends BaseApiWithErrors {
   async getBySlug(slug: string) {
     await this.execute<GetCourseBySlugRequest>({
       requestFn: () =>
-        classroomio.course.slug?.[':slug'].$get({
+        digit - talent.course.slug?.[':slug'].$get({
           param: { slug }
         }),
       logContext: 'fetching course by slug',
@@ -387,7 +387,7 @@ export class CourseApi extends BaseApiWithErrors {
 
     await this.execute<CreateCourseRequest>({
       requestFn: () =>
-        classroomio.course.$post({
+        digit - talent.course.$post({
           json: result.data
         }),
       logContext: 'creating course',
@@ -461,7 +461,7 @@ export class CourseApi extends BaseApiWithErrors {
 
     const response = await this.execute<UpdateCourseRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].$put({
+        digit - talent.course[':courseId'].$put({
           param: { courseId },
           json: result.data
         }),
@@ -519,7 +519,7 @@ export class CourseApi extends BaseApiWithErrors {
   async delete(courseId: string) {
     await this.execute<DeleteCourseRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].$delete({
+        digit - talent.course[':courseId'].$delete({
           param: { courseId }
         }),
       logContext: 'deleting course',
@@ -548,7 +548,7 @@ export class CourseApi extends BaseApiWithErrors {
   async getProgress(courseId: string, profileId: string) {
     return this.execute<GetCourseProgressRequest>({
       requestFn: () =>
-        classroomio.course[':courseId']['progress'].$get({
+        digit - talent.course[':courseId']['progress'].$get({
           param: { courseId },
           query: { profileId }
         }),
@@ -570,7 +570,7 @@ export class CourseApi extends BaseApiWithErrors {
   async getCertificationEvaluation(courseId: string) {
     return this.execute<GetCertificationEvaluationRequest>({
       requestFn: () =>
-        classroomio.course[':courseId']['certification-evaluation'].$get({
+        digit - talent.course[':courseId']['certification-evaluation'].$get({
           param: { courseId }
         }),
       logContext: 'fetching certification evaluation',
@@ -596,7 +596,7 @@ export class CourseApi extends BaseApiWithErrors {
   async getAnalytics(courseId: string) {
     await this.execute<GetCourseAnalyticsRequest>({
       requestFn: () =>
-        classroomio.course[':courseId']['analytics'].$get({
+        digit - talent.course[':courseId']['analytics'].$get({
           param: { courseId }
         }),
       logContext: 'fetching course analytics',
@@ -749,7 +749,7 @@ export class CourseApi extends BaseApiWithErrors {
   async createPaymentRequest(courseId: string, studentEmail: string, studentFullname: string) {
     return this.execute<CreatePaymentRequestRequest>({
       requestFn: () =>
-        classroomio.course[':courseId']['payment-request']['$post']({
+        digit - talent.course[':courseId']['payment-request']['$post']({
           param: { courseId },
           json: {
             studentEmail,

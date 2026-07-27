@@ -1,32 +1,32 @@
 ---
 title: API
-description: Use the ClassroomIO public API to manage audience members and courses with organization-scoped API keys.
+description: Use the digit-talent public API to manage audience members and courses with organization-scoped API keys.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-The ClassroomIO public API is available under:
+The digit-talent public API is available under:
 
 ```text
-https://api.classroomio.com/public-api/v1
+https://api.digit-talent.com/public-api/v1
 ```
 
 Every request must include an organization-scoped API key as a Bearer token.
 
 ## Get an API key
 
-Generate keys in the ClassroomIO dashboard as an **organization admin**.
+Generate keys in the digit-talent dashboard as an **organization admin**.
 
 <Steps>
   <Step>
-    Sign in to [ClassroomIO](https://app.classroomio.com).
+    Sign in to [digit-talent](https://app.digit-talent.com).
   </Step>
   <Step>
     In the org sidebar, open the **Automation** section, then **API**.
   </Step>
   <Step>
-    Or go directly to [`/org/*/api`](https://app.classroomio.com/org/*/api). The `*` picks your current organization automatically.
+    Or go directly to [`/org/*/api`](https://app.digit-talent.com/org/*/api). The `*` picks your current organization automatically.
   </Step>
   <Step>
     Click **Generate API key**, name the key, and copy the secret immediately. Keys are shown only once and look like `cio_api_...`.
@@ -37,7 +37,7 @@ Generate keys in the ClassroomIO dashboard as an **organization admin**.
 </Steps>
 
 <Callout type="warn" title="Paid Access">
-  On ClassroomIO Cloud, API key creation is available on **Early Adopter** and **Enterprise** plans. Self-hosted deployments require **Enterprise**.
+  On digit-talent Cloud, API key creation is available on **Early Adopter** and **Enterprise** plans. Self-hosted deployments require **Enterprise**.
 </Callout>
 
 ## Interactive Reference
@@ -56,7 +56,7 @@ The reference page includes an **Authorize** button. Paste your API key there to
 ### curl example
 
 ```bash
-curl https://api.classroomio.com/public-api/v1/audience \
+curl https://api.digit-talent.com/public-api/v1/audience \
   -H "Authorization: Bearer cio_api_your_key_here"
 ```
 

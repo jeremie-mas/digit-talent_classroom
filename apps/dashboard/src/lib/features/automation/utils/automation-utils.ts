@@ -4,7 +4,7 @@ import { PUBLIC_API_BASE_URL } from '@cio/utils/openapi/public-api';
 const PUBLIC_API_SETUP_SECRET_PLACEHOLDER = '<paste-your-api-key>';
 
 function getServerPath() {
-  return 'npx -y @classroomio/mcp';
+  return 'npx -y @digit-talent/mcp';
 }
 
 export function getPublicApiSetupSecret(secret: string | null) {
@@ -101,10 +101,10 @@ export function getClaudeCodeSnippet(secret: string | null) {
 
   return `claude mcp add-json digit-talent '{
   "command": "npx",
-  "args": ["-y", "@classroomio/mcp"],
+  "args": ["-y", "@digit-talent/mcp"],
   "env": {
-    "CLASSROOMIO_API_URL": "http://localhost:3002",
-    "CLASSROOMIO_API_KEY": "${apiKey}"
+    "digit-talent_API_URL": "http://localhost:3002",
+    "digit-talent_API_KEY": "${apiKey}"
   }
 }'`;
 }
@@ -113,9 +113,9 @@ export function getCodexSnippet(secret: string | null) {
   const apiKey = getAutomationSetupSecret(secret);
 
   return `codex mcp add digit-talent \\
-  --env CLASSROOMIO_API_URL=http://localhost:3002 \\
-  --env CLASSROOMIO_API_KEY=${apiKey} \\
-  -- npx -y @classroomio/mcp`;
+  --env digit-talent_API_URL=http://localhost:3002 \\
+  --env digit-talent_API_KEY=${apiKey} \\
+  -- npx -y @digit-talent/mcp`;
 }
 
 export function getOpenCodeSnippet(secret: string | null) {
@@ -126,11 +126,11 @@ export function getOpenCodeSnippet(secret: string | null) {
   "mcp": {
     "digit-talent": {
       "type": "local",
-      "command": ["npx", "-y", "@classroomio/mcp"],
+      "command": ["npx", "-y", "@digit-talent/mcp"],
       "enabled": true,
       "environment": {
-        "CLASSROOMIO_API_URL": "http://localhost:3002",
-        "CLASSROOMIO_API_KEY": "${apiKey}"
+        "digit-talent_API_URL": "http://localhost:3002",
+        "digit-talent_API_KEY": "${apiKey}"
       }
     }
   }
@@ -144,10 +144,10 @@ export function getCursorSnippet(secret: string | null) {
   "mcpServers": {
     "digit-talent": {
       "command": "npx",
-      "args": ["-y", "@classroomio/mcp"],
+      "args": ["-y", "@digit-talent/mcp"],
       "env": {
-        "CLASSROOMIO_API_URL": "http://localhost:3002",
-        "CLASSROOMIO_API_KEY": "${apiKey}"
+        "digit-talent_API_URL": "http://localhost:3002",
+        "digit-talent_API_KEY": "${apiKey}"
       }
     }
   }

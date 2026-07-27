@@ -32,12 +32,12 @@
       {/if}
     </ul>
     <a
-      href="https://classroomio.com"
+      href="https://digit-talent.com"
       target="_blank"
       rel="noopener noreferrer"
       class="text-minimal flex items-center gap-1 hover:underline dark:text-white"
     >
-      <p class="text-base font-semibold">Built on ClassroomIO</p>
+      <p class="text-base font-semibold">Built on digit-talent</p>
     </a>
   </nav>
 {/if}

@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, classroomio, apiClient, getRequestBaseUrl } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digit-talent, apiClient, getRequestBaseUrl } from '$lib/utils/services/api';
 import { snackbar } from '$features/ui/snackbar/store';
 import { t } from '$lib/utils/functions/translations';
 import type {
@@ -22,9 +22,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   currentRun: AgentRunDetail | null = $state(null);
 
   async fetchStatus(courseId: string) {
-    await this.execute<typeof classroomio.agent.status.$get>({
+    await this.execute < typeof digit - talent.agent.status.$get > ({
       requestFn: () =>
-        classroomio.agent.status.$get({
+        digit - talent.agent.status.$get({
           query: { courseId }
         }),
       logContext: 'fetching agent status',
@@ -35,9 +35,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   }
 
   async listConversations(courseId: string) {
-    await this.execute<typeof classroomio.agent.history.$get>({
+    await this.execute < typeof digit - talent.agent.history.$get > ({
       requestFn: () =>
-        classroomio.agent.history.$get({
+        digit - talent.agent.history.$get({
           query: { courseId }
         }),
       logContext: 'listing conversations',
@@ -48,9 +48,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   }
 
   async loadConversation(conversationId: string) {
-    await this.execute<(typeof classroomio.agent.history)[':conversationId']['$get']>({
+    await this.execute < (typeof digit - talent.agent.history)[':conversationId']['$get'] > ({
       requestFn: () =>
-        classroomio.agent.history[':conversationId'].$get({
+        digit - talent.agent.history[':conversationId'].$get({
           param: { conversationId }
         }),
       logContext: 'loading conversation',
@@ -66,9 +66,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async createConversation(courseId: string, title?: string): Promise<{ id: string } | null> {
     let created: { id: string } | null = null;
 
-    await this.execute<typeof classroomio.agent.history.$post>({
+    await this.execute < typeof digit - talent.agent.history.$post > ({
       requestFn: () =>
-        classroomio.agent.history.$post({
+        digit - talent.agent.history.$post({
           json: { courseId, title }
         }),
       logContext: 'creating conversation',
@@ -87,9 +87,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   }
 
   async saveMessages(conversationId: string, messages: AiAssistantMessage[], title?: string) {
-    await this.execute<(typeof classroomio.agent.history)[':conversationId']['$put']>({
+    await this.execute < (typeof digit - talent.agent.history)[':conversationId']['$put'] > ({
       requestFn: () =>
-        classroomio.agent.history[':conversationId'].$put({
+        digit - talent.agent.history[':conversationId'].$put({
           param: { conversationId },
           json: { messages, title }
         }),
@@ -98,9 +98,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   }
 
   async deleteConversation(conversationId: string) {
-    await this.execute<(typeof classroomio.agent.history)[':conversationId']['$delete']>({
+    await this.execute < (typeof digit - talent.agent.history)[':conversationId']['$delete'] > ({
       requestFn: () =>
-        classroomio.agent.history[':conversationId'].$delete({
+        digit - talent.agent.history[':conversationId'].$delete({
           param: { conversationId }
         }),
       logContext: 'deleting conversation',
@@ -117,9 +117,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async generateCourseMeta(prompt: string): Promise<{ title: string; description: string } | null> {
     let meta: { title: string; description: string } | null = null;
 
-    await this.execute<(typeof classroomio.agent)['generate-course-title']['$post']>({
+    await this.execute < (typeof digit - talent.agent)['generate-course-title']['$post'] > ({
       requestFn: () =>
-        classroomio.agent['generate-course-title'].$post({
+        digit - talent.agent['generate-course-title'].$post({
           json: { prompt }
         }),
       logContext: 'generating course meta',
@@ -187,9 +187,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async generateTitle(conversationId: string, firstMessageText: string): Promise<string | null> {
     let generatedTitle: string | null = null;
 
-    await this.execute<(typeof classroomio.agent.history)[':conversationId']['generate-title']['$post']>({
+    await this.execute < (typeof digit - talent.agent.history)[':conversationId']['generate-title']['$post'] > ({
       requestFn: () =>
-        classroomio.agent.history[':conversationId']['generate-title'].$post({
+        digit - talent.agent.history[':conversationId']['generate-title'].$post({
           param: { conversationId },
           json: { firstMessageText }
         }),
@@ -214,9 +214,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async renameConversation(conversationId: string, title: string): Promise<string | null> {
     let newTitle: string | null = null;
 
-    await this.execute<(typeof classroomio.agent.history)[':conversationId']['$patch']>({
+    await this.execute < (typeof digit - talent.agent.history)[':conversationId']['$patch'] > ({
       requestFn: () =>
-        classroomio.agent.history[':conversationId'].$patch({
+        digit - talent.agent.history[':conversationId'].$patch({
           param: { conversationId },
           json: { title }
         }),
@@ -238,9 +238,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async summarizeConversation(messages: AiAssistantMessage[], courseId: string): Promise<string | null> {
     let summary: string | null = null;
 
-    await this.execute<(typeof classroomio.agent)['summarize']['$post']>({
+    await this.execute < (typeof digit - talent.agent)['summarize']['$post'] > ({
       requestFn: () =>
-        classroomio.agent.summarize.$post({
+        digit - talent.agent.summarize.$post({
           json: { messages, courseId }
         }),
       logContext: 'summarizing conversation',
@@ -257,7 +257,7 @@ class AiAssistantApi extends BaseApiWithErrors {
 
     await this.execute<CompactConversationRequest>({
       requestFn: () =>
-        classroomio.agent.history[':conversationId'].compact.$post({
+        digit - talent.agent.history[':conversationId'].compact.$post({
           param: { conversationId }
         }),
       logContext: 'compacting conversation',
@@ -279,9 +279,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async listRuns(courseId: string): Promise<AgentRunSummary[]> {
     let runs: AgentRunSummary[] = [];
 
-    await this.execute<typeof classroomio.agent.runs.$get>({
+    await this.execute < typeof digit - talent.agent.runs.$get > ({
       requestFn: () =>
-        classroomio.agent.runs.$get({
+        digit - talent.agent.runs.$get({
           query: { courseId }
         }),
       logContext: 'listing agent runs',
@@ -316,9 +316,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   }): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
-    await this.execute<typeof classroomio.agent.runs.$post>({
+    await this.execute < typeof digit - talent.agent.runs.$post > ({
       requestFn: () =>
-        classroomio.agent.runs.$post({
+        digit - talent.agent.runs.$post({
           json: {
             courseId: input.courseId,
             conversationId: input.conversationId,
@@ -341,9 +341,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async loadRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
-    await this.execute<(typeof classroomio.agent.runs)[':runId']['$get']>({
+    await this.execute < (typeof digit - talent.agent.runs)[':runId']['$get'] > ({
       requestFn: () =>
-        classroomio.agent.runs[':runId'].$get({
+        digit - talent.agent.runs[':runId'].$get({
           param: { runId }
         }),
       logContext: 'loading agent run',
@@ -360,9 +360,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async cancelRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
-    await this.execute<(typeof classroomio.agent.runs)[':runId']['cancel']['$post']>({
+    await this.execute < (typeof digit - talent.agent.runs)[':runId']['cancel']['$post'] > ({
       requestFn: () =>
-        classroomio.agent.runs[':runId'].cancel.$post({
+        digit - talent.agent.runs[':runId'].cancel.$post({
           param: { runId }
         }),
       logContext: 'canceling agent run',
@@ -379,9 +379,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async retryRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
-    await this.execute<(typeof classroomio.agent.runs)[':runId']['retry']['$post']>({
+    await this.execute < (typeof digit - talent.agent.runs)[':runId']['retry']['$post'] > ({
       requestFn: () =>
-        classroomio.agent.runs[':runId'].retry.$post({
+        digit - talent.agent.runs[':runId'].retry.$post({
           param: { runId }
         }),
       logContext: 'retrying agent run',
@@ -398,9 +398,9 @@ class AiAssistantApi extends BaseApiWithErrors {
   async resumeRun(runId: string): Promise<AgentRunDetail | null> {
     let runDetail: AgentRunDetail | null = null;
 
-    await this.execute<(typeof classroomio.agent.runs)[':runId']['resume']['$post']>({
+    await this.execute < (typeof digit - talent.agent.runs)[':runId']['resume']['$post'] > ({
       requestFn: () =>
-        classroomio.agent.runs[':runId'].resume.$post({
+        digit - talent.agent.runs[':runId'].resume.$post({
           param: { runId }
         }),
       logContext: 'resuming agent run',

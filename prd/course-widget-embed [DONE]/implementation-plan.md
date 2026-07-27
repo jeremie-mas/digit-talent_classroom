@@ -22,14 +22,14 @@
 - it finally mounts the widget once both data and script are available
 3. That means Senja’s normal widget path is operationally clean, but not the absolute minimum-latency model for first render.
 4. Senja does use a more latency-efficient pattern for rich snippets: a single JS endpoint returns executable script with the data already embedded.
-5. For ClassroomIO, the useful parts to copy are:
+5. For digit-talent, the useful parts to copy are:
 - release-based static asset publishing
 - a stable public widget key/URL that does not change on each publish
 - a compact public bundle/payload contract
 6. The parts not worth copying directly for our first render path are:
 - uncached `no-store` widget-config responses
 - always requiring a separate JSON fetch before widget render
-7. Preferred ClassroomIO direction:
+7. Preferred digit-talent direction:
 - keep versioned CDN assets plus a release/manifest pointer
 - make public widget payload responses cacheable at CDN/browser level
 - if first-render performance becomes the top priority, consider a published widget JS endpoint with payload embedded for fully static widgets
@@ -130,7 +130,7 @@
 | CW-C4 | Loader Contract | Add loader/bootstrap interface inside `@cio/embeds` | `apps/embeds/src/widgets/course-widget/bootstrap.ts`, `apps/embeds/src/shared/mount.ts` | CW-C1 | Loader can mount widget by payload id/key |
 | CW-C5 | Size Budget | Add bundle size CI checks (loader ≤3KB, runtime ≤35KB gzip) | `apps/embeds/package.json`, CI workflow | CW-C1 | CI fails when runtime exceeds target budgets; budget file in `apps/embeds` |
 | CW-C6 | Renderer Contract | Add strict typed payload contract shared by dashboard, API, and embeds app | `packages/utils/src/validation/widget/widget.ts` | CW-A3,CW-B6,CW-C1 | Renderer accepts canonical payload schema only |
-| CW-D1 | Dashboard Types | Add request/response types for widget API | `apps/dashboard/src/lib/features/widget/utils/types.ts` | CW-B4 | Types follow `typeof classroomio...` pattern |
+| CW-D1 | Dashboard Types | Add request/response types for widget API | `apps/dashboard/src/lib/features/widget/utils/types.ts` | CW-B4 | Types follow `typeof digit-talent...` pattern |
 | CW-D2 | Dashboard API | Add widget API class | `apps/dashboard/src/lib/features/widget/api/widget.svelte.ts` | CW-D1 | All widget requests use `this.execute<RequestType>()` |
 | CW-D3 | Widgets List Page | Add `/org/[slug]/widgets` list route/page | `apps/dashboard/src/routes/org/[slug]/widgets/+page.svelte`, `+page.server.ts` | CW-D2 | Admin can see/create/open widgets |
 | CW-D4 | Editor Page | Add `/org/[slug]/widgets/[widgetId]` editor route/page | `apps/dashboard/src/routes/org/[slug]/widgets/[widgetId]/+page.svelte`, `+page.server.ts` | CW-D3,CW-D2 | Left panel tabs + live preview + save/publish works |

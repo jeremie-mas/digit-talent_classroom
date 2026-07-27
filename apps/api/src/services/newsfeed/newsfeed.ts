@@ -383,7 +383,7 @@ async function sendNewsfeedPostEmail(feedId: string, authorId: string) {
         branding
       },
       from: buildEmailFromName(`${orgName} - Digit Talent`),
-      replyTo: feedData.author?.email || 'noreply@classroomio.com',
+      replyTo: feedData.author?.email || 'noreply@digit-talent.com',
       idempotencyKey: `newsfeed:post:${feedId}`,
       preference: { organizationId: feedData.organization.id }
     });
@@ -427,7 +427,7 @@ async function sendNewsfeedCommentEmail(feedId: string, commentContent: string) 
         branding
       },
       from: buildEmailFromName(`${orgName} - Digit Talent`),
-      replyTo: 'noreply@classroomio.com',
+      replyTo: 'noreply@digit-talent.com',
       preference: { organizationId: feedData.organization.id }
     });
   } catch (error) {

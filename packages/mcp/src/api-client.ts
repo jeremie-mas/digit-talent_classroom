@@ -36,20 +36,20 @@ type ApiFailure = {
   field?: string;
 };
 
-export class ClassroomIoApiError extends Error {
+export class digit-talentApiError extends Error {
   constructor(
     message: string,
     public status: number,
-    public code?: string,
-    public field?: string
+    public code ?: string,
+    public field ?: string
   ) {
     super(message);
-    this.name = 'ClassroomIoApiError';
+    this.name = 'digit-talentApiError';
   }
 }
 
-export class ClassroomIoApiClient {
-  constructor(private readonly config: McpServerConfig) {}
+export class digit-talentApiClient {
+  constructor(private readonly config: McpServerConfig) { }
 
   async createCourseDraft(payload: TCourseImportDraftCreate) {
     return this.request('/organization/course-import/drafts', {
@@ -182,36 +182,36 @@ export class ClassroomIoApiClient {
   private async request<TResponse>(
     path: string,
     options: {
-      method: 'GET' | 'POST' | 'PUT';
-      body?: unknown;
-    }
-  ): Promise<TResponse> {
-    const response = await fetch(new URL(path, this.config.CLASSROOMIO_API_URL), {
+    method: 'GET' | 'POST' | 'PUT';
+    body?: unknown;
+  }
+  ): Promise < TResponse > {
+    const response = await fetch(new URL(path, this.config.digit - talent_API_URL), {
       method: options.method,
       headers: {
-        Authorization: `Bearer ${this.config.CLASSROOMIO_API_KEY}`,
+        Authorization: `Bearer ${this.config.digit - talent_API_KEY}`,
         'content-type': 'application/json',
-        'user-agent': this.config.CLASSROOMIO_USER_AGENT
+        'user-agent': this.config.digit - talent_USER_AGENT
       },
       body: options.body ? JSON.stringify(options.body) : undefined
     });
 
     const json = (await response.json().catch(() => null)) as ApiSuccess<TResponse> | ApiFailure | null;
 
-    if (!response.ok) {
-      const errorPayload = json as ApiFailure | null;
-      throw new ClassroomIoApiError(
-        errorPayload?.error ?? errorPayload?.message ?? `ClassroomIO request failed with status ${response.status}`,
-        response.status,
-        errorPayload?.code,
-        errorPayload?.field
-      );
-    }
-
-    if (!json || typeof json !== 'object' || !('success' in json) || !json.success) {
-      throw new ClassroomIoApiError('ClassroomIO returned an invalid response payload', response.status);
-    }
-
-    return json.data;
+    if(!response.ok) {
+    const errorPayload = json as ApiFailure | null;
+    throw new digit - talentApiError(
+      errorPayload?.error ?? errorPayload?.message ?? `digit-talent request failed with status ${response.status}`,
+      response.status,
+      errorPayload?.code,
+      errorPayload?.field
+    );
   }
+
+  if (!json || typeof json !== 'object' || !('success' in json) || !json.success) {
+    throw new digit - talentApiError('digit-talent returned an invalid response payload', response.status);
+  }
+
+  return json.data;
+}
 }

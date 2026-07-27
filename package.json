@@ -1,5 +1,5 @@
 {
-  "name": "classroomio",
+  "name": "digit-talent",
   "version": "0.1.13",
   "scripts": {
     "build": "turbo run build",
@@ -25,7 +25,7 @@
     "website:dev": "pnpm --filter=@cio/website run dev",
     "embeds:dev": "pnpm --filter=@cio/embeds --filter=@cio/ui run dev",
     "storybook:dev": "pnpm --filter=@cio/storybook --filter=@cio/ui --filter=@cio/question-types run dev",
-    "mcp:build": "pnpm --filter=@classroomio/mcp run build",
+    "mcp:build": "pnpm --filter=@digit-talent/mcp run build",
     "db:push": "pnpm --filter @cio/db db push"
   },
   "license": "MIT",

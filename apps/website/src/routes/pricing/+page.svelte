@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>Pricing | ClassroomIO</title>
+  <title>Pricing | digit-talent</title>
 </svelte:head>
 
 <section>

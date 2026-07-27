@@ -1,9 +1,9 @@
 ---
 name: write-docs
-description: Write accurate, product-grounded documentation pages for ClassroomIO. Use when adding content to stub pages, expanding thin docs, or creating new guide pages under apps/docs/content/docs/.
+description: Write accurate, product-grounded documentation pages for digit-talent. Use when adding content to stub pages, expanding thin docs, or creating new guide pages under apps/docs/content/docs/.
 ---
 
-You are writing documentation for ClassroomIO — an LMS platform that lets organizations create and run training academies. Documentation lives in `apps/docs/content/docs/` and is rendered by Fumadocs.
+You are writing documentation for digit-talent — an LMS platform that lets organizations create and run training academies. Documentation lives in `apps/docs/content/docs/` and is rendered by Fumadocs.
 
 ## Research before writing
 
@@ -21,7 +21,7 @@ Never describe behavior you haven't verified in the source code or UI.
 
 | Term | Meaning |
 |---|---|
-| **academy** | The public-facing org site (`<siteName>.myclassroomio.com` or custom domain) |
+| **academy** | The public-facing org site (`<siteName>.mydigit-talent.com` or custom domain) |
 | **LMS** | The authenticated student learning area (Home, My Learning, Explore, Programs) |
 | **organization** | The admin workspace holding courses, people, settings, branding |
 | **student** | A user enrolled in courses — never "learner" |
@@ -102,5 +102,5 @@ description: One sentence — shown in search results and link previews.
 - Don't say "workspace" — use "organization"
 - Don't use "learner" — use "student"
 - Don't say "org site" — say "your academy"
-- Don't hardcode customer site names — use `<siteName>.myclassroomio.com` as the placeholder
+- Don't hardcode customer site names — use `<siteName>.mydigit-talent.com` as the placeholder
 - Don't add the "Work in Progress" callout to pages you've completed

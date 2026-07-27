@@ -1,7 +1,7 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
 
-export type AccountResponse = InferResponseType<typeof classroomio.account.$get> | null;
+export type AccountResponse = InferResponseType<typeof digit-talent.account.$get > | null;
 
-export type AccountSuccess = Extract<InferResponseType<typeof classroomio.account.$get>, { success: true }>;
+export type AccountSuccess = Extract<InferResponseType<typeof digit-talent.account.$get >, { success: true } >;
 
 export type AccountOrg = AccountSuccess['organizations'][number];

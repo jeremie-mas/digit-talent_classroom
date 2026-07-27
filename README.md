@@ -1,18 +1,18 @@
-<a href="https://classroomio.com/">
-  <img alt="ClassroomIO is a no-code tool that allows you build and scale your online bootcamp with ease." src="https://raw.githubusercontent.com/classroomio/classroomio/main/apps/website/static/classroomio-opengraph-image.jpg" />
-  <h1 align="center">ClassroomIO.com</h1>
+<a href="https://digit-talent.com/">
+  <img alt="digit-talent is a no-code tool that allows you build and scale your online bootcamp with ease." src="https://raw.githubusercontent.com/digit-talent/digit-talent/main/apps/website/static/digit-talent-opengraph-image.jpg" />
+  <h1 align="center">digit-talent.com</h1>
   <p align="center">
     The Open Source Learning Management System for Companies
     <br />
-    <a href="https://classroomio.com">Website</a>  |  <a href="https://dub.sh/ciodiscord">Join Discord community</a>
+    <a href="https://digit-talent.com">Website</a>  |  <a href="https://dub.sh/ciodiscord">Join Discord community</a>
   </p>
 </a>
 
-## ✨ About ClassroomIO.com
+## ✨ About digit-talent.com
 
-<img alt="ClassroomIO Courses page" src="https://assets.cdn.clsrio.com/www/home/ai-course-builder.jpeg" />
+<img alt="digit-talent Courses page" src="https://assets.cdn.clsrio.com/www/home/ai-course-builder.jpeg" />
 
-ClassroomIO is an open source LMS for companies. Run compliance/employee training, customer education, and partner certification cohorts — all from one platform. Self-host it on your own infrastructure or use the cloud version.
+digit-talent is an open source LMS for companies. Run compliance/employee training, customer education, and partner certification cohorts — all from one platform. Self-host it on your own infrastructure or use the cloud version.
 
 ### Who It's For
 
@@ -41,28 +41,28 @@ ClassroomIO is an open source LMS for companies. Run compliance/employee trainin
 
 **Integrations & Developer Tools**
 - **REST API + Webhooks** — enroll users, trigger automations, receive events (`certificate.issued`, `enrollment.completed`, and more)
-- **MCP server** — `@classroomio/mcp` on npm for AI-native integrations
+- **MCP server** — `@digit-talent/mcp` on npm for AI-native integrations
 - **Embeddable widget** — embed your course catalog on any website
 
 **Platform**
 - **Fully open source** — self-host the entire stack on your own servers
 
-For what's coming next, see the [public roadmap](https://classroomio.com/roadmap).
+For what's coming next, see the [public roadmap](https://digit-talent.com/roadmap).
 
 ## Built With
 
-- [SvelteKit](https://kit.svelte.dev/?ref=classroomio.com)
+- [SvelteKit](https://kit.svelte.dev/?ref=digit-talent.com)
 - [Hono](https://hono.dev/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [Better Auth](https://www.better-auth.com/)
-- [TailwindCSS](https://tailwindcss.com/?ref=classroomio.com)
+- [TailwindCSS](https://tailwindcss.com/?ref=digit-talent.com)
 
 ## Get a Demo
 
-You can book a quick 15 min demo to see if ClassroomIO is a good fit for you
+You can book a quick 15 min demo to see if digit-talent is a good fit for you
 
-<a href="https://cal.com/classroomio/demo">
-  <img src="https://cal.com/book-with-cal-dark.svg" alt="Book a Call with ClassroomIO.com">
+<a href="https://cal.com/digit-talent/demo">
+  <img src="https://cal.com/book-with-cal-dark.svg" alt="Book a Call with digit-talent.com">
 </a>
 
 <!-- GETTING STARTED -->
@@ -73,7 +73,7 @@ To get a local copy up and running, please follow these simple steps.
 
 ### Prerequisites
 
-Here is what you need to be able to run ClassroomIO.com
+Here is what you need to be able to run digit-talent.com
 
 - **[Node.js](https://nodejs.org/)** (Version: >=20.19.3) — _required_
 - **[pnpm](https://pnpm.io/installation)** (v10) — _required_; the package scripts call `pnpm` directly, so npm/yarn are not substitutes
@@ -83,10 +83,10 @@ Here is what you need to be able to run ClassroomIO.com
 
 This repo is a monorepo that consists of these primary apps:
 
-1. `website`: The landing page of ClassroomIO hosted [here](https://classroomio.com)
+1. `website`: The landing page of digit-talent hosted [here](https://digit-talent.com)
 2. `api`: The api service that handles PDF, video processing, Emailing and Notifications.
-3. `dashboard`: The web application that runs the learning management system hosted [here](https://app.classroomio.com).
-4. `docs`: Official documentation of ClassroomIO hosted [here](https://classroomio.com/docs)
+3. `dashboard`: The web application that runs the learning management system hosted [here](https://app.digit-talent.com).
+4. `docs`: Official documentation of digit-talent hosted [here](https://digit-talent.com/docs)
 
 The repository also contains shared packages under `packages/` (for example `packages/db`, `packages/utils`, and `packages/ui`).
 
@@ -102,13 +102,13 @@ The repository also contains shared packages under `packages/` (for example `pac
 1. Fork the repo, then clone it:
 
    ```bash
-   git clone https://github.com/classroomio/classroomio.git
+   git clone https://github.com/digit-talent/digit-talent.git
    ```
 
 2. Go to project folder:
 
    ```bash
-   cd classroomio
+   cd digit-talent
    ```
 
 3. Set up Node (using `nvm`):
@@ -143,7 +143,7 @@ The repository also contains shared packages under `packages/` (for example `pac
    - `apps/api/.env`:
 
      ```bash
-     DATABASE_URL="postgresql://postgres:postgres@localhost:5432/classroomio"
+     DATABASE_URL="postgresql://postgres:postgres@localhost:5432/classroom_dt"
      REDIS_URL="redis://localhost:6379"
      PUBLIC_SERVER_URL="http://localhost:3002"
      TRUSTED_ORIGINS="http://localhost:5173"        # the dashboard dev origin
@@ -173,7 +173,7 @@ The repository also contains shared packages under `packages/` (for example `pac
    pnpm --filter @cio/db db:setup:seed
    ```
 
-   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/classroomio`
+   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/digit-talent`
    - Connect with `REDIS_URL=redis://localhost:6379`
    - `db:setup:seed` creates the schema and seeds demo data once Postgres is up. The db scripts run with their own working directory, so they read `DATABASE_URL` from `packages/db/.env` (not `apps/api/.env`).
 
@@ -222,7 +222,7 @@ The repository also contains shared packages under `packages/` (for example `pac
     - Enter email: `admin@test.com`
     - Enter password: `123456`
 
-    To learn more about how to login with a dummy account, [go here.](https://classroomio.com/docs/contributor-guides/demo-accounts)
+    To learn more about how to login with a dummy account, [go here.](https://digit-talent.com/docs/contributor-guides/demo-accounts)
 
 ### Enabling the AI Course Assistant
 
@@ -237,7 +237,7 @@ ANTHROPIC_API_KEY=sk-ant-... # supported in code; not currently in the picker UI
 
 Notes:
 - The `GET /agent/status` endpoint flips to `enabled: true` as soon as any of those keys is set, which is what the dashboard checks before showing the AI button on a course.
-- Each chat request sends the user-selected `model` (persisted in `localStorage` as `classroomio-ai-chat-model`). The API resolves the provider for that model (`packages/utils/src/agent-models`) and returns 503 `AI_NOT_CONFIGURED` if that provider's key is missing.
+- Each chat request sends the user-selected `model` (persisted in `localStorage` as `digit-talent-ai-chat-model`). The API resolves the provider for that model (`packages/utils/src/agent-models`) and returns 503 `AI_NOT_CONFIGURED` if that provider's key is missing.
 - Optional Tinybird observability: set `TINYBIRD_TOKEN` (and optionally `TINYBIRD_BASE_URL`) in `apps/api/.env`. Events are silently skipped when the token is absent.
 - More detail on architecture, tools, and routes lives in [`prd/ai-course-assistant [DONE]/README.md`](prd/ai-course-assistant%20[DONE]/README.md).
 
@@ -250,7 +250,7 @@ cp .env.example .env   # copy env template, edit for your domain
 
 The script reads root `.env` via `docker compose --env-file .env` and auto-generates a secure `PRIVATE_SERVER_KEY` (and `BETTER_AUTH_SECRET`) when missing.
 
-See [`.env.example`](.env.example) for the full list of environment variables with required/optional grouping, and [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) for the complete Docker self-hosting guide. To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env` — see the [docs](https://docs.classroomio.com/docs/self-hosted/docker#optional--upload-file-size-limits).
+See [`.env.example`](.env.example) for the full list of environment variables with required/optional grouping, and [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) for the complete Docker self-hosting guide. To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env` — see the [docs](https://docs.digit-talent.com/docs/self-hosted/docker#optional--upload-file-size-limits).
 
 ## Publishing
 
@@ -259,4 +259,4 @@ When cutting releases for hosted assets or the npm MCP package, run:
 - **Storybook** — `pnpm --filter @cio/storybook storybook:publish`
 - **Course widget embed** — `pnpm --filter @cio/embeds embeds:publish`
 - **Question type picker** — `pnpm --filter @cio/embeds embeds:publish` (same script builds and uploads both embeds)
-- **MCP (`@classroomio/mcp`)** — bump the version in `packages/mcp/package.json`, then `pnpm mcp:build` and `pnpm --filter @classroomio/mcp publish`
+- **MCP (`@digit-talent/mcp`)** — bump the version in `packages/mcp/package.json`, then `pnpm mcp:build` and `pnpm --filter @digit-talent/mcp publish`

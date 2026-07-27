@@ -3,14 +3,14 @@ main = "src/index.ts"
 compatibility_date = "2026-05-01"
 
 # Production routes — bind the Worker to every browser-facing host.
-# Tenant subdomains and the apex live on the `myclassroomio.com` zone.
-# The admin app `app.classroomio.com` is routed through the Worker so
+# Tenant subdomains and the apex live on the `mydigit-talent.com` zone.
+# The admin app `app.digit-talent.com` is routed through the Worker so
 # it can use same-origin `/api/*` paths with host-only auth cookies.
 routes = [
-  { pattern = "*.myclassroomio.com/*", zone_name = "myclassroomio.com" },
-  { pattern = "myclassroomio.com/*", zone_name = "myclassroomio.com" },
-  { pattern = "app.classroomio.com/*", zone_name = "classroomio.com" },
-  { pattern = "embed.classroomio.com/*", zone_name = "classroomio.com" }
+  { pattern = "*.mydigit-talent.com/*", zone_name = "mydigit-talent.com" },
+  { pattern = "mydigit-talent.com/*", zone_name = "mydigit-talent.com" },
+  { pattern = "app.digit-talent.com/*", zone_name = "digit-talent.com" },
+  { pattern = "embed.digit-talent.com/*", zone_name = "digit-talent.com" }
 ]
 
 # Override per environment. Both values are the `.onrender.com` hostnames
@@ -20,9 +20,9 @@ routes = [
 # (apps/dashboard). The actual API service is `cio-api-vymh.onrender.com`.
 DASHBOARD_UPSTREAM_HOST = "cio-api.onrender.com"
 API_UPSTREAM_HOST = "cio-api-vymh.onrender.com"
-APEX_REDIRECT_TARGET = "https://classroomio.com"
-EMBED_HOST = "embed.classroomio.com"
-API_URL = "https://api.classroomio.com"
+APEX_REDIRECT_TARGET = "https://digit-talent.com"
+EMBED_HOST = "embed.digit-talent.com"
+API_URL = "https://api.digit-talent.com"
 
 # R2 bucket binding so /hls/* can stream segments directly from Cloudflare,
 # bypassing Render. The bucket name matches the storage config in

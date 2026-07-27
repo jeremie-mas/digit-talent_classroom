@@ -10,20 +10,20 @@
 </script>
 
 <svelte:head>
-  <title>Free Tools | ClassroomIO</title>
+  <title>Free Tools | digit-talent</title>
   <meta property="og:image" itemprop="image" content="https://brand.cdn.clsrio.com/og/free-tools.png" />
-  <meta property="og:title" content="ClassroomIO Free Tools" />
+  <meta property="og:title" content="digit-talent Free Tools" />
   <meta
     property="og:description"
-    content="At ClassroomIO, we have built a suit of tools for anyone to use freely while collaborating with students"
+    content="At digit-talent, we have built a suit of tools for anyone to use freely while collaborating with students"
   />
 
   <meta property="og:image:secure_url" itemprop="image" content="https://brand.cdn.clsrio.com/og/free-tools.png" />
 
-  <meta name="twitter:title" content="ClassroomIO Free Tools" />
+  <meta name="twitter:title" content="digit-talent Free Tools" />
   <meta
     name="twitter:description"
-    content="At ClassroomIO, we have built a suit of tools for anyone to use freely while collaborating with students"
+    content="At digit-talent, we have built a suit of tools for anyone to use freely while collaborating with students"
   />
   <meta name="twitter:image" content="https://brand.cdn.clsrio.com/og/free-tools.png" />
 </svelte:head>

@@ -16,11 +16,11 @@ import { NotFound } from '@/components/not-found';
 import './app.css';
 
 const DEFAULT_META_TITLE =
-  'ClassroomIO Docs | Customer, Partner, and Employee Education';
+  'digit-talent Docs | Customer, Partner, and Employee Education';
 const DEFAULT_META_DESCRIPTION =
-  'Learn how to create customer academies, partner certification programs, and employee training workflows in ClassroomIO.';
-const DEFAULT_OG_IMAGE_URL = 'https://brand.cdn.clsrio.com/og/classroomio-opengraph.jpg';
-const DEFAULT_OG_IMAGE_ALT = 'ClassroomIO documentation for customer, partner, and employee education';
+  'Learn how to create customer academies, partner certification programs, and employee training workflows in digit-talent.';
+const DEFAULT_OG_IMAGE_URL = 'https://brand.cdn.clsrio.com/og/digit-talent-opengraph.jpg';
+const DEFAULT_OG_IMAGE_ALT = 'digit-talent documentation for customer, partner, and employee education';
 
 export const links: LinksFunction = () => [
   { rel: 'icon', href: '/docs/favicon.ico' }
@@ -36,7 +36,7 @@ export const meta: MetaFunction = () => [
   },
   {
     property: 'og:url',
-    content: 'https://classroomio.com/docs'
+    content: 'https://digit-talent.com/docs'
   },
   {
     property: 'og:type',
@@ -77,7 +77,7 @@ export const meta: MetaFunction = () => [
   // WebP fallback for better compression on supported platforms
   {
     property: 'og:image',
-    content: 'https://brand.cdn.clsrio.com/og/classroomio-opengraph.webp'
+    content: 'https://brand.cdn.clsrio.com/og/digit-talent-opengraph.webp'
   },
   {
     property: 'og:image:alt',
@@ -97,7 +97,7 @@ export const meta: MetaFunction = () => [
   },
   {
     property: 'og:image:secure_url',
-    content: 'https://brand.cdn.clsrio.com/og/classroomio-opengraph.webp'
+    content: 'https://brand.cdn.clsrio.com/og/digit-talent-opengraph.webp'
   },
   {
     name: 'twitter:card',
@@ -105,11 +105,11 @@ export const meta: MetaFunction = () => [
   },
   {
     property: 'twitter:domain',
-    content: 'classroomio.com'
+    content: 'digit-talent.com'
   },
   {
     property: 'twitter:url',
-    content: 'https://classroomio.com/docs'
+    content: 'https://digit-talent.com/docs'
   },
   {
     name: 'twitter:title',
@@ -121,7 +121,7 @@ export const meta: MetaFunction = () => [
   },
   {
     name: 'twitter:creator',
-    content: '@classroomio'
+    content: '@digit-talent'
   },
   {
     name: 'twitter:image',

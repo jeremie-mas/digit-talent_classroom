@@ -10,8 +10,8 @@ export const load = async ({ request }) => {
 
   return {
     pageMetaTags: {
-      title: 'Terms of Service | ClassroomIO',
-      description: 'Terms governing your access to and use of ClassroomIO websites, content, and services.'
+      title: 'Terms of Service | digit-talent',
+      description: 'Terms governing your access to and use of digit-talent websites, content, and services.'
     }
   };
 };

@@ -1,7 +1,7 @@
-import { classroomio, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
+import { digit-talent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
-type GetCohortsRequest = typeof classroomio.cohort.$get;
+type GetCohortsRequest = typeof digit-talent.cohort.$get;
 type GetCohortsSuccess = Extract<InferResponseType<GetCohortsRequest>, { success: true }>;
 
 export const load = async ({ parent, locals, cookies }) => {
@@ -12,7 +12,7 @@ export const load = async ({ parent, locals, cookies }) => {
   }
 
   const result = await safeServerApi<GetCohortsSuccess>(() =>
-    classroomio.cohort.$get({ query: { organizationId: orgId } }, getApiHeaders(cookies, orgId))
+    digit - talent.cohort.$get({ query: { organizationId: orgId } }, getApiHeaders(cookies, orgId))
   );
 
   return {

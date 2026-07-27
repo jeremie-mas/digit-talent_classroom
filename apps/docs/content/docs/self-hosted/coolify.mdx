@@ -1,12 +1,12 @@
 ---
 title: Coolify
-description: Deploy ClassroomIO on Coolify using the pull-based Docker Compose stack, with a video walkthrough.
+description: Deploy digit-talent on Coolify using the pull-based Docker Compose stack, with a video walkthrough.
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 
-[Coolify](https://coolify.io) is a self-hosted PaaS (an open-source Heroku/Netlify alternative) you run on your own VPS. It runs ClassroomIO from the published `classroomio/*` images — your Coolify host **pulls** them and never builds anything.
+[Coolify](https://coolify.io) is a self-hosted PaaS (an open-source Heroku/Netlify alternative) you run on your own VPS. It runs digit-talent from the published `digit-talent/*` images — your Coolify host **pulls** them and never builds anything.
 
 ## Watch the walkthrough
 
@@ -43,7 +43,7 @@ This uses a **Docker Compose resource**: you paste the compose file and set ever
 <Step>
 ### Create a project and add a Docker Compose resource
 
-Log in to Coolify and **create a project**. When you add a resource, Coolify asks what type it is — GitHub, a Docker image, a service, or a **Docker Compose** file. Choose **Docker Compose**, then **paste the contents of [`docker-compose.images.yaml`](https://github.com/classroomio/classroomio/blob/main/docker-compose.images.yaml)** into the editor.
+Log in to Coolify and **create a project**. When you add a resource, Coolify asks what type it is — GitHub, a Docker image, a service, or a **Docker Compose** file. Choose **Docker Compose**, then **paste the contents of [`docker-compose.images.yaml`](https://github.com/digit-talent/digit-talent/blob/main/docker-compose.images.yaml)** into the editor.
 
 ![Showing list of options to choose from](/coolify-02-services.webp)
 
@@ -54,7 +54,7 @@ Log in to Coolify and **create a project**. When you add a resource, Coolify ask
 
 After saving, Coolify parses the compose file and lists the services: `postgres`, `redis`, `api`, `dashboard`, `jobs` (and `minio` once you enable its profile in the next step). Confirm they all appear before moving on.
 ![Select composer file type](/coolify-01-add-resource.webp)
-![Coolify showing the parsed ClassroomIO services](/coolify-02-services.webp)
+![Coolify showing the parsed digit-talent services](/coolify-02-services.webp)
 </Step>
 
 <Step>
@@ -73,7 +73,7 @@ SMTP_HOST=smtp.yourprovider.com
 SMTP_PORT=587
 SMTP_USER=<smtp username>
 SMTP_PASSWORD=<smtp password>
-SMTP_SENDER=ClassroomIO <you@yourdomain.com>
+SMTP_SENDER=digit-talent <you@yourdomain.com>
 # Object storage + domains: see the full reference below
 ```
 
@@ -93,7 +93,7 @@ SMTP_SENDER=ClassroomIO <you@yourdomain.com>
 <Step>
 ### Confirm the image tag
 
-`CIO_VERSION` chooses the tag pulled for `classroomio/{api,dashboard,jobs}`. **Confirm the tag you use actually exists** at [hub.docker.com/r/classroomio](https://hub.docker.com/r/classroomio/) before deploying.
+`CIO_VERSION` chooses the tag pulled for `digit-talent/{api,dashboard,jobs}`. **Confirm the tag you use actually exists** at [hub.docker.com/r/digit-talent](https://hub.docker.com/r/digit-talent/) before deploying.
 
 <Callout title="Pin a released version">
   Set `CIO_VERSION=1.0.0` to pin an exact release. `latest` is the freshest `main` build — it moves
@@ -102,7 +102,7 @@ SMTP_SENDER=ClassroomIO <you@yourdomain.com>
   reproducible.
 </Callout>
 
-![Confirming the classroomio image tags on Docker Hub](/coolify-04-image-tag.webp)
+![Confirming the digit-talent image tags on Docker Hub](/coolify-04-image-tag.webp)
 </Step>
 
 <Step>
@@ -118,7 +118,7 @@ The dashboard proxies API calls server-side, so you normally only expose the das
 <Step>
 ### Deploy
 
-Click **Deploy**. Coolify pulls `classroomio/{api,dashboard,jobs}:${CIO_VERSION}`, starts Postgres + Redis, the API container runs database setup on first boot, then the dashboard and the **jobs worker** come up. Watch the **logs** — they tell you when every service is up.
+Click **Deploy**. Coolify pulls `digit-talent/{api,dashboard,jobs}:${CIO_VERSION}`, starts Postgres + Redis, the API container runs database setup on first boot, then the dashboard and the **jobs worker** come up. Watch the **logs** — they tell you when every service is up.
 
 ![Coolify deploy logs showing the stack coming up](/coolify-06-deploy-logs.webp)
 </Step>
@@ -128,7 +128,7 @@ Click **Deploy**. Coolify pulls `classroomio/{api,dashboard,jobs}:${CIO_VERSION}
 
 Once the logs show the stack is healthy, open your dashboard URL (`https://dash.yourdomain.com`) in a new browser tab and **sign up**. The **first** account becomes the organization **admin**. Every signup or sign-in after that joins as a student — unless you invite them with a specific role.
 
-![The running ClassroomIO dashboard sign-up page](/railway-12-signup.webp)
+![The running digit-talent dashboard sign-up page](/railway-12-signup.webp)
 </Step>
 
 </Steps>
@@ -152,7 +152,7 @@ PRIVATE_SERVER_KEY=<openssl rand -hex 32>   # identical in the api and dashboard
 COMPOSE_PROFILES=minio                      # runs the bundled MinIO alongside the stack
 
 # ── Database ──
-POSTGRES_DB=classroomio
+POSTGRES_DB=digit-talent
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=<strong password>
 
@@ -184,7 +184,7 @@ SMTP_HOST=smtp.yourprovider.com
 SMTP_PORT=587
 SMTP_USER=<smtp username>
 SMTP_PASSWORD=<smtp password>
-SMTP_SENDER=ClassroomIO <you@yourdomain.com>
+SMTP_SENDER=digit-talent <you@yourdomain.com>
 
 # ── Optional — leave blank unless you need them ──
 CIO_VERSION=1.0.0           # pinned release; blank = latest (rolling main build)
@@ -230,7 +230,7 @@ SKIP_DB_SETUP=              # blank = run DB setup on first boot (leave blank)
 
 <Callout type="warn" title="If the stack won't start at all">
   Of the above, `BETTER_AUTH_SECRET` and `PRIVATE_SERVER_KEY` are the two the compose file
-  **fails fast** on: leave either empty and the containers refuse to boot (so ClassroomIO never runs
+  **fails fast** on: leave either empty and the containers refuse to boot (so digit-talent never runs
   with a predictable session-signing secret). The rest won't abort the boot, but the deployment
   won't work correctly without them — set them all.
 </Callout>
@@ -243,7 +243,7 @@ SKIP_DB_SETUP=              # blank = run DB setup on first boot (leave blank)
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth sign-in. |
 | `OPENAI_API_KEY` | Transcription + AI course generation (jobs worker). |
 | `UNSPLASH_API_KEY` | Unsplash image search. |
-| `LICENSE_KEY` | Enterprise features — SSO requires a license ([book a call](http://cal.com/classroomio/enterprise)). |
+| `LICENSE_KEY` | Enterprise features — SSO requires a license ([book a call](http://cal.com/digit-talent/enterprise)). |
 | `ALLOWED_EXTERNAL_DOMAINS` | Overrides all `CSP_*_DOMAINS` vars with one comma-separated allowlist. |
 | `CSP_SCRIPT_SRC_DOMAINS`, `CSP_STYLE_SRC_DOMAINS`, `CSP_CONNECT_SRC_DOMAINS`, `CSP_FRAME_SRC_DOMAINS`, `CSP_FONT_SRC_DOMAINS` | Per-directive CSP allowlists for extra CDN/font/frame domains. |
 | `TRUSTED_ORIGINS` | Extra origins allowed to call the API directly (normal dashboard traffic is same-origin via the proxy). |

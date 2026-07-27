@@ -25,7 +25,7 @@ export { mintLoginLinkToken } from './auth/login-link';
 /**
  * Cloud (multi-tenant) only. Routes OAuth/SSO callbacks to the canonical
  * production URL while completing the flow on whichever tenant host the
- * user signed in from (<org>.myclassroomio.com or a BYOD domain).
+ * user signed in from (<org>.mydigit-talent.com or a BYOD domain).
  *
  * Self-hosted instances proxy browser auth through the dashboard origin, so
  * the OAuth proxy plugin is only needed for cloud tenant/BYOD domains.
@@ -75,7 +75,7 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
     return origins;
   },
   advanced: {
-    cookiePrefix: 'classroomio',
+    cookiePrefix: 'digit-talent',
     // Browser auth is first-party through tenant-router or the dashboard proxy,
     // so cookies should stay host-only on the dashboard/public-site origin.
     crossSubDomainCookies: { enabled: false },

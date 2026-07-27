@@ -1,9 +1,9 @@
 ---
 title: Cloudflare Setup
-description: Guide to setting up Cloudflare for ClassroomIO.
+description: Guide to setting up Cloudflare for digit-talent.
 ---
 
-In this guide, you will learn how to get your Cloudflare environment variables and configure R2 buckets. ClassroomIO supports Cloudflare R2 for video uploads, document uploads, and media (images and video thumbnails). For on-premise or data-residency deployments, you can use [MinIO](/docs/self-hosted/docker#optional--object-storage) instead.
+In this guide, you will learn how to get your Cloudflare environment variables and configure R2 buckets. digit-talent supports Cloudflare R2 for video uploads, document uploads, and media (images and video thumbnails). For on-premise or data-residency deployments, you can use [MinIO](/docs/self-hosted/docker#optional--object-storage) instead.
 
 ## R2 buckets overview
 
@@ -50,7 +50,7 @@ Used for: uploading videos (presigned PUT) and playing them back (presigned GET)
 ]
 ```
 
-4. Add every origin that will upload or play videos (e.g. dev: `http://localhost:5173`, production: `https://app.classroomio.com`). Do not use `*` for `AllowedOrigins` if you use credentials.
+4. Add every origin that will upload or play videos (e.g. dev: `http://localhost:5173`, production: `https://app.digit-talent.com`). Do not use `*` for `AllowedOrigins` if you use credentials.
 
 After saving, video upload and playback from the dashboard should work without “blocked by CORS policy” errors.
 

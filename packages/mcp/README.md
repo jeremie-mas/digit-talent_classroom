@@ -1,8 +1,8 @@
-# @classroomio/mcp
+# @digit-talent/mcp
 
-Thin stdio MCP server for ClassroomIO course authoring.
+Thin stdio MCP server for digit-talent course authoring.
 
-The package does not parse PDFs or generate course structures. The agent does that work. `@classroomio/mcp` only exposes tools, validates tool input, and forwards requests to the ClassroomIO API.
+The package does not parse PDFs or generate course structures. The agent does that work. `@digit-talent/mcp` only exposes tools, validates tool input, and forwards requests to the digit-talent API.
 
 ## Architecture
 
@@ -15,25 +15,25 @@ Claude Code / Codex / Cursor / OpenCode / other MCP client
   | 1. Reads prompt, PDF, or existing course goal
   | 2. Produces or edits normalized course JSON
   v
-@classroomio/mcp (stdio)
+@digit-talent/mcp (stdio)
   |
   | 3. Sends authenticated tool calls
   |    Authorization: Bearer <cio_mcp_...>
   v
-ClassroomIO API
+digit-talent API
   |
   | 4. Validates payloads
   | 5. Resolves the organization from the key
   | 6. Creates drafts or applies changes to a course
   v
-ClassroomIO DB
+digit-talent DB
 ```
 
 ## Principles
 
 1. The agent owns reasoning.
 2. The MCP package owns transport and input validation.
-3. ClassroomIO API remains the trust boundary for auth, validation, and persistence.
+3. digit-talent API remains the trust boundary for auth, validation, and persistence.
 4. Draft creation and publish are separate operations.
 5. Updating an existing course is done through a seeded draft, not blind writes to the live course.
 
@@ -61,11 +61,11 @@ Current tools:
 
 ## Auth Model
 
-The package expects an org-scoped ClassroomIO automation key generated from `Automation -> MCP` in the ClassroomIO dashboard.
+The package expects an org-scoped digit-talent automation key generated from `Automation -> MCP` in the digit-talent dashboard.
 
 The MCP process sends the key as a bearer token on every request.
 
-ClassroomIO API:
+digit-talent API:
 
 1. hashes and verifies the key
 2. resolves the owning organization
@@ -76,27 +76,27 @@ The MCP package never decides permissions.
 
 ## Required Environment Variables
 
-- `CLASSROOMIO_API_URL`
-- `CLASSROOMIO_API_KEY`
-- `CLASSROOMIO_USER_AGENT` optional
+- `digit-talent_API_URL`
+- `digit-talent_API_KEY`
+- `digit-talent_USER_AGENT` optional
 
 ## Run Locally
 
 From the repo root:
 
 ```bash
-pnpm build --filter=@classroomio/mcp
-CLASSROOMIO_API_URL=http://localhost:3081 \
-CLASSROOMIO_API_KEY=<cio_mcp_key> \
+pnpm build --filter=@digit-talent/mcp
+digit-talent_API_URL=http://localhost:3081 \
+digit-talent_API_KEY=<cio_mcp_key> \
 node packages/mcp/dist/index.js
 ```
 
 Published package:
 
 ```bash
-CLASSROOMIO_API_URL=https://api.classroomio.com \
-CLASSROOMIO_API_KEY=<cio_mcp_key> \
-npx -y @classroomio/mcp
+digit-talent_API_URL=https://api.digit-talent.com \
+digit-talent_API_KEY=<cio_mcp_key> \
+npx -y @digit-talent/mcp
 ```
 
 ## Client Setup
@@ -104,12 +104,12 @@ npx -y @classroomio/mcp
 ### Claude Code
 
 ```bash
-claude mcp add-json classroomio '{
+claude mcp add-json digit-talent '{
   "command": "npx",
-  "args": ["-y", "@classroomio/mcp"],
+  "args": ["-y", "@digit-talent/mcp"],
   "env": {
-    "CLASSROOMIO_API_URL": "https://api.classroomio.com",
-    "CLASSROOMIO_API_KEY": "<cio_mcp_key>"
+    "digit-talent_API_URL": "https://api.digit-talent.com",
+    "digit-talent_API_KEY": "<cio_mcp_key>"
   }
 }'
 ```
@@ -117,10 +117,10 @@ claude mcp add-json classroomio '{
 ### Codex
 
 ```bash
-codex mcp add classroomio \
-  --env CLASSROOMIO_API_URL=https://api.classroomio.com \
-  --env CLASSROOMIO_API_KEY=<cio_mcp_key> \
-  -- npx -y @classroomio/mcp
+codex mcp add digit-talent \
+  --env digit-talent_API_URL=https://api.digit-talent.com \
+  --env digit-talent_API_KEY=<cio_mcp_key> \
+  -- npx -y @digit-talent/mcp
 ```
 
 ### OpenCode
@@ -129,13 +129,13 @@ codex mcp add classroomio \
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "classroomio": {
+    "digit-talent": {
       "type": "local",
-      "command": ["npx", "-y", "@classroomio/mcp"],
+      "command": ["npx", "-y", "@digit-talent/mcp"],
       "enabled": true,
       "environment": {
-        "CLASSROOMIO_API_URL": "https://api.classroomio.com",
-        "CLASSROOMIO_API_KEY": "<cio_mcp_key>"
+        "digit-talent_API_URL": "https://api.digit-talent.com",
+        "digit-talent_API_KEY": "<cio_mcp_key>"
       }
     }
   }
@@ -147,12 +147,12 @@ codex mcp add classroomio \
 ```json
 {
   "mcpServers": {
-    "classroomio": {
+    "digit-talent": {
       "command": "npx",
-      "args": ["-y", "@classroomio/mcp"],
+      "args": ["-y", "@digit-talent/mcp"],
       "env": {
-        "CLASSROOMIO_API_URL": "https://api.classroomio.com",
-        "CLASSROOMIO_API_KEY": "<cio_mcp_key>"
+        "digit-talent_API_URL": "https://api.digit-talent.com",
+        "digit-talent_API_KEY": "<cio_mcp_key>"
       }
     }
   }
@@ -190,7 +190,7 @@ Lesson authoring rule:
 - do not include the lesson title
 - do not use `h1` or `h2` in lesson content
 - start headings at `h3`
-- ClassroomIO already renders the lesson title in the course UI
+- digit-talent already renders the lesson title in the course UI
 
 ## After Publish
 
@@ -279,7 +279,7 @@ The tool can either:
 User says:
 
 ```text
-I have my course in a PDF. Extract it and turn it into a ClassroomIO course draft.
+I have my course in a PDF. Extract it and turn it into a digit-talent course draft.
 ```
 
 Expected tool sequence:
@@ -314,7 +314,7 @@ Expected tool sequence:
 Result:
 
 - the draft stores tag names
-- publish ensures the tags exist in ClassroomIO
+- publish ensures the tags exist in digit-talent
 - publish assigns those tags to the live course
 
 ### Flow 5: Update an existing course safely
@@ -392,7 +392,7 @@ When a draft is seeded from a live course:
 
 As long as the agent preserves those IDs while editing the draft, publish-to-existing-course can map draft items back to the live records and update them safely.
 
-If the agent adds a brand new section or lesson, it should assign a new synthetic `externalId`. ClassroomIO will create that record on publish.
+If the agent adds a brand new section or lesson, it should assign a new synthetic `externalId`. digit-talent will create that record on publish.
 
 ## Input Contract Notes
 

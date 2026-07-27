@@ -1,7 +1,7 @@
-# ClassroomIO — Feature & Flow Map (QA Audit)
+# digit-talent — Feature & Flow Map (QA Audit)
 
 > **Purpose of this document:** a reverse‑engineered, citation‑backed map of every
-> feature in the ClassroomIO application, produced for QA to build test cases and
+> feature in the digit-talent application, produced for QA to build test cases and
 > record demo videos. **Files are the source of truth.** Every claim is backed by a
 > file reference. Claims that could not be traced to code are marked
 > `⚠️ UNVERIFIED`. Ambiguities live in **§7 Open Questions**, not in the body.
@@ -16,7 +16,7 @@
 
 ## 1. System Overview
 
-**What it is.** ClassroomIO is an open‑source **Learning Management System (LMS) for
+**What it is.** digit-talent is an open‑source **Learning Management System (LMS) for
 companies** — compliance/employee training, customer education, and partner
 certification. It supports multi‑organization workspaces, courses/lessons/exercises,
 cohorts (cohorts), certificates, an AI course builder + in‑lesson tutor, a public
@@ -98,7 +98,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 | 26 | Course widget embed | Embeddable course catalog widget | `apps/api/src/routes/widgets`, `apps/dashboard/src/routes/(app)/widgets`, `apps/embeds`, `schema.ts:2255` (`widget`) | Complete |
 | 27 | Public REST API (v1) | API‑key automation: courses, audience | `apps/api/src/routes/v1/*`, `apps/api/src/services/v1`, `schema.ts:2539` (`organizationApiKey`) | Complete |
 | 28 | Automation / API keys | Issue mcp/api/zapier keys with scopes | `apps/api/src/routes/organization/automation.ts`, `apps/api/src/middlewares/automation-key*.ts` | Complete |
-| 29 | MCP server | `@classroomio/mcp` AI‑native course authoring | `packages/mcp/src/*` | Complete |
+| 29 | MCP server | `@digit-talent/mcp` AI‑native course authoring | `packages/mcp/src/*` | Complete |
 | 30 | Enterprise SSO | OIDC SSO (Okta/Google Workspace/Auth0) | `apps/api/src/routes/organization/sso.ts`, `apps/api/src/routes/sso/discovery.ts`, `schema.ts:2479` (`organizationSsoConfig`) | Complete (licensed) |
 | 31 | Token auth | Token‑based auth policy | `apps/api/src/routes/organization/token-auth.ts`, `schema.ts:2513` (`organizationTokenAuth`) | Complete (licensed) |
 | 32 | Licensing | Self‑host license‑gated features | `apps/api/src/routes/license.ts`, `apps/api/src/middlewares/license.ts`, `packages/utils/src/license/*` | Complete |
@@ -107,8 +107,8 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 | 35 | Email / notifications | Transactional emails via jobs | `apps/api/src/routes/mail`, `packages/email`, `apps/api/src/services/jobs` | Complete |
 | 36 | Background jobs | Media/email queues, BullMQ dashboard | `apps/jobs`, `apps/api/src/routes/jobs`, `apps/api/src/routes/admin/queues.ts` | Complete |
 | 37 | Unsplash image search | Image picker for content | `apps/api/src/routes/unsplash/unsplash.ts` | Complete |
-| 38 | Marketing website | classroomio.com landing | `apps/website` | Complete |
-| 39 | Documentation site | classroomio.com/docs | `apps/docs` | Complete |
+| 38 | Marketing website | digit-talent.com landing | `apps/website` | Complete |
+| 39 | Documentation site | digit-talent.com/docs | `apps/docs` | Complete |
 | 40 | Outbound webhooks | Emit `certificate.issued`, etc. | `prd/webhooks` (todo) | **Stub/Planned ⚠️** |
 | 41 | SCORM support | SCORM package support | `prd/scorm-support` (todo) | **Stub/Planned ⚠️** |
 | 42 | Notification system | In‑app notifications | `prd/notification-system` (todo) | **Stub/Planned ⚠️** |
@@ -266,7 +266,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
   conversation/model context/documents (`3083`,`3106`,`3138`). **Disabled until a provider
   key is set**; `GET /agent/status` flips to `enabled:true` when any of OPENAI/GOOGLE/
   ANTHROPIC key is present. `README.md:223–238`. Selected model persisted in `localStorage`
-  (`classroomio-ai-chat-model`), provider resolved server‑side; missing key → 503
+  (`digit-talent-ai-chat-model`), provider resolved server‑side; missing key → 503
   `AI_NOT_CONFIGURED` (`README.md:236`).
 - **User flow:** Course → AI button (only shown when enabled) → chat to build/edit course.
 - **Edge cases:** no key → AI button hidden / 503; per‑model provider resolution; optional
@@ -358,7 +358,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 ### 3.23 MCP Server
 - **Purpose:** AI‑native course authoring through the Model Context Protocol.
 - **How it works:** `packages/mcp/src/{index.ts,api-client.ts,config.ts,tools/}`; published
-  as `@classroomio/mcp` (`README.md:258`). Talks to the public API using an automation key.
+  as `@digit-talent/mcp` (`README.md:258`). Talks to the public API using an automation key.
   PRD `mcp-course-authoring [DONE]`.
 - **User flow:** Configure MCP client with API key → AI tools create/update courses.
 

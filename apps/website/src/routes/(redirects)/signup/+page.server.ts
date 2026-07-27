@@ -9,5 +9,5 @@ export const load = ({ request, url }) => {
     event: 'signup'
   });
 
-  redirect(307, `https://app.classroomio.com/signup${url.search ?? ''}`);
+  redirect(307, `https://app.digit-talent.com/signup${url.search ?? ''}`);
 };
