@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 
 export interface SetupItem {
   id: string;
@@ -183,9 +183,9 @@ class SetupProgressApi extends BaseApiWithErrors {
    * @param siteName Organization site name
    */
   async fetchSetupProgress(siteName: string) {
-    await this.execute < typeof digit - talent.organization.setup.$get > ({
+    await this.execute < typeof digitTalent.organization.setup.$get > ({
       requestFn: () =>
-        digit - talent.organization.setup.$get({
+        digitTalent.organization.setup.$get({
           query: { siteName }
         }),
       logContext: 'fetching setup progress',

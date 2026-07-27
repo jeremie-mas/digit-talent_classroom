@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type {
   CourseComplianceOverview,
   ExtendCourseComplianceRequest,
@@ -29,7 +29,7 @@ export class ComplianceApi extends BaseApiWithErrors {
   async getOverview(courseId: string) {
     const result = await this.execute<GetCourseComplianceOverviewRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].compliance.$get({
+        digitTalent.course[':courseId'].compliance.$get({
           param: { courseId }
         }),
       logContext: 'fetching course compliance overview',
@@ -60,7 +60,7 @@ export class ComplianceApi extends BaseApiWithErrors {
   async getLearnerHistory(courseId: string, profileId: string) {
     const result = await this.execute<GetLearnerComplianceHistoryRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].compliance.learners[':profileId'].$get({
+        digitTalent.course[':courseId'].compliance.learners[':profileId'].$get({
           param: { courseId, profileId }
         }),
       logContext: 'fetching learner compliance history',
@@ -98,7 +98,7 @@ export class ComplianceApi extends BaseApiWithErrors {
 
     const response = await this.execute<ResetCourseComplianceRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].compliance.reset.$post({
+        digitTalent.course[':courseId'].compliance.reset.$post({
           param: { courseId },
           json: result.data
         }),
@@ -137,7 +137,7 @@ export class ComplianceApi extends BaseApiWithErrors {
 
     const response = await this.execute<ExtendCourseComplianceRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].compliance.extend.$post({
+        digitTalent.course[':courseId'].compliance.extend.$post({
           param: { courseId },
           json: result.data
         }),
@@ -176,7 +176,7 @@ export class ComplianceApi extends BaseApiWithErrors {
 
     const response = await this.execute<WaiveCourseComplianceRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].compliance.waive.$post({
+        digitTalent.course[':courseId'].compliance.waive.$post({
           param: { courseId },
           json: result.data
         }),

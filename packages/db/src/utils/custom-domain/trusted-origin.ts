@@ -23,7 +23,7 @@ function originMatchesStaticEntry(origin: string, entry: string): boolean {
   return regex.test(origin);
 }
 
-function isdigit-talentHost(hostname: string): boolean {
+function isDigitTalentHost(hostname: string): boolean {
   const host = hostname.toLowerCase();
 
   return FIRST_PARTY_ROOTS.some((root) => host === root || host.endsWith(`.${root}`));
@@ -83,7 +83,7 @@ export function resolveTrustedBrowserOrigin(
 
   const hostname = parsed.hostname;
 
-  if (isdigit - talentHost(hostname)) {
+  if (isDigitTalentHost(hostname)) {
     return origin;
   }
 

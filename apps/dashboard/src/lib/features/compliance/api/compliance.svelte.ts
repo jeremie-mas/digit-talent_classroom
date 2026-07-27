@@ -1,4 +1,4 @@
-import { BaseApi, digit-talent } from '$lib/utils/services/api';
+import { BaseApi, digitTalent } from '$lib/utils/services/api';
 
 import type { ComplianceOverviewData, ComplianceOverviewRequest } from '../utils/types';
 
@@ -13,7 +13,7 @@ class ComplianceApi extends BaseApi {
     this.loading = true;
     this.lastFetchedOrgId = orgId;
     await this.execute<ComplianceOverviewRequest>({
-      requestFn: () => digit - talent.dash['compliance-overview'].$get({ query: { orgId } }),
+      requestFn: () => digitTalent.dash['compliance-overview'].$get({ query: { orgId } }),
       logContext: 'fetching org compliance overview',
       onSuccess: (response) => {
         this.overview = response.data;

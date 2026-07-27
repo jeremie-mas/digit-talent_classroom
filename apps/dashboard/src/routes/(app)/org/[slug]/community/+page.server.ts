@@ -1,5 +1,5 @@
 import type { CommunityQuestionsSuccess } from '$features/community/utils/types';
-import { digit-talent, getApiHeaders } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
 export const load = async ({ parent, cookies }) => {
@@ -12,7 +12,7 @@ export const load = async ({ parent, cookies }) => {
   }
 
   const result = await safeServerApi<CommunityQuestionsSuccess>(() =>
-    digit - talent.community.$get({ query: { orgId } }, getApiHeaders(cookies, orgId))
+    digitTalent.community.$get({ query: { orgId } }, getApiHeaders(cookies, orgId))
   );
   const questions = result.ok ? result.body.data : [];
 

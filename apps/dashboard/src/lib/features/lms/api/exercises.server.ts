@@ -1,5 +1,5 @@
 import type { GetLMSExercisesSuccess, LMSExercise } from './exercises.svelte';
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 
 /**
@@ -16,7 +16,7 @@ export class LMSExercisesApiServer {
   static async fetchLMSExercises(orgId: string): Promise<LMSExercise[] | null> {
     try {
       const result = await safeServerApi<GetLMSExercisesSuccess>(() =>
-        digit - talent.organization[':orgId'].exercises.lms.$get(
+        digitTalent.organization[':orgId'].exercises.lms.$get(
           {
             param: { orgId }
           },

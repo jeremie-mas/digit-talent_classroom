@@ -1,7 +1,7 @@
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
-type GetPublicCoursesRequest = typeof digit-talent.organization.courses.public.$get;
+type GetPublicCoursesRequest = typeof digitTalent.organization.courses.public.$get;
 type GetPublicCoursesSuccess = Extract<InferResponseType<GetPublicCoursesRequest>, { success: true }>;
 
 export const load = async ({ parent }) => {
@@ -29,7 +29,7 @@ export const load = async ({ parent }) => {
   }
 
   const coursesResult = await safeServerApi<GetPublicCoursesSuccess>(() =>
-    digit - talent.organization.courses.public.$get({
+    digitTalent.organization.courses.public.$get({
       query: { siteName }
     })
   );

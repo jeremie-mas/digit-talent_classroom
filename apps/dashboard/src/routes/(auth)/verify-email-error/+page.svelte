@@ -42,7 +42,7 @@
   });
 
   function handleSupport() {
-    window.open('mailto:help@digit-talent.com?subject=Email Verification Issue&body=Error Type: ' + type, '_blank');
+    window.open('mailto:help@digitTalent.com?subject=Email Verification Issue&body=Error Type: ' + type, '_blank');
   }
 </script>
 

@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 
 import { snackbar } from '$features/ui/snackbar/store';
 
@@ -13,11 +13,11 @@ export interface Quiz {
   updatedAt: string;
 }
 
-export type QuizListRequest = (typeof digit-talent.organization)[':orgId']['quiz']['$get'];
-export type QuizGetRequest = (typeof digit-talent.organization)[':orgId']['quiz'][':quizId']['$get'];
-export type QuizCreateRequest = (typeof digit-talent.organization)[':orgId']['quiz']['$post'];
-export type QuizUpdateRequest = (typeof digit-talent.organization)[':orgId']['quiz'][':quizId']['$put'];
-export type QuizDeleteRequest = (typeof digit-talent.organization)[':orgId']['quiz'][':quizId']['$delete'];
+export type QuizListRequest = (typeof digitTalent.organization)[':orgId']['quiz']['$get'];
+export type QuizGetRequest = (typeof digitTalent.organization)[':orgId']['quiz'][':quizId']['$get'];
+export type QuizCreateRequest = (typeof digitTalent.organization)[':orgId']['quiz']['$post'];
+export type QuizUpdateRequest = (typeof digitTalent.organization)[':orgId']['quiz'][':quizId']['$put'];
+export type QuizDeleteRequest = (typeof digitTalent.organization)[':orgId']['quiz'][':quizId']['$delete'];
 
 /**
  * API class for quiz operations
@@ -32,7 +32,7 @@ export class QuizApi extends BaseApiWithErrors {
   async list(orgId: string) {
     await this.execute<QuizListRequest>({
       requestFn: () =>
-        digit - talent.organization[':orgId'].quiz.$get({
+        digitTalent.organization[':orgId'].quiz.$get({
           param: { orgId }
         }),
       logContext: 'listing quizzes',
@@ -55,7 +55,7 @@ export class QuizApi extends BaseApiWithErrors {
   async get(orgId: string, quizId: string) {
     await this.execute<QuizGetRequest>({
       requestFn: () =>
-        digit - talent.organization[':orgId'].quiz[':quizId'].$get({
+        digitTalent.organization[':orgId'].quiz[':quizId'].$get({
           param: { orgId, quizId }
         }),
       logContext: 'fetching quiz',
@@ -78,7 +78,7 @@ export class QuizApi extends BaseApiWithErrors {
   async create(orgId: string, data: { title: string; questions?: any[]; timelimit?: string; theme?: string }) {
     await this.execute<QuizCreateRequest>({
       requestFn: () =>
-        digit - talent.organization[':orgId'].quiz.$post({
+        digitTalent.organization[':orgId'].quiz.$post({
           param: { orgId },
           json: data
         }),
@@ -108,7 +108,7 @@ export class QuizApi extends BaseApiWithErrors {
   ) {
     await this.execute<QuizUpdateRequest>({
       requestFn: () =>
-        digit - talent.organization[':orgId'].quiz[':quizId'].$put({
+        digitTalent.organization[':orgId'].quiz[':quizId'].$put({
           param: { orgId, quizId },
           json: data
         }),
@@ -135,7 +135,7 @@ export class QuizApi extends BaseApiWithErrors {
   async delete(orgId: string, quizId: string) {
     await this.execute<QuizDeleteRequest>({
       requestFn: () =>
-        digit - talent.organization[':orgId'].quiz[':quizId'].$delete({
+        digitTalent.organization[':orgId'].quiz[':quizId'].$delete({
           param: { orgId, quizId }
         }),
       logContext: 'deleting quiz',

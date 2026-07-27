@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type {
   GetOrgCoursesRequest,
   GetOrgCoursesRequestQuery,
@@ -91,7 +91,7 @@ export class CoursesApi extends BaseApiWithErrors {
 
     const response = await this.execute<GetOrgCoursesRequest>({
       requestFn: () =>
-        digit - talent.organization.courses.$get(
+        digitTalent.organization.courses.$get(
           {
             query: requestQuery
           },
@@ -124,7 +124,7 @@ export class CoursesApi extends BaseApiWithErrors {
    */
   async getEnrolledCourses() {
     return this.execute<GetUserEnrolledCoursesRequest>({
-      requestFn: () => digit - talent.organization.courses.enrolled.$get({}),
+      requestFn: () => digitTalent.organization.courses.enrolled.$get({}),
       logContext: 'fetching enrolled courses',
       onSuccess: (response) => {
         if (response.data) {
@@ -145,7 +145,7 @@ export class CoursesApi extends BaseApiWithErrors {
 
     await this.execute<GetRecommendedCoursesRequest>({
       requestFn: () =>
-        digit - talent.organization.courses.recommended.$get({
+        digitTalent.organization.courses.recommended.$get({
           query
         }),
       logContext: 'fetching recommended courses',

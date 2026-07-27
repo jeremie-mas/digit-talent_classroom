@@ -1,6 +1,6 @@
 import type { Cookies } from '@sveltejs/kit';
 import { authServerClient } from './server';
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 import { getCioCookieString } from '$lib/utils/functions/cookies';
 import { getRequestBaseUrl } from '$lib/utils/services/api';
 
@@ -26,7 +26,7 @@ export const getSessionData = async (cookies: Cookies): Promise<App.Locals | nul
 };
 
 export async function getThroughTrpc(allCookies: string) {
-  const session = await digit - talent.session.$get(undefined, {
+  const session = await digitTalent.session.$get(undefined, {
     headers: {
       cookie: allCookies
     }

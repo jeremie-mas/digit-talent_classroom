@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type {
   CommunityQuestionSuccess,
   CommunityQuestionsSuccess,
@@ -72,8 +72,8 @@ class CommunityApi extends BaseApiWithErrors {
    * @param orgId Organization ID
    */
   async fetchCommunityQuestions({ orgId }: { orgId: string }) {
-    await this.execute < typeof digit - talent.community.$get > ({
-      requestFn: () => digit - talent.community.$get({ query: { orgId } }),
+    await this.execute < typeof digitTalent.community.$get > ({
+      requestFn: () => digitTalent.community.$get({ query: { orgId } }),
       logContext: 'fetching community questions',
       onSuccess: (response) => {
         this.questions = response.data;
@@ -91,8 +91,8 @@ class CommunityApi extends BaseApiWithErrors {
    * @param slug Question slug
    */
   async fetchCommunityQuestion({ slug }: { slug: string }) {
-    await this.execute < (typeof digit - talent.community)[':slug']['$get'] > ({
-      requestFn: () => digit - talent.community[':slug'].$get({ param: { slug } }),
+    await this.execute < (typeof digitTalent.community)[':slug']['$get'] > ({
+      requestFn: () => digitTalent.community[':slug'].$get({ param: { slug } }),
       logContext: 'fetching community question',
       onSuccess: (response) => {
         if (response.data) {
@@ -132,7 +132,7 @@ class CommunityApi extends BaseApiWithErrors {
 
     await this.execute<CreateCommunityQuestionRequest>({
       requestFn: () =>
-        digit - talent.community.$post({
+        digitTalent.community.$post({
           json: {
             title: result.data.title,
             body: result.data.body,
@@ -197,7 +197,7 @@ class CommunityApi extends BaseApiWithErrors {
     this.isCommenting = true;
     await this.execute<CreateCommentRequest>({
       requestFn: () =>
-        digit - talent.community[':id'].comment.$post({
+        digitTalent.community[':id'].comment.$post({
           param: { id: String(questionId) },
           json: {
             body: result.data.body,
@@ -247,7 +247,7 @@ class CommunityApi extends BaseApiWithErrors {
   async upvotePost({ id, isQuestion }: { id: number | string; isQuestion: boolean }) {
     await this.execute<UpvotePostRequest>({
       requestFn: () =>
-        digit - talent.community[':id'].upvote.$post({
+        digitTalent.community[':id'].upvote.$post({
           param: { id: id.toString() },
           json: { isQuestion }
         }),
@@ -297,7 +297,7 @@ class CommunityApi extends BaseApiWithErrors {
     this.isEditing = true;
     await this.execute<UpdateQuestionRequest>({
       requestFn: () =>
-        digit - talent.community[':id'].$put({
+        digitTalent.community[':id'].$put({
           param: { id: String(questionId) },
           json: {
             title: result.data.title,
@@ -366,8 +366,8 @@ class CommunityApi extends BaseApiWithErrors {
    * @param questionId Question ID
    */
   async deleteQuestion(questionId: string) {
-    await this.execute < (typeof digit - talent.community)[':id']['$delete'] > ({
-      requestFn: () => digit - talent.community[':id'].$delete({ param: { id: questionId } }),
+    await this.execute < (typeof digitTalent.community)[':id']['$delete'] > ({
+      requestFn: () => digitTalent.community[':id'].$delete({ param: { id: questionId } }),
       logContext: 'deleting community question',
       onSuccess: () => {
         // Show success message
@@ -394,9 +394,9 @@ class CommunityApi extends BaseApiWithErrors {
    * @param commentId Comment ID
    */
   async deleteComment(commentId: string) {
-    await this.execute < (typeof digit - talent.community)[':id']['comment']['$delete'] > ({
+    await this.execute < (typeof digitTalent.community)[':id']['comment']['$delete'] > ({
       requestFn: () =>
-        digit - talent.community[':id'].comment.$delete({
+        digitTalent.community[':id'].comment.$delete({
           param: { id: commentId }
         }),
       logContext: 'deleting community comment',

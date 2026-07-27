@@ -1,4 +1,4 @@
-import { digit-talent } from './api';
+import { digitTalent } from './api';
 
 /**
  * Uploads an image file to R2 storage and returns the public URL
@@ -8,7 +8,7 @@ import { digit-talent } from './api';
  */
 export async function uploadImage(file: File): Promise<string> {
   try {
-    const response = await digit - talent.media.image.$post({
+    const response = await digitTalent.media.image.$post({
       form: {
         file: file
       }

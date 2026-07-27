@@ -1,4 +1,4 @@
-import { digit-talent, getApiHeaders } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
 import type { GetUserCourseAnalyticsSuccess, UserCourseAnalytics } from '$features/course/utils/types';
@@ -15,7 +15,7 @@ export const load = async ({ params, cookies }) => {
 
   try {
     const result = await safeServerApi<GetUserCourseAnalyticsSuccess>(() =>
-      digit - talent.course[':courseId']['members'][':userId']['analytics'].$get(
+      digitTalent.course[':courseId']['members'][':userId']['analytics'].$get(
         {
           param: { courseId, userId: personId },
           query: { includeProgressImpact: 'true' }

@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type {
   CreateExerciseFromTemplateRequest,
   CreateExerciseRequest,
@@ -43,7 +43,7 @@ export class ExerciseApi extends BaseApiWithErrors {
   async get(courseId: string, exerciseId: string) {
     await this.execute<GetExerciseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].$get({
+        digitTalent.course[':courseId'].exercise[':exerciseId'].$get({
           param: { courseId, exerciseId }
         }),
       logContext: 'fetching exercise',
@@ -72,7 +72,7 @@ export class ExerciseApi extends BaseApiWithErrors {
     });
 
     try {
-      const res = await digit - talent.course[':courseId'].exercise[':exerciseId'].notify.$post({
+      const res = await digitTalent.course[':courseId'].exercise[':exerciseId'].notify.$post({
         param: { courseId, exerciseId }
       });
       const body = await res.json();
@@ -85,7 +85,7 @@ export class ExerciseApi extends BaseApiWithErrors {
       const maxPolls = 60;
 
       for (let pollCount = 0; pollCount < maxPolls; pollCount++) {
-        const statusRes = await digit - talent.course[':courseId'].exercise[':exerciseId'].notify[':jobId'].$get({
+        const statusRes = await digitTalent.course[':courseId'].exercise[':exerciseId'].notify[':jobId'].$get({
           param: { courseId, exerciseId, jobId },
           query: { pollCount: String(pollCount) }
         });
@@ -142,7 +142,7 @@ export class ExerciseApi extends BaseApiWithErrors {
 
     await this.execute<CreateExerciseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise.$post({
+        digitTalent.course[':courseId'].exercise.$post({
           param: { courseId },
           json: result.data
         }),
@@ -184,7 +184,7 @@ export class ExerciseApi extends BaseApiWithErrors {
     this.errors = {};
     await this.execute<UpdateExerciseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].$put({
+        digitTalent.course[':courseId'].exercise[':exerciseId'].$put({
           param: { courseId, exerciseId },
           json: result.data
         }),
@@ -219,7 +219,7 @@ export class ExerciseApi extends BaseApiWithErrors {
   async delete(courseId: string, exerciseId: string) {
     await this.execute<DeleteExerciseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].$delete({
+        digitTalent.course[':courseId'].exercise[':exerciseId'].$delete({
           param: { courseId, exerciseId }
         }),
       logContext: 'deleting exercise',
@@ -250,7 +250,7 @@ export class ExerciseApi extends BaseApiWithErrors {
 
     return await this.execute<SubmitExerciseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].submission.$post({
+        digitTalent.course[':courseId'].exercise[':exerciseId'].submission.$post({
           param: { courseId, exerciseId },
           json: result.data
         }),
@@ -292,7 +292,7 @@ export class ExerciseApi extends BaseApiWithErrors {
 
     return await this.execute<VideoRecordingUploadInitRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].question[':questionId'][
+        digitTalent.course[':courseId'].exercise[':exerciseId'].question[':questionId'][
           'video-recording'
         ].upload.init.$post({
           param: { courseId, exerciseId, questionId: String(questionId) },
@@ -316,7 +316,7 @@ export class ExerciseApi extends BaseApiWithErrors {
 
     return await this.execute<VideoRecordingUploadCompleteRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].question[':questionId'][
+        digitTalent.course[':courseId'].exercise[':exerciseId'].question[':questionId'][
           'video-recording'
         ].upload.complete.$post({
           param: { courseId, exerciseId, questionId: String(questionId) },
@@ -334,7 +334,7 @@ export class ExerciseApi extends BaseApiWithErrors {
   ) {
     return await this.execute<VideoRecordingPlaybackRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].exercise[':exerciseId'].submission[':submissionId'].question[':questionId'][
+        digitTalent.course[':courseId'].exercise[':exerciseId'].submission[':submissionId'].question[':questionId'][
           'video-recording'
         ].playback.$get({
           param: { courseId, exerciseId, submissionId, questionId: String(questionId) }
@@ -358,7 +358,7 @@ export class ExerciseApi extends BaseApiWithErrors {
     const templateIdValue = Number(templateId);
     await this.execute<CreateExerciseFromTemplateRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId']['exercise']['from-template'].$post({
+        digitTalent.course[':courseId']['exercise']['from-template'].$post({
           param: { courseId },
           json: {
             lessonId: options.lessonId,

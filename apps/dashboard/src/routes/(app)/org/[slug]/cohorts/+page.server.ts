@@ -1,7 +1,7 @@
-import { digit-talent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
-type GetCohortsRequest = typeof digit-talent.cohort.$get;
+type GetCohortsRequest = typeof digitTalent.cohort.$get;
 type GetCohortsSuccess = Extract<InferResponseType<GetCohortsRequest>, { success: true }>;
 
 export const load = async ({ parent, locals, cookies }) => {
@@ -12,7 +12,7 @@ export const load = async ({ parent, locals, cookies }) => {
   }
 
   const result = await safeServerApi<GetCohortsSuccess>(() =>
-    digit - talent.cohort.$get({ query: { organizationId: orgId } }, getApiHeaders(cookies, orgId))
+    digitTalent.cohort.$get({ query: { organizationId: orgId } }, getApiHeaders(cookies, orgId))
   );
 
   return {

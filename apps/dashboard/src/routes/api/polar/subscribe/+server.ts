@@ -3,7 +3,7 @@ import { PLANS } from '@cio/utils/plans';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import type { RequestEvent } from './$types';
-import { digit-talent, getApiHeaders } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders } from '$lib/utils/services/api';
 
 const SUBSCRIPTION_PRODUCT_IDS = new Set(
   Object.values(PLANS)
@@ -27,7 +27,7 @@ export const GET = async ({ url, locals, cookies }: RequestEvent) => {
     return new Response('Missing orgId', { status: 400 });
   }
 
-  const accountResponse = await digit - talent.account.$get(undefined, getApiHeaders(cookies));
+  const accountResponse = await digitTalent.account.$get(undefined, getApiHeaders(cookies));
 
   if (!accountResponse.ok) {
     return new Response('Failed to fetch account data', { status: 500 });

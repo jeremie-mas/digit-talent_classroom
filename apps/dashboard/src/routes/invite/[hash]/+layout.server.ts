@@ -1,16 +1,16 @@
 import { getOrgBySiteName } from '$features/org/api/org.server';
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 import { error } from '@sveltejs/kit';
 
-type PreviewOrganizationInviteRequest = (typeof digit-talent.invite.organization)[':token']['preview']['$get'];
+type PreviewOrganizationInviteRequest = (typeof digitTalent.invite.organization)[':token']['preview']['$get'];
 type PreviewOrganizationInviteSuccess = Extract<InferResponseType<PreviewOrganizationInviteRequest>, { success: true }>;
 
 export const load = async ({ params = { hash: '' } }) => {
   try {
     const token = decodeURIComponent(params.hash);
     const result = await safeServerApi<PreviewOrganizationInviteSuccess>(() =>
-      digit - talent.invite.organization[':token'].preview.$get(
+      digitTalent.invite.organization[':token'].preview.$get(
         {
           param: { token }
         },

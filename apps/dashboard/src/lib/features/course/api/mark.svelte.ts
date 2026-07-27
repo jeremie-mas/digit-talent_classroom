@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type { GetMarksRequest, Marks } from '../utils/types';
 
 import { snackbar } from '$features/ui/snackbar/store';
@@ -15,7 +15,7 @@ export class MarkApi extends BaseApiWithErrors {
   async getMarks(courseId: string) {
     await this.execute<GetMarksRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].mark.$get({
+        digitTalent.course[':courseId'].mark.$get({
           param: { courseId }
         }),
       logContext: 'fetching marks',

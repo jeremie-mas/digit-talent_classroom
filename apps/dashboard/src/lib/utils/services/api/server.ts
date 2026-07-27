@@ -24,7 +24,7 @@ function getServerApiErrorMessage(error: unknown): string {
  *
  * @example
  * ```typescript
- * const response = await digit-talent.organization.$get(
+ * const response = await digitTalent.organization.$get(
  *   { query: { siteName } },
  *   getApiKeyHeaders()
  * );

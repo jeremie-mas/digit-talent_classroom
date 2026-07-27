@@ -1,4 +1,4 @@
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import type {
   TCreateWidget,
   TUpdateWidget,
@@ -7,13 +7,13 @@ import type {
   TWidgetPayload
 } from '@cio/utils/validation/widget';
 
-export type GetWidgetsRequest = (typeof digit-talent.organization)['widgets']['$get'];
-export type GetWidgetDetailRequest = (typeof digit-talent.organization)['widgets'][':widgetId']['$get'];
-export type CreateWidgetRequest = (typeof digit-talent.organization)['widgets']['$post'];
-export type UpdateWidgetRequest = (typeof digit-talent.organization)['widgets'][':widgetId']['$put'];
-export type PublishWidgetRequest = (typeof digit-talent.organization)['widgets'][':widgetId']['publish']['$post'];
-export type RollbackWidgetRequest = (typeof digit-talent.organization)['widgets'][':widgetId']['rollback']['$post'];
-export type DeleteWidgetRequest = (typeof digit-talent.organization)['widgets'][':widgetId']['$delete'];
+export type GetWidgetsRequest = (typeof digitTalent.organization)['widgets']['$get'];
+export type GetWidgetDetailRequest = (typeof digitTalent.organization)['widgets'][':widgetId']['$get'];
+export type CreateWidgetRequest = (typeof digitTalent.organization)['widgets']['$post'];
+export type UpdateWidgetRequest = (typeof digitTalent.organization)['widgets'][':widgetId']['$put'];
+export type PublishWidgetRequest = (typeof digitTalent.organization)['widgets'][':widgetId']['publish']['$post'];
+export type RollbackWidgetRequest = (typeof digitTalent.organization)['widgets'][':widgetId']['rollback']['$post'];
+export type DeleteWidgetRequest = (typeof digitTalent.organization)['widgets'][':widgetId']['$delete'];
 
 export type GetWidgetsSuccess = Extract<InferResponseType<GetWidgetsRequest>, { success: true }>;
 export type WidgetListItem = GetWidgetsSuccess['data'][number];

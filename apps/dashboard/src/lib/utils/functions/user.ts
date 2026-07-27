@@ -1,9 +1,9 @@
 import type { TProfile } from '@cio/db/types';
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 
 export async function getProfile(email: string): Promise<TProfile | null> {
   try {
-    const response = await digit - talent.account.profile.$get({
+    const response = await digitTalent.account.profile.$get({
       query: { email }
     });
 

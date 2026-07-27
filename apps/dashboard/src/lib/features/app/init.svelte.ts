@@ -1,4 +1,4 @@
-import { BaseApi, digit-talent } from '$lib/utils/services/api';
+import { BaseApi, digitTalent } from '$lib/utils/services/api';
 import {
   currentOrg,
   getAppOrigin,
@@ -151,7 +151,7 @@ class AppInitApi extends BaseApi {
 
   private async fetchAccountData(): Promise<AccountSuccess | undefined> {
     try {
-      const response = await digit - talent.account.$get();
+      const response = await digitTalent.account.$get();
       const result = (await response.json()) as AccountResponse;
 
       if (!result?.success) {
@@ -198,7 +198,7 @@ class AppInitApi extends BaseApi {
 
   private async fetchPendingOrgInvite(orgId: string): Promise<PendingOrgInvite | null> {
     try {
-      const response = await digit - talent.invite.organization.pending.$get({}, { headers: { 'cio-org-id': orgId } });
+      const response = await digitTalent.invite.organization.pending.$get({}, { headers: { 'cio-org-id': orgId } });
       const result = await response.json();
 
       if (result.success && result.data) {
@@ -213,7 +213,7 @@ class AppInitApi extends BaseApi {
 
   private async autoJoinOnTenantSite(orgId: string): Promise<boolean> {
     try {
-      const response = await digit - talent.organization['auto-join'].$post(
+      const response = await digitTalent.organization['auto-join'].$post(
         {},
         { headers: { 'cio-org-id': orgId } }
       );
@@ -492,7 +492,7 @@ class AppInitApi extends BaseApi {
 
     await authClient.getSession({ query: { disableCookieCache: true } });
 
-    const response = await digit - talent.account.$get();
+    const response = await digitTalent.account.$get();
     const accountData = (await response.json()) as AccountResponse;
     if (accountData?.success) {
       this.data = accountData;

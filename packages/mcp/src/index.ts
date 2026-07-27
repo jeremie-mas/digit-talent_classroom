@@ -1,4 +1,4 @@
-import { digit-talentApiClient, digit - talentApiError } from './api-client';
+import { DigitTalentApiClient, DigitTalentApiError } from './api-client';
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -7,7 +7,7 @@ import { registerCourseDraftTools } from './tools/course-drafts';
 
 async function main() {
   const config = getConfig();
-  const apiClient = new digit - talentApiClient(config);
+  const apiClient = new DigitTalentApiClient(config);
   const server = new McpServer({
     name: 'digit-talent-course-authoring',
     version: '0.0.1'
@@ -24,7 +24,7 @@ async function main() {
 }
 
 main().catch((error: unknown) => {
-  if (error instanceof digit - talentApiError) {
+  if (error instanceof DigitTalentApiError) {
     console.error(
       JSON.stringify({
         error: error.message,

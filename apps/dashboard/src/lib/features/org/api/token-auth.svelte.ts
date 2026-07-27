@@ -5,7 +5,7 @@ import type {
   GetTokenAuthRequest,
   RotateTokenAuthRequest
 } from '$features/org/utils/types';
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 
 import { snackbar } from '$features/ui/snackbar/store';
 
@@ -16,7 +16,7 @@ export interface TokenAuthStatus {
 }
 
 const tokenAuthClient = (
-  digit - talent.organization as {
+  digitTalent.organization as {
     'token-auth': {
       $get: () => Promise<Response>;
       $post: () => Promise<Response>;

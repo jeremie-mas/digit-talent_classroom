@@ -4,7 +4,7 @@
   import type { MediaPlayerOptions } from '../types';
   import { isYoutubeUrl, getYoutubeVideoId } from '../utils';
   import { PLYR_DEFAULT_CONTROLS } from './constants';
-  import { digit-talent } from '$lib/utils/services/api';
+  import { digitTalent } from '$lib/utils/services/api';
   import type Plyr from 'plyr';
 
   /**
@@ -25,7 +25,7 @@
     if (!match) return src;
 
     const [, assetId, rest] = match;
-    const built = digit-talent.hls[':assetId']['*'].$url({ param: { assetId } });
+    const built = digitTalent.hls[':assetId']['*'].$url({ param: { assetId } });
     return built.toString().replace(/\/\*$/, '') + '/' + rest;
   }
 

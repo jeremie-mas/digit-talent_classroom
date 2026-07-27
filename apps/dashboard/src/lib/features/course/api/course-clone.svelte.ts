@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import { copyCourseModal, copyCourseModalInitialState } from '../utils/store';
 
 import type { CloneCourseRequest } from '../utils/types';
@@ -45,7 +45,7 @@ export class CourseCloneApi extends BaseApiWithErrors {
 
     await this.execute<CloneCourseRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].clone.$post({
+        digitTalent.course[':courseId'].clone.$post({
           param: { courseId },
           json: result.data
         }),

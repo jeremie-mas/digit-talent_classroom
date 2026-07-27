@@ -1,5 +1,5 @@
 import type { GetExerciseSuccess, ListExerciseSubmissionsSuccess } from '$features/course/utils/types';
-import { digit-talent, getApiHeaders } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
 export const load = async ({ params, cookies }) => {
@@ -15,10 +15,10 @@ export const load = async ({ params, cookies }) => {
 
   const [exerciseResult, overviewResult] = await Promise.all([
     safeServerApi<GetExerciseSuccess>(() =>
-      digit - talent.course[':courseId'].exercise[':exerciseId'].$get({ param: { courseId, exerciseId } }, headers)
+      digitTalent.course[':courseId'].exercise[':exerciseId'].$get({ param: { courseId, exerciseId } }, headers)
     ),
     safeServerApi<ListExerciseSubmissionsSuccess>(() =>
-      digit - talent.course[':courseId'].exercise[':exerciseId']['submissions'].$get(
+      digitTalent.course[':courseId'].exercise[':exerciseId']['submissions'].$get(
         { param: { courseId, exerciseId } },
         headers
       )

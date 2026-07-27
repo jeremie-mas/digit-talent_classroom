@@ -1,8 +1,8 @@
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 
 export async function queryUnsplash(searchQuery: string) {
   try {
-    const response = await digit - talent.unsplash.$post({
+    const response = await digitTalent.unsplash.$post({
       json: { searchQuery }
     });
 

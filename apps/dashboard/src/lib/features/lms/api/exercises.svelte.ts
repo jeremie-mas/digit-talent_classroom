@@ -1,6 +1,6 @@
-import { BaseApiWithErrors, digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetLMSExercisesRequest = (typeof digit-talent.organization)[':orgId']['exercises']['lms']['$get'];
+export type GetLMSExercisesRequest = (typeof digitTalent.organization)[':orgId']['exercises']['lms']['$get'];
 export type GetLMSExercisesResponse = InferResponseType<GetLMSExercisesRequest>;
 export type GetLMSExercisesSuccess = Extract<GetLMSExercisesResponse, { success: true }>;
 export type LMSExercise = GetLMSExercisesSuccess['data'][number];
@@ -19,7 +19,7 @@ class LMSExercisesApi extends BaseApiWithErrors {
    */
   async fetchLMSExercises(orgId: string) {
     return this.execute<GetLMSExercisesRequest>({
-      requestFn: () => digit - talent.organization[':orgId'].exercises.lms.$get({ param: { orgId } }),
+      requestFn: () => digitTalent.organization[':orgId'].exercises.lms.$get({ param: { orgId } }),
       logContext: 'fetching LMS exercises',
       onSuccess: (response) => {
         if (response.data) {

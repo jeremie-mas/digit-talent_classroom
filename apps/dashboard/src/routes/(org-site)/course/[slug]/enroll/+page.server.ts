@@ -1,10 +1,10 @@
 import type { CourseBySlugWithOrg, GetCourseBySlugRequest } from '$features/course/utils/types';
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 import { calcCourseDiscount } from '$lib/utils/functions/course';
 import { error } from '@sveltejs/kit';
 
-type GetStudentInvitePreviewRequest = (typeof digit-talent.invite.student)[':token']['$get'];
+type GetStudentInvitePreviewRequest = (typeof digitTalent.invite.student)[':token']['$get'];
 type GetStudentInvitePreviewSuccess = Extract<InferResponseType<GetStudentInvitePreviewRequest>, { success: true }>;
 type GetCourseBySlugSuccess = Extract<InferResponseType<GetCourseBySlugRequest>, { success: true }>;
 
@@ -18,7 +18,7 @@ export const load = async ({ params, url }) => {
 
   if (inviteToken) {
     const inviteResult = await safeServerApi<GetStudentInvitePreviewSuccess>(() =>
-      digit - talent.invite.student[':token'].$get({ param: { token: inviteToken } }, getApiKeyHeaders())
+      digitTalent.invite.student[':token'].$get({ param: { token: inviteToken } }, getApiKeyHeaders())
     );
 
     if (!inviteResult.ok || !inviteResult.body.data) {
@@ -57,7 +57,7 @@ export const load = async ({ params, url }) => {
   }
 
   const courseResult = await safeServerApi<GetCourseBySlugSuccess>(() =>
-    digit - talent.course.slug[':slug'].$get({
+    digitTalent.course.slug[':slug'].$get({
       param: { slug }
     })
   );

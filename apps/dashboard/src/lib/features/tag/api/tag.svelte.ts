@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, digit-talent } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import type {
   CreateTagGroupRequest,
   CreateTagRequest,
@@ -28,7 +28,7 @@ class TagApi extends BaseApiWithErrors {
 
   async getTagGroups() {
     return this.execute<GetTagGroupsRequest>({
-      requestFn: () => digit - talent.organization.tags.$get(),
+      requestFn: () => digitTalent.organization.tags.$get(),
       logContext: 'fetching organization tags',
       onSuccess: (response) => {
         this.tagGroups = response.data;
@@ -50,7 +50,7 @@ class TagApi extends BaseApiWithErrors {
 
     await this.execute<CreateTagGroupRequest>({
       requestFn: () =>
-        digit - talent.organization.tags.groups.$post({
+        digitTalent.organization.tags.groups.$post({
           json: parsed.data
         }),
       logContext: 'creating tag group',
@@ -90,7 +90,7 @@ class TagApi extends BaseApiWithErrors {
 
     await this.execute<UpdateTagGroupRequest>({
       requestFn: () =>
-        digit - talent.organization.tags.groups[':groupId'].$put({
+        digitTalent.organization.tags.groups[':groupId'].$put({
           param: { groupId },
           json: parsed.data
         }),
@@ -131,7 +131,7 @@ class TagApi extends BaseApiWithErrors {
 
     await this.execute<CreateTagRequest>({
       requestFn: () =>
-        digit - talent.organization.tags.$post({
+        digitTalent.organization.tags.$post({
           json: parsed.data
         }),
       logContext: 'creating tag',
@@ -171,7 +171,7 @@ class TagApi extends BaseApiWithErrors {
 
     await this.execute<UpdateTagRequest>({
       requestFn: () =>
-        digit - talent.organization.tags[':tagId'].$put({
+        digitTalent.organization.tags[':tagId'].$put({
           param: { tagId },
           json: parsed.data
         }),
@@ -204,7 +204,7 @@ class TagApi extends BaseApiWithErrors {
   async getCourseTags(courseId: string) {
     return this.execute<GetCourseTagsRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].tags.$get({
+        digitTalent.course[':courseId'].tags.$get({
           param: { courseId }
         }),
       logContext: 'fetching course tags',
@@ -236,7 +236,7 @@ class TagApi extends BaseApiWithErrors {
 
     await this.execute<UpdateCourseTagsRequest>({
       requestFn: () =>
-        digit - talent.course[':courseId'].tags.$put({
+        digitTalent.course[':courseId'].tags.$put({
           param: { courseId },
           json: parsed.data
         }),

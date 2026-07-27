@@ -1,7 +1,7 @@
-import { digit-talent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
-type GetOrganizationSetupRequest = typeof digit-talent.organization.setup.$get;
+type GetOrganizationSetupRequest = typeof digitTalent.organization.setup.$get;
 type GetOrganizationSetupSuccess = Extract<InferResponseType<GetOrganizationSetupRequest>, { success: true }>;
 
 export const load = async ({ params, parent, cookies }) => {
@@ -14,7 +14,7 @@ export const load = async ({ params, parent, cookies }) => {
 
   const setupApiStart = performance.now();
   const result = await safeServerApi<GetOrganizationSetupSuccess>(() =>
-    digit - talent.organization.setup.$get({ query: { siteName } }, getApiHeaders(cookies, orgId))
+    digitTalent.organization.setup.$get({ query: { siteName } }, getApiHeaders(cookies, orgId))
   );
   const setupApiMs = Math.round((performance.now() - setupApiStart) * 100) / 100;
 

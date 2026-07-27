@@ -1,18 +1,18 @@
 import type { MetaTagsProps } from 'svelte-meta-tags';
 
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 import { error } from '@sveltejs/kit';
 
 type GetPublicCourseItemRequest =
-  (typeof digit-talent)['org-site']['course'][':courseSlug']['item'][':itemSlug']['$get'];
+  (typeof digitTalent)['org-site']['course'][':courseSlug']['item'][':itemSlug']['$get'];
 type GetPublicCourseItemSuccess = Extract<InferResponseType<GetPublicCourseItemRequest>, { success: true }>;
 
 export const load = async ({ params = { slug: '', itemSlug: '' }, url, parent }) => {
   const { tree } = await parent();
 
   const itemResult = await safeServerApi<GetPublicCourseItemSuccess>(() =>
-    digit - talent['org-site'].course[':courseSlug'].item[':itemSlug'].$get(
+    digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].$get(
       { param: { courseSlug: params.slug, itemSlug: params.itemSlug } },
       getApiKeyHeaders()
     )

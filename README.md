@@ -173,7 +173,7 @@ The repository also contains shared packages under `packages/` (for example `pac
    pnpm --filter @cio/db db:setup:seed
    ```
 
-   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/digit-talent`
+   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/classroom_dt`
    - Connect with `REDIS_URL=redis://localhost:6379`
    - `db:setup:seed` creates the schema and seeds demo data once Postgres is up. The db scripts run with their own working directory, so they read `DATABASE_URL` from `packages/db/.env` (not `apps/api/.env`).
 

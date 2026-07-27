@@ -1,4 +1,4 @@
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 
 const sendEmail = (sFetch: typeof fetch) => {
   return async (
@@ -12,7 +12,7 @@ const sendEmail = (sFetch: typeof fetch) => {
     }[]
   ) => {
     try {
-      const response = await digit - talent.mail.$post({ json: emailDataArray }, { fetch: sFetch });
+      const response = await digitTalent.mail.$post({ json: emailDataArray }, { fetch: sFetch });
 
       if (!response.ok) {
         console.log('Failed to send emails');

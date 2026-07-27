@@ -1,7 +1,7 @@
-import { digit-talent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders, type InferResponseType } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
-type GetAudienceAnalyticsRequest = (typeof digit-talent.organization.audience)[':userId']['analytics']['$get'];
+type GetAudienceAnalyticsRequest = (typeof digitTalent.organization.audience)[':userId']['analytics']['$get'];
 type GetAudienceAnalyticsSuccess = Extract<InferResponseType<GetAudienceAnalyticsRequest>, { success: true }>;
 
 export const load = async ({ params, parent, cookies }) => {
@@ -19,7 +19,7 @@ export const load = async ({ params, parent, cookies }) => {
   }
 
   const result = await safeServerApi<GetAudienceAnalyticsSuccess>(() =>
-    digit - talent.organization.audience[':userId'].analytics.$get({ param: { userId } }, getApiHeaders(cookies, orgId))
+    digitTalent.organization.audience[':userId'].analytics.$get({ param: { userId } }, getApiHeaders(cookies, orgId))
   );
   const analytics = result.ok ? result.body.data : null;
 

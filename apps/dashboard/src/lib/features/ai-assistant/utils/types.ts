@@ -1,5 +1,5 @@
 import type { UIMessage } from 'ai';
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import type { CourseTemplateId } from '@cio/ai-assistant';
 
 export interface UploadedDocument {
@@ -91,59 +91,59 @@ export interface AiAssistantMessageMetadata {
 
 export type AiAssistantMessage = UIMessage<AiAssistantMessageMetadata>;
 
-export type AgentStatusRequest = typeof digit-talent.agent.status.$get;
+export type AgentStatusRequest = typeof digitTalent.agent.status.$get;
 export type AgentStatusSuccess = Extract<InferResponseType<AgentStatusRequest>, { success: true }>;
 export type AgentStatusData = AgentStatusSuccess['data'];
 
-export type AgentUsageRequest = typeof digit-talent.agent.usage.$get;
+export type AgentUsageRequest = typeof digitTalent.agent.usage.$get;
 export type AgentUsageSuccess = Extract<InferResponseType<AgentUsageRequest>, { success: true }>;
 export type AgentUsageData = AgentUsageSuccess['data'];
 
-export type AgentHistoryGetRequest = typeof digit-talent.agent.history.$get;
+export type AgentHistoryGetRequest = typeof digitTalent.agent.history.$get;
 export type AgentHistoryGetSuccess = Extract<InferResponseType<AgentHistoryGetRequest>, { success: true }>;
 export type AgentHistoryData = AgentHistoryGetSuccess['data'];
 
 export type AgentConversationSummary = AgentHistoryData[number];
 
-export type AgentConversationRequest = (typeof digit-talent.agent.history)[':conversationId']['$get'];
+export type AgentConversationRequest = (typeof digitTalent.agent.history)[':conversationId']['$get'];
 export type AgentConversationSuccess = Extract<InferResponseType<AgentConversationRequest>, { success: true }>;
 export type AgentConversation = Omit<AgentConversationSuccess['data'], 'messages'> & {
   messages: AiAssistantMessage[];
 };
 
-export type AgentConversationCreateRequest = typeof digit-talent.agent.history.$post;
+export type AgentConversationCreateRequest = typeof digitTalent.agent.history.$post;
 export type AgentConversationCreateSuccess = Extract<
   InferResponseType<AgentConversationCreateRequest>,
   { success: true }
 >;
 export type AgentConversationCreateData = AgentConversationCreateSuccess['data'];
 
-export type AgentHistorySaveRequest = (typeof digit-talent.agent.history)[':conversationId']['$put'];
+export type AgentHistorySaveRequest = (typeof digitTalent.agent.history)[':conversationId']['$put'];
 
-export type AgentHistoryRenameRequest = (typeof digit-talent.agent.history)[':conversationId']['$patch'];
+export type AgentHistoryRenameRequest = (typeof digitTalent.agent.history)[':conversationId']['$patch'];
 
-export type AgentHistoryDeleteRequest = (typeof digit-talent.agent.history)[':conversationId']['$delete'];
+export type AgentHistoryDeleteRequest = (typeof digitTalent.agent.history)[':conversationId']['$delete'];
 
-export type CompactConversationRequest = (typeof digit-talent.agent.history)[':conversationId']['compact']['$post'];
+export type CompactConversationRequest = (typeof digitTalent.agent.history)[':conversationId']['compact']['$post'];
 export type CompactConversationSuccess = Extract<InferResponseType<CompactConversationRequest>, { success: true }>;
 
-export type GenerateCourseTitleRequest = (typeof digit-talent.agent)['generate-course-title']['$post'];
+export type GenerateCourseTitleRequest = (typeof digitTalent.agent)['generate-course-title']['$post'];
 export type GenerateCourseTitleSuccess = Extract<InferResponseType<GenerateCourseTitleRequest>, { success: true }>;
 export type GenerateCourseTitleData = GenerateCourseTitleSuccess['data'];
 
-export type AgentRunsListRequest = typeof digit-talent.agent.runs.$get;
+export type AgentRunsListRequest = typeof digitTalent.agent.runs.$get;
 export type AgentRunsListSuccess = Extract<InferResponseType<AgentRunsListRequest>, { success: true }>;
 export type AgentRunsListData = AgentRunsListSuccess['data'];
 export type AgentRunSummary = AgentRunsListData[number];
 
-export type AgentRunCreateRequest = typeof digit-talent.agent.runs.$post;
+export type AgentRunCreateRequest = typeof digitTalent.agent.runs.$post;
 export type AgentRunCreateSuccess = Extract<InferResponseType<AgentRunCreateRequest>, { success: true }>;
 export type AgentRunDetail = AgentRunCreateSuccess['data'];
 export type AgentRun = AgentRunDetail['run'];
 export type AgentRunStep = AgentRunDetail['steps'][number];
 export type AgentRunEvent = AgentRunDetail['events'][number];
 
-export type AgentRunGetRequest = (typeof digit-talent.agent.runs)[':runId']['$get'];
-export type AgentRunCancelRequest = (typeof digit-talent.agent.runs)[':runId']['cancel']['$post'];
-export type AgentRunRetryRequest = (typeof digit-talent.agent.runs)[':runId']['retry']['$post'];
-export type AgentRunResumeRequest = (typeof digit-talent.agent.runs)[':runId']['resume']['$post'];
+export type AgentRunGetRequest = (typeof digitTalent.agent.runs)[':runId']['$get'];
+export type AgentRunCancelRequest = (typeof digitTalent.agent.runs)[':runId']['cancel']['$post'];
+export type AgentRunRetryRequest = (typeof digitTalent.agent.runs)[':runId']['retry']['$post'];
+export type AgentRunResumeRequest = (typeof digitTalent.agent.runs)[':runId']['resume']['$post'];

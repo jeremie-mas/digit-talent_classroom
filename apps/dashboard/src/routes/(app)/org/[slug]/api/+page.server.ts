@@ -1,5 +1,5 @@
 import type { ListAutomationKeysSuccess } from '$features/automation/utils/types';
-import { digit-talent, getApiHeaders } from '$lib/utils/services/api';
+import { digitTalent, getApiHeaders } from '$lib/utils/services/api';
 import { safeServerApi } from '$lib/utils/services/api/server';
 
 export const load = async ({ parent, cookies }) => {
@@ -12,7 +12,7 @@ export const load = async ({ parent, cookies }) => {
   const headers = getApiHeaders(cookies, orgId);
 
   const keysResult = await safeServerApi<ListAutomationKeysSuccess>(() =>
-    digit - talent.organization.automation.keys.$get({ query: { type: 'api' } }, headers)
+    digitTalent.organization.automation.keys.$get({ query: { type: 'api' } }, headers)
   );
 
   return {

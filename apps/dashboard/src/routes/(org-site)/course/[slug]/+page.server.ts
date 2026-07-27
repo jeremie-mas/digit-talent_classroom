@@ -1,14 +1,14 @@
 import type { MetaTagsProps } from 'svelte-meta-tags';
 import type { CourseBySlugWithOrg, GetCourseBySlugRequest } from '$features/course/utils/types';
 import type { GetOrganizationRequest } from '$features/org/utils/types';
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import { getApiKeyHeaders, safeServerApi } from '$lib/utils/services/api/server';
 import { error, redirect } from '@sveltejs/kit';
 
 type GetCourseBySlugSuccess = Extract<InferResponseType<GetCourseBySlugRequest>, { success: true }>;
 type GetOrganizationSuccess = Extract<InferResponseType<GetOrganizationRequest>, { success: true }>;
 
-type GetPublicCourseRequest = (typeof digit-talent)['org-site']['course'][':courseSlug']['$get'];
+type GetPublicCourseRequest = (typeof digitTalent)['org-site']['course'][':courseSlug']['$get'];
 type GetPublicCourseSuccess = Extract<InferResponseType<GetPublicCourseRequest>, { success: true }>;
 
 export const load = async ({ params = { slug: '' }, parent, url }) => {
@@ -17,7 +17,7 @@ export const load = async ({ params = { slug: '' }, parent, url }) => {
   // PUBLIC courses are served by the anonymous org-site endpoint and bypass the
   // regular landing page entirely — redirect straight to the first item.
   const publicTreeResult = await safeServerApi<GetPublicCourseSuccess>(() =>
-    digit - talent['org-site'].course[':courseSlug'].$get({ param: { courseSlug: params.slug } }, getApiKeyHeaders())
+    digitTalent['org-site'].course[':courseSlug'].$get({ param: { courseSlug: params.slug } }, getApiKeyHeaders())
   );
 
   if (publicTreeResult.ok && publicTreeResult.body.data.items.length > 0) {
@@ -26,7 +26,7 @@ export const load = async ({ params = { slug: '' }, parent, url }) => {
   }
 
   const courseResult = await safeServerApi<GetCourseBySlugSuccess>(() =>
-    digit - talent.course.slug[':slug'].$get(
+    digitTalent.course.slug[':slug'].$get(
       {
         param: { slug: params.slug }
       },
@@ -47,7 +47,7 @@ export const load = async ({ params = { slug: '' }, parent, url }) => {
 
   if (!org && courseOrgSiteName) {
     const organizationResult = await safeServerApi<GetOrganizationSuccess>(() =>
-      digit - talent.organization.$get(
+      digitTalent.organization.$get(
         {
           query: { siteName: courseOrgSiteName }
         },

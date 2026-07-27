@@ -1,12 +1,12 @@
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 import type { Component } from 'svelte';
 
-export type SearchOrgRequest = (typeof digit-talent.organization)['search']['$get'];
+export type SearchOrgRequest = (typeof digitTalent.organization)['search']['$get'];
 export type SearchOrgResponse = InferResponseType<SearchOrgRequest>;
 export type SearchOrgSuccess = Extract<SearchOrgResponse, { success: true }>;
 export type SearchOrgData = SearchOrgSuccess['data'];
 
-export type SearchLmsRequest = (typeof digit-talent.organization)['search']['lms']['$get'];
+export type SearchLmsRequest = (typeof digitTalent.organization)['search']['lms']['$get'];
 export type SearchLmsResponse = InferResponseType<SearchLmsRequest>;
 export type SearchLmsSuccess = Extract<SearchLmsResponse, { success: true }>;
 export type SearchLmsData = SearchLmsSuccess['data'];
