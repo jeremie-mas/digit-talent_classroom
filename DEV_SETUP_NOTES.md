@@ -38,7 +38,7 @@ into both files.
 
 **`apps/api/.env`**
 ```bash
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/classroom_dt"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/classroom_dt"
 REDIS_URL="redis://localhost:6379"
 PUBLIC_SERVER_URL="http://localhost:3002"
 TRUSTED_ORIGINS="http://localhost:5173"        # the dashboard dev origin
@@ -126,7 +126,7 @@ enough — developing costs nothing.
 |-------------|-----------------------|----------------------------------|
 | API         | http://localhost:3002 | backend (`API_PORT` default)     |
 | Dashboard   | http://localhost:5173 | Vite dev server                  |
-| Postgres    | localhost:5432        | Docker container `cio-postgres`  |
+| Postgres    | localhost:5433        | Docker container `cio-postgres`  |
 | Redis       | localhost:6379        | Docker container `cio-redis`     |
 | MinIO       | 9000 / console 9001   | only if started (optional)       |
 | jobs-worker | (none)                | background worker, no HTTP port  |
@@ -149,7 +149,7 @@ Seeded accounts use password **`123456`** (verified against the seed's bcrypt ha
 |---------|-------|-----|
 | `no such service: db-init` | `db-init` was removed; the `api` container now runs DB setup | Don't reference `db-init`. For host dev use `db:setup:seed` (Step 4). |
 | `DATABASE_URL or PRIVATE_DATABASE_URL ... required` | `packages/db/.env` missing (db scripts read their own dir) | `cp packages/db/.env.example packages/db/.env` |
-| `password authentication failed for user "postgres"` | `localhost:5432` is another project's Postgres, not digit-talent's | Stop the other container / free port 5432, then recreate: `docker compose -f docker-compose.yaml up -d postgres` |
+| `password authentication failed for user "postgres"` | `localhost:5433` is another project's Postgres, not digit-talent's | Stop the other container / free port 5433, then recreate: `docker compose -f docker-compose.yaml up -d postgres` |
 | `Failed to resolve entry for package "@cio/*"` | shared packages not built (`dist/` missing) | `pnpm build`, then re-run the dev commands |
 | `'rm'/'cp' is not recognized` or `spawn EINVAL` (Windows) | Unix command / `.cmd` spawn in a script | Already fixed in-repo (rimraf, Node copy, `shell:true`). Run `pnpm i` to get latest. |
 | `invalid task configuration … N persistent tasks … concurrency` | `pnpm dev` starts the whole monorepo past turbo's cap | Use scoped `pnpm api:dev` + `pnpm dashboard:dev` instead |

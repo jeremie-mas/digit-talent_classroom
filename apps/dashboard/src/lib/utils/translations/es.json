@@ -1413,6 +1413,10 @@
             "auto_graded_badge": "Auto-grade",
             "manual_grading_required_badge": "Manual grading required",
             "points_required_auto_grade": "Points must be greater than 0 for auto-graded exercises.",
+            "explanation_label": "Explicación de la corrección",
+            "explanation_helper": "Se muestra a los estudiantes solo después de enviar sus respuestas.",
+            "explanation_placeholder": "Explica por qué la respuesta es correcta.",
+            "explanation_title": "Explicación — Pregunta {question}",
             "analytics": {
               "submissions": "Envíos",
               "individual": {

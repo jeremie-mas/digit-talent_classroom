@@ -26,11 +26,7 @@ services:
     healthcheck:
       # Require a successful query so we only pass once Postgres is out of recovery
       # (pg_isready can pass while DB is still in recovery, causing 57P03 on sign-in)
-      test:
-        [
-          'CMD-SHELL',
-          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-digit-talent} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-digit-talent} -tAc 'SELECT 1'"
-        ]
+      test: [ 'CMD-SHELL', "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-digit-talent} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-digit-talent} -tAc 'SELECT 1'" ]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -39,11 +35,11 @@ services:
   redis:
     image: redis:7-alpine
     container_name: cio-redis
-    command: ['redis-server', '--appendonly', 'yes']
+    command: [ 'redis-server', '--appendonly', 'yes' ]
     volumes:
       - redis-data:/data
     healthcheck:
-      test: ['CMD', 'redis-cli', 'ping']
+      test: [ 'CMD', 'redis-cli', 'ping' ]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -70,17 +66,7 @@ services:
     depends_on:
       - minio
     entrypoint: >
-      /bin/sh -c "
-      echo 'Waiting for MinIO to be ready...';
-      sleep 5;
-      mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin};
-      mc mb local/videos --ignore-existing;
-      mc mb local/documents --ignore-existing;
-      mc mb local/media --ignore-existing;
-      mc anonymous set download local/media;
-      echo 'MinIO buckets created';
-      exit 0;
-      "
+      /bin/sh -c " echo 'Waiting for MinIO to be ready...'; sleep 5; mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin}; mc mb local/videos --ignore-existing; mc mb local/documents --ignore-existing; mc mb local/media --ignore-existing; mc anonymous set download local/media; echo 'MinIO buckets created'; exit 0; "
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
@@ -99,13 +85,7 @@ services:
         condition: service_healthy
     healthcheck:
       # node:slim has no curl/wget; use Node's global fetch (Node 20+).
-      test:
-        [
-          'CMD',
-          'node',
-          '-e',
-          "fetch('http://localhost:3081/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-        ]
+      test: [ 'CMD', 'node', '-e', "fetch('http://localhost:3081/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" ]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -115,7 +95,7 @@ services:
       PORT: 3081
       PUBLIC_SERVER_URL: ${PUBLIC_SERVER_URL:-http://localhost:3081}
       TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-digit-talent}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5433/${POSTGRES_DB:-digit-talent}
       REDIS_URL: redis://redis:6379
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-docker-local-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-docker-local-client-secret}
@@ -195,7 +175,7 @@ services:
     environment:
       NODE_ENV: production
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-digit-talent}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5433/${POSTGRES_DB:-digit-talent}
       # Object storage (workers stream object bytes). Mirrors the api service.
       OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-}
       OBJECT_STORAGE_PUBLIC_ENDPOINT: ${OBJECT_STORAGE_PUBLIC_ENDPOINT:-}
