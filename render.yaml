@@ -4,7 +4,7 @@ services:
     name: digit-talent-api
     dockerfilePath: docker/Dockerfile.api
     healthCheckPath: /
-    plan: free
+    plan: starter
     envVars:
       - key: NODE_ENV
         value: production
