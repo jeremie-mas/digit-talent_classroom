@@ -23,7 +23,6 @@ const config = {
     alias: {
       $lib: path.resolve('./src/lib'),
       $features: path.resolve('./src/lib/features'),
-      $mail: path.resolve('./src/mail'),
       '$src/tools': path.resolve('./node_modules/@cio/ui/src/tools/index.ts'),
       '$src/base/*': path.resolve('./node_modules/@cio/ui/src/base'),
       '@cio/ui': path.resolve('./node_modules/@cio/ui/src'),

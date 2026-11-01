@@ -1,5 +1,4 @@
 <a href="https://digit-talent.com/">
-  <img alt="digit-talent is a no-code tool that allows you build and scale your online bootcamp with ease." src="https://raw.githubusercontent.com/digit-talent/digit-talent/main/apps/website/static/digit-talent-opengraph-image.jpg" />
   <h1 align="center">digit-talent.com</h1>
   <p align="center">
     The Open Source Learning Management System for Companies
@@ -81,148 +80,42 @@ Here is what you need to be able to run digit-talent.com
 
 ### Project Structure
 
-This repo is a monorepo that consists of these primary apps:
-
-1. `website`: The landing page of digit-talent hosted [here](https://digit-talent.com)
-2. `api`: The api service that handles PDF, video processing, Emailing and Notifications.
-3. `dashboard`: The web application that runs the learning management system hosted [here](https://app.digit-talent.com).
-4. `docs`: Official documentation of digit-talent hosted [here](https://digit-talent.com/docs)
-
-The repository also contains shared packages under `packages/` (for example `packages/db`, `packages/utils`, and `packages/ui`).
+```
+apps/
+  api/            Hono API (auth, courses, media, emails, AI agent)        → :3002
+  dashboard/      SvelteKit LMS — admin dashboard + student app            → :5173
+  jobs/           BullMQ background workers (media, emails, notifications)
+  embeds/         Embeddable widgets (course catalog, question-type picker)
+  tenant-router/  Cloudflare Worker routing tenant subdomains / custom domains
+packages/
+  db/             Drizzle schema, migrations, queries, seed
+  core/ utils/    Shared config, env access, validation schemas
+  ui/             Svelte component library (Tailwind, `ui:` prefix)
+  email/ jobs/    Email templates, job queue definitions
+  ai-assistant/ analytics/ certificates/ question-types/ mcp/ storybook/ tsconfig/
+docker/           Dockerfiles + self-hosting guide
+prd/              Product specs
+scripts/          Repo tooling (bootstrap, formatting, postinstall)
+```
 
 ## Development
 
-### Local Setup
+### Quick start
 
-> **Before you start:** make sure **pnpm** and **Docker** are installed (see
-> [Prerequisites](#prerequisites)). New to the project? Read
-> [`DEV_SETUP_NOTES.md`](DEV_SETUP_NOTES.md) first — it's a full step-by-step
-> walkthrough with a troubleshooting reference for the errors you're likely to hit.
+```bash
+git clone https://github.com/jeremie-mas/digit-talent_classroom.git
+cd digit-talent_classroom
+nvm install && nvm use   # Node 20.19.3 from .nvmrc
+pnpm i
+pnpm bootstrap           # .env files, Postgres + Redis (Docker), schema + demo data, shared builds
+pnpm dev                 # api + jobs + dashboard + ui watcher in one terminal
+```
 
-1. Fork the repo, then clone it:
+Then open [http://localhost:5173/login](http://localhost:5173/login) and sign in with `admin@test.com` / `123456`.
 
-   ```bash
-   git clone https://github.com/jeremie-mas/digit-talent_classroom.git
-   ```
-
-2. Go to project folder:
-
-   ```bash
-   cd digit-talent
-   ```
-
-3. Set up Node (using `nvm`):
-
-   ```bash
-   nvm use
-   ```
-
-   You first might need to install the specific version and then use it:
-
-   ```bash
-   nvm install && nvm use
-   ```
-
-   You can install nvm from [here](https://github.com/nvm-sh/nvm).
-
-4. Install dependencies:
-
-   ```bash
-   pnpm i
-   ```
-
-5. Set up your `.env` files:
-
-   Each app reads its **own** `.env`. In `apps/api` and `apps/dashboard`, duplicate
-   `.env.example` to `.env` and fill the values below (host ports). The secret values are
-   placeholders — **generate each one** with `openssl rand -hex 32` rather than copying
-   the example text. The two `PRIVATE_SERVER_KEY` values **must match** — they
-   authenticate the dashboard's server-to-server calls to the API, so generate it once
-   and paste the same value into both files.
-
-   - `apps/api/.env`:
-
-     ```bash
-     DATABASE_URL="postgresql://postgres:postgres@localhost:5433/classroom_dt"
-     REDIS_URL="redis://localhost:6379"
-     PUBLIC_SERVER_URL="http://localhost:3002"
-     TRUSTED_ORIGINS="http://localhost:5173"        # the dashboard dev origin
-     BETTER_AUTH_SECRET="<generate-with-openssl-rand-hex-32>"
-     PRIVATE_SERVER_KEY="<generate-with-openssl-rand-hex-32>"   # generate once; use the SAME value in the dashboard
-     DASHBOARD_ORIGIN="http://localhost:5173"        # optional; used for invite/email links back to the dashboard
-     ```
-
-   - `apps/dashboard/.env`:
-
-     ```bash
-     PUBLIC_SERVER_URL="http://localhost:3002"
-     PRIVATE_SERVER_URL="http://localhost:3002"      # used by the SSR auth proxy — required, or login returns "API upstream not configured"
-     PRIVATE_SERVER_KEY="<generate-with-openssl-rand-hex-32>"   # must match the API (paste the value generated above)
-     PUBLIC_IS_SELFHOSTED=true
-     ```
-
-   - Running the background workers? Also create `apps/jobs/.env` (e.g. `cp apps/api/.env apps/jobs/.env`); it needs `REDIS_URL`. The `packages/db/.env` used by the DB scripts is set up in step 6.
-   - Optional for self-hosted Enterprise-only features (SSO, token-auth, no-tracking): set `LICENSE_KEY` in `apps/api/.env`.
-   - Optional upload size limits: set matching `UPLOAD_MAX_*_MB` values in **both** `apps/api/.env` and `apps/dashboard/.env` (see `apps/api/.env.example`). Defaults are 5 MB documents, 2 MB assignment files, 800 MB videos.
-
-6. Start local infrastructure for API (Postgres + Redis) and seed the DB:
-
-   ```bash
-   docker compose -f docker-compose.yaml up -d postgres redis
-   cp packages/db/.env.example packages/db/.env   # one-time (Windows: Copy-Item)
-   pnpm --filter @cio/db db:setup:seed
-   ```
-
-   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5433/classroom_dt`
-   - Connect with `REDIS_URL=redis://localhost:6379`
-   - `db:setup:seed` creates the schema and seeds demo data once Postgres is up. The db scripts run with their own working directory, so they read `DATABASE_URL` from `packages/db/.env` (not `apps/api/.env`).
-
-7. (Optional) Start MinIO locally for object storage (media/documents):
-
-   ```bash
-   docker compose -f docker-compose.yaml --profile minio up -d minio minio-init
-   ```
-
-   - Console: http://localhost:9001 (user/pass default `minioadmin` / `minioadmin`)
-   - S3 endpoint: http://localhost:9000
-   - Buckets created by `minio-init`: `videos`, `documents`, `media`
-   - Add to `apps/api/.env` when using MinIO locally:
-     - `OBJECT_STORAGE_ENDPOINT=http://localhost:9000`
-     - `OBJECT_STORAGE_PUBLIC_ENDPOINT=http://localhost:9000`
-     - `OBJECT_STORAGE_ACCESS_KEY_ID=minioadmin`
-     - `OBJECT_STORAGE_SECRET_ACCESS_KEY=minioadmin`
-     - `OBJECT_STORAGE_FORCE_PATH_STYLE=true`
-     - `OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL=http://localhost:9000/media`
-
-8. Run the local app services in separate terminals:
-
-   ```bash
-   pnpm api:dev
-   ```
-
-   ```bash
-   pnpm dashboard:dev
-   ```
-
-   - If you see `Failed to resolve entry for package "@cio/..."`, the shared workspace packages haven't been built yet (their `dist/` is missing). Build them once with `pnpm build`, then re-run the dev commands.
-
-9. Default local URLs:
-
-   - `api`: [http://localhost:3002](http://localhost:3002)
-   - `dashboard`: [http://localhost:5173](http://localhost:5173)
-
-10. Optional: run other apps:
-
-   - **website**: `pnpm website:dev`
-   - **docs**: `pnpm docs:dev`
-
-11. Login into `dashboard`:
-
-    - Visit [http://localhost:5173/login](http://localhost:5173/login)
-    - Enter email: `admin@test.com`
-    - Enter password: `123456`
-
-    To learn more about how to login with a dummy account, [go here.](https://digit-talent.com/docs/contributor-guides/demo-accounts)
+- `pnpm bootstrap` is safe to re-run: it only fills `.env` keys that are missing and never overwrites your values. Use `pnpm bootstrap --no-seed` to skip demo data.
+- Prefer separate terminals? `pnpm api:dev` (API + workers) and `pnpm dashboard:dev` (dashboard + UI watcher).
+- Manual setup, ports, optional services (MinIO, email) and troubleshooting: [`DEV_SETUP_NOTES.md`](DEV_SETUP_NOTES.md).
 
 ### Enabling the AI Course Assistant
 

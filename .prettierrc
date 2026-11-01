@@ -13,12 +13,6 @@
         "svelteAllowShorthand": true,
         "svelteIndentScriptAndStyle": true
       }
-    },
-    {
-      "files": "apps/website/src/blog/**/*.md",
-      "options": {
-        "embeddedLanguageFormatting": "off"
-      }
     }
   ]
 }

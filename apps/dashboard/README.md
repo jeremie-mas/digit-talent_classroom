@@ -112,10 +112,3 @@ Here is what you need to be able to run Cal.com.
    ```bash
    npm run dev
    ```
-
-## Related Repos
-
-You can find other repos related to digit-talent here:
-
-- Help Docs: <https://github.com/jeremie-mas/digit-talent_classroom/tree/main/apps/docs>
-- digit-talent.com: <https://github.com/jeremie-mas/digit-talent_classroom/tree/main/apps/website>

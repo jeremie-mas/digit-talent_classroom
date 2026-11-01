@@ -107,8 +107,8 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 | 35 | Email / notifications | Transactional emails via jobs | `apps/api/src/routes/mail`, `packages/email`, `apps/api/src/services/jobs` | Complete |
 | 36 | Background jobs | Media/email queues, BullMQ dashboard | `apps/jobs`, `apps/api/src/routes/jobs`, `apps/api/src/routes/admin/queues.ts` | Complete |
 | 37 | Unsplash image search | Image picker for content | `apps/api/src/routes/unsplash/unsplash.ts` | Complete |
-| 38 | Marketing website | digit-talent.com landing | `apps/website` | Complete |
-| 39 | Documentation site | digit-talent.com/docs | `apps/docs` | Complete |
+| 38 | Marketing website | digit-talent.com landing | `apps/website` | **Removed** from the monorepo |
+| 39 | Documentation site | digit-talent.com/docs | `apps/docs` | **Removed** from the monorepo |
 | 40 | Outbound webhooks | Emit `certificate.issued`, etc. | `prd/webhooks` (todo) | **Stub/Planned ⚠️** |
 | 41 | SCORM support | SCORM package support | `prd/scorm-support` (todo) | **Stub/Planned ⚠️** |
 | 42 | Notification system | In‑app notifications | `prd/notification-system` (todo) | **Stub/Planned ⚠️** |
@@ -610,10 +610,6 @@ These exist in source but are infra/dev tooling rather than demoable product fea
   (paired with `apps/api/src/routes/jobs`, `mediaJob`/`jobStep` tables). Dev queue UI at
   `/admin/queues` (`apps/api/src/routes/admin/queues.ts`).
 - `apps/tenant-router` — multi‑tenant/custom‑domain request routing (backs §3.20).
-- `apps/course-app` / `packages/course-app` — course‑app runtime modules
-  (`pnpm-workspace.yaml:4`).
-- `apps/docs` — documentation site (`pnpm docs:dev`).
-- `apps/website` — marketing site (`pnpm website:dev`).
 - `packages/core` — shared config incl. env access (`packages/core/src/config/env.ts`,
   used by `signup-guard.ts`, `license.ts`, `onboarding.ts`).
 - `packages/storybook` — UI component stories (`pnpm storybook:dev`).

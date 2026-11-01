@@ -15,7 +15,6 @@
     "prepare": "svelte-kit sync",
     "test": "jest",
     "test:watch": "pnpm run test --watch",
-    "ci": "cp .env.example .env && vite build && vite preview",
     "translate": "node ./scripts/translate.cjs"
   },
   "dependencies": {
