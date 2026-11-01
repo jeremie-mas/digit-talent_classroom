@@ -1263,17 +1263,17 @@ async function checkAndNotifyCourseCompletion(courseId: string, profileId: strin
 Create `apps/dashboard/src/lib/features/notification/utils/types.ts`:
 
 ```typescript
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetNotificationsRequest = typeof digit-talent.notification.$get;
+export type GetNotificationsRequest = typeof digitTalent.notification.$get;
 export type GetNotificationsSuccess = Extract<InferResponseType<GetNotificationsRequest>, { success: true }>;
 export type NotificationItem = GetNotificationsSuccess['data'][number];
 
-export type GetUnreadCountRequest = (typeof digit-talent.notification)['unread-count']['$get'];
+export type GetUnreadCountRequest = (typeof digitTalent.notification)['unread-count']['$get'];
 export type GetUnreadCountSuccess = Extract<InferResponseType<GetUnreadCountRequest>, { success: true }>;
 
-export type MarkAsReadRequest = (typeof digit-talent.notification)[':id']['read']['$put'];
-export type MarkAllReadRequest = (typeof digit-talent.notification)['read-all']['$put'];
+export type MarkAsReadRequest = (typeof digitTalent.notification)[':id']['read']['$put'];
+export type MarkAllReadRequest = (typeof digitTalent.notification)['read-all']['$put'];
 ```
 
 ### 7b. API Class
@@ -1281,7 +1281,7 @@ export type MarkAllReadRequest = (typeof digit-talent.notification)['read-all'][
 Create `apps/dashboard/src/lib/features/notification/api/notification.svelte.ts`:
 
 ```typescript
-import { BaseApi, digit-talent } from '$lib/utils/services/api';
+import { BaseApi, digitTalent } from '$lib/utils/services/api';
 import type {
   GetNotificationsRequest,
   GetUnreadCountRequest,
@@ -1299,7 +1299,7 @@ class NotificationApi extends BaseApi {
   async fetchNotifications(page = 1) {
     await this.execute<GetNotificationsRequest>({
       requestFn: () =>
-        digit-talent.notification.$get({
+        digitTalent.notification.$get({
           query: { page: page.toString(), limit: '20' }
         }),
       logContext: 'fetching notifications',
@@ -1317,7 +1317,7 @@ class NotificationApi extends BaseApi {
 
   async fetchUnreadCount() {
     await this.execute<GetUnreadCountRequest>({
-      requestFn: () => digit-talent.notification['unread-count'].$get(),
+      requestFn: () => digitTalent.notification['unread-count'].$get(),
       logContext: 'fetching unread count',
       onSuccess: (response) => {
         this.unreadCount = response.data.count;
@@ -1328,7 +1328,7 @@ class NotificationApi extends BaseApi {
   async markAsRead(id: string) {
     await this.execute<MarkAsReadRequest>({
       requestFn: () =>
-        digit-talent.notification[':id'].read.$put({
+        digitTalent.notification[':id'].read.$put({
           param: { id }
         }),
       logContext: 'marking notification as read',
@@ -1343,7 +1343,7 @@ class NotificationApi extends BaseApi {
 
   async markAllAsRead() {
     await this.execute<MarkAllReadRequest>({
-      requestFn: () => digit-talent.notification['read-all'].$put(),
+      requestFn: () => digitTalent.notification['read-all'].$put(),
       logContext: 'marking all notifications as read',
       onSuccess: () => {
         this.notifications = this.notifications.map((n) => ({ ...n, isRead: true }));

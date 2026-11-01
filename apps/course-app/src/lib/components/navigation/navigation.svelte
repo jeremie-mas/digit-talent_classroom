@@ -64,7 +64,7 @@
           NPM <ArrowUpRight class="h-4 w-4" />
         </a>{' '}
         <!-- <a
-					href="https://github.com/digit-talent/digit-talent"
+					href="https://github.com/jeremie-mas/digit-talent_classroom"
 					class="hover:text-foreground/80 text-foreground/60 transition-colors"
 				>
 					Github
@@ -75,7 +75,7 @@
     <div class="flex flex-1 items-center justify-end space-x-2">
       <nav class="flex items-center">
         <a
-          href="https://github.com/digit-talent/digit-talent/tree/main/packages/course-app#readme"
+          href="https://github.com/jeremie-mas/digit-talent_classroom/tree/main/packages/course-app#readme"
           target="_blank"
           rel="noopener noreferrer"
         >

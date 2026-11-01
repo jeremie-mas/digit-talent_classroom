@@ -23,14 +23,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/digit-talent/digit-talent.git"
+    "url": "git+https://github.com/jeremie-mas/digit-talent_classroom.git"
   },
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/digit-talent/digit-talent/issues"
+    "url": "https://github.com/jeremie-mas/digit-talent_classroom/issues"
   },
-  "homepage": "https://github.com/digit-talent/digit-talent#readme",
+  "homepage": "https://github.com/jeremie-mas/digit-talent_classroom#readme",
   "exports": {
     "./rpc-types": {
       "types": "./dist/rpc-types.d.ts",

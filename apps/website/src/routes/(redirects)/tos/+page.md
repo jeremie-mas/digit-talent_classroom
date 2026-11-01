@@ -81,7 +81,7 @@ For your convenience, this Website may provide links or pointers to third-party 
 
 ## Software
 
-By downloading our software, you acknowledge and agree to the applicable open source or end user license terms published with that software (for example, our [LICENSE](https://github.com/digit-talent/digit-talent/blob/main/LICENSE) for the digit-talent project where applicable). Those terms will govern your use of the software.
+By downloading our software, you acknowledge and agree to the applicable open source or end user license terms published with that software (for example, our [LICENSE](https://github.com/jeremie-mas/digit-talent_classroom/blob/main/LICENSE) for the digit-talent project where applicable). Those terms will govern your use of the software.
 
 ## Payment and Fees
 

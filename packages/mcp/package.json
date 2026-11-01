@@ -22,12 +22,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/digit-talent/digit-talent.git"
+    "url": "git+https://github.com/jeremie-mas/digit-talent_classroom.git"
   },
   "bugs": {
-    "url": "https://github.com/digit-talent/digit-talent/issues"
+    "url": "https://github.com/jeremie-mas/digit-talent_classroom/issues"
   },
-  "homepage": "https://github.com/digit-talent/digit-talent/blob/main/packages/mcp#readme",
+  "homepage": "https://github.com/jeremie-mas/digit-talent_classroom/blob/main/packages/mcp#readme",
   "author": "digit-talent <help@digit-talent.com>",
   "license": "MIT",
   "publishConfig": {

@@ -1,4 +1,4 @@
-const GITHUB_REPO_URL = 'https://api.github.com/repos/digit-talent/digit-talent';
+const GITHUB_REPO_URL = 'https://api.github.com/repos/jeremie-mas/digit-talent_classroom';
 const CACHE_TTL_MS = 1000 * 60 * 60 * 3;
 
 const starsCache = {

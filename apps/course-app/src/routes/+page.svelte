@@ -20,43 +20,43 @@
       name: 'Bootcamps',
       image: 'https://cdn.courseapp.oncws.com/templates/bootcamp-template.png',
       url: 'https://bootcamp.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'Cal',
       image: 'https://cdn.courseapp.oncws.com/templates/cal-template.png',
       url: 'https://cal.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'Classic',
       image: 'https://cdn.courseapp.oncws.com/templates/classic-template.png',
       url: 'https://classic.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'Examprep',
       image: 'https://cdn.courseapp.oncws.com/templates/examprep-template.png',
       url: 'https://examprep.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'Minimal',
       image: 'https://cdn.courseapp.oncws.com/templates/minimal-template.png',
       url: 'https://minimal.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'PostHog',
       image: 'https://cdn.courseapp.oncws.com/templates/posthog-template.png',
       url: 'https://posthog.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     },
     {
       name: 'Webflow',
       image: 'https://cdn.courseapp.oncws.com/templates/webflow-template.png',
       url: 'https://webflow.courseapp.oncws.com',
-      github: 'https://github.com/digit-talent/digit-talent'
+      github: 'https://github.com/jeremie-mas/digit-talent_classroom'
     }
   ];
 

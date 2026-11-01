@@ -220,8 +220,8 @@ The API page must follow the same structural pattern already used by MCP:
 
 2. Server load:
    - add `+page.server.ts`
-   - load key data with `digit-talent.organization.automation.keys.$get({ query: { type: 'api' } })`
-   - load usage data with `digit-talent.organization.automation.usage.$get({ query: { type: 'api' } })`
+   - load key data with `digitTalent.organization.automation.keys.$get({ query: { type: 'api' } })`
+   - load usage data with `digitTalent.organization.automation.usage.$get({ query: { type: 'api' } })`
    - hydrate the shared `automationApi` store the same way MCP currently does
 
 3. Feature page:

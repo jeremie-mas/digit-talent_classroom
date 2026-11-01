@@ -136,9 +136,9 @@ Add to the existing `publicCourseRouter` after the HLS cookie endpoint.
 
 Add:
 ```typescript
-export type GetPublicCommentsRequest = typeof digit-talent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$get;
-export type CreatePublicCommentRequest = typeof digit-talent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$post;
-export type DeletePublicCommentRequest = (typeof digit-talent['org-site'].course[':courseSlug'].item[':itemSlug'].comment)[':commentId']['$delete'];
+export type GetPublicCommentsRequest = typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$get;
+export type CreatePublicCommentRequest = typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$post;
+export type DeletePublicCommentRequest = (typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment)[':commentId']['$delete'];
 
 export type PublicCommentsSuccess = Extract<InferResponseType<GetPublicCommentsRequest>, { success: true }>;
 export type PublicCommentItem = PublicCommentsSuccess['data']['items'][number];

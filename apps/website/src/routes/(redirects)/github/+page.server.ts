@@ -9,5 +9,5 @@ export const load = async ({ request }) => {
     event: 'github page visited'
   });
 
-  redirect(307, 'https://github.com/rotimi-best/digit-talent');
+  redirect(307, 'https://github.com/jeremie-mas/digit-talent_classroom');
 };

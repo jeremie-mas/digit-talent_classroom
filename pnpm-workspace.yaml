@@ -1,6 +1,6 @@
 packages:
   - apps/*
-  - '!apps/db-agent'
+  - '!apps/laravel'
   - packages/*
   - packages/course-app/src/*
 onlyBuiltDependencies:

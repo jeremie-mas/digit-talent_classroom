@@ -75,7 +75,7 @@ Here is what you need to be able to run Cal.com.
 1. Clone the repo
 
    ```bash
-   git clone https://github.com/rotimi-best/digit-talent.git
+   git clone https://github.com/jeremie-mas/digit-talent_classroom.git
    ```
 
 2. Go to project folder
@@ -117,5 +117,5 @@ Here is what you need to be able to run Cal.com.
 
 You can find other repos related to digit-talent here:
 
-- Help Docs: <https://github.com/rotimi-best/digit-talent.com/docs>
-- digit-talent.com: <https://github.com/rotimi-best/digit-talent.com>
+- Help Docs: <https://github.com/jeremie-mas/digit-talent_classroom/tree/main/apps/docs>
+- digit-talent.com: <https://github.com/jeremie-mas/digit-talent_classroom/tree/main/apps/website>

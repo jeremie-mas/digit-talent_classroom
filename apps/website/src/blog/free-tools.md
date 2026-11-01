@@ -66,6 +66,6 @@ This is my favorite because you can play with someone else. With our simple onli
 
 ## What's Next?
 
-Please try them out and give us feedback. We'd love to hear from you. If you experience any issues, please create a ticket on our [GitHub repository](https://github.com/digit-talent/digit-talent/issues).
+Please try them out and give us feedback. We'd love to hear from you. If you experience any issues, please create a ticket on our [GitHub repository](https://github.com/jeremie-mas/digit-talent_classroom/issues).
 
-Don't forget to give us a star on [GitHub](https://github.com/digit-talent/digit-talent).
+Don't forget to give us a star on [GitHub](https://github.com/jeremie-mas/digit-talent_classroom).

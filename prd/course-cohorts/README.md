@@ -565,12 +565,12 @@ File: `apps/dashboard/src/lib/features/course/utils/types.ts`
 Add:
 
 ```typescript
-export type ListCohortsRequest = typeof digit-talent.course[':courseId']['cohort']['$get'];
-export type CreateCohortRequest = typeof digit-talent.course[':courseId']['cohort']['$post'];
-export type UpdateCohortRequest = typeof digit-talent.course[':courseId']['cohort'][':cohortId']['$put'];
-export type EnableCohortsRequest = typeof digit-talent.course[':courseId']['cohort']['enable']['$post'];
-export type DeactivateCohortRequest = typeof digit-talent.course[':courseId']['cohort'][':cohortId']['deactivate']['$post'];
-export type CohortAnalyticsRequest = typeof digit-talent.course[':courseId']['cohort'][':cohortId']['analytics']['$get'];
+export type ListCohortsRequest = typeof digitTalent.course[':courseId']['cohort']['$get'];
+export type CreateCohortRequest = typeof digitTalent.course[':courseId']['cohort']['$post'];
+export type UpdateCohortRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['$put'];
+export type EnableCohortsRequest = typeof digitTalent.course[':courseId']['cohort']['enable']['$post'];
+export type DeactivateCohortRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['deactivate']['$post'];
+export type CohortAnalyticsRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['analytics']['$get'];
 
 export type ListCohortsSuccess = Extract<InferResponseType<ListCohortsRequest>, { success: true }>;
 export type Cohort = ListCohortsSuccess['data'][number];

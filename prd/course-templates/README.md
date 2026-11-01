@@ -352,13 +352,13 @@ pnpm --filter @cio/api build
 File: `apps/dashboard/src/lib/features/course/utils/types.ts`
 
 ```typescript
-export type ListTemplatesRequest = typeof digit-talent.course.template.$get;
-export type CreateTemplateRequest = typeof digit-talent.course.template.$post;
-export type GetTemplateRequest = typeof digit-talent.course.template[':templateId']['$get'];
-export type UpdateTemplateRequest = typeof digit-talent.course.template[':templateId']['$put'];
-export type DeleteTemplateRequest = typeof digit-talent.course.template[':templateId']['$delete'];
-export type SaveAsTemplateRequest = typeof digit-talent.course[':courseId']['save-as-template']['$post'];
-export type CreateFromTemplateRequest = typeof digit-talent.course.template[':templateId']['create-course']['$post'];
+export type ListTemplatesRequest = typeof digitTalent.course.template.$get;
+export type CreateTemplateRequest = typeof digitTalent.course.template.$post;
+export type GetTemplateRequest = typeof digitTalent.course.template[':templateId']['$get'];
+export type UpdateTemplateRequest = typeof digitTalent.course.template[':templateId']['$put'];
+export type DeleteTemplateRequest = typeof digitTalent.course.template[':templateId']['$delete'];
+export type SaveAsTemplateRequest = typeof digitTalent.course[':courseId']['save-as-template']['$post'];
+export type CreateFromTemplateRequest = typeof digitTalent.course.template[':templateId']['create-course']['$post'];
 
 export type ListTemplatesSuccess = Extract<InferResponseType<ListTemplatesRequest>, { success: true }>;
 export type CourseTemplate = ListTemplatesSuccess['data'][number];

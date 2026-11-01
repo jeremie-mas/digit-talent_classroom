@@ -102,7 +102,7 @@ The repository also contains shared packages under `packages/` (for example `pac
 1. Fork the repo, then clone it:
 
    ```bash
-   git clone https://github.com/digit-talent/digit-talent.git
+   git clone https://github.com/jeremie-mas/digit-talent_classroom.git
    ```
 
 2. Go to project folder:

@@ -966,18 +966,18 @@ pnpm --filter @cio/api build
 File: `apps/dashboard/src/lib/features/program/utils/types.ts`
 
 ```typescript
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type ListProgramsRequest = typeof digit-talent.program.$get;
-export type CreateProgramRequest = typeof digit-talent.program.$post;
-export type GetProgramRequest = (typeof digit-talent.program)[':programId']['$get'];
-export type UpdateProgramRequest = (typeof digit-talent.program)[':programId']['$put'];
-export type ListProgramCoursesRequest = (typeof digit-talent.program)[':programId']['courses']['$get'];
-export type AddCourseToProgramRequest = (typeof digit-talent.program)[':programId']['courses']['$post'];
-export type ListProgramMembersRequest = (typeof digit-talent.program)[':programId']['members']['$get'];
-export type AddProgramMembersRequest = (typeof digit-talent.program)[':programId']['members']['$post'];
-export type ListProgramNewsfeedRequest = (typeof digit-talent.program)[':programId']['newsfeed']['$get'];
-export type CreateProgramNewsfeedRequest = (typeof digit-talent.program)[':programId']['newsfeed']['$post'];
+export type ListProgramsRequest = typeof digitTalent.program.$get;
+export type CreateProgramRequest = typeof digitTalent.program.$post;
+export type GetProgramRequest = (typeof digitTalent.program)[':programId']['$get'];
+export type UpdateProgramRequest = (typeof digitTalent.program)[':programId']['$put'];
+export type ListProgramCoursesRequest = (typeof digitTalent.program)[':programId']['courses']['$get'];
+export type AddCourseToProgramRequest = (typeof digitTalent.program)[':programId']['courses']['$post'];
+export type ListProgramMembersRequest = (typeof digitTalent.program)[':programId']['members']['$get'];
+export type AddProgramMembersRequest = (typeof digitTalent.program)[':programId']['members']['$post'];
+export type ListProgramNewsfeedRequest = (typeof digitTalent.program)[':programId']['newsfeed']['$get'];
+export type CreateProgramNewsfeedRequest = (typeof digitTalent.program)[':programId']['newsfeed']['$post'];
 
 export type ListProgramsSuccess = Extract<InferResponseType<ListProgramsRequest>, { success: true }>;
 export type ProgramItem = ListProgramsSuccess['data'][number];
@@ -994,7 +994,7 @@ export type ProgramMember = ListProgramMembersSuccess['data'][number];
 export type ListProgramNewsfeedSuccess = Extract<InferResponseType<ListProgramNewsfeedRequest>, { success: true }>;
 export type ProgramNewsfeedPost = ListProgramNewsfeedSuccess['data'][number];
 
-export type EnrolledProgramsRequest = typeof digit-talent.organization.programs.enrolled['$get'];
+export type EnrolledProgramsRequest = typeof digitTalent.organization.programs.enrolled['$get'];
 export type EnrolledProgramsSuccess = Extract<InferResponseType<EnrolledProgramsRequest>, { success: true }>;
 export type EnrolledProgram = EnrolledProgramsSuccess['data'][number];
 ```

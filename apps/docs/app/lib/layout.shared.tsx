@@ -63,6 +63,6 @@ export function baseOptions(): BaseLayoutProps {
         external: true
       }
     ],
-    githubUrl: 'https://github.com/digit-talent/digit-talent'
+    githubUrl: 'https://github.com/jeremie-mas/digit-talent_classroom'
   };
 }

@@ -164,7 +164,7 @@ Current options are limited:
 ### UC-5: Contextual Help
 
 - A user opens a confusing page.
-- The host application calls `digit-talentWalkthrough.start("billing-setup")`.
+- The host application calls `digitTalentWalkthrough.start("billing-setup")`.
 - The user gets a short guided explanation without leaving the page.
 
 ## Functional Requirements
@@ -314,7 +314,7 @@ V1 targeting should support:
 Example runtime initialization:
 
 ```typescript
-digit-talentWalkthrough.init({
+digitTalentWalkthrough.init({
   organizationId: "org_123",
   userId: currentUser.id,
   traits: {
@@ -341,9 +341,9 @@ Customers can install the widget with a script tag:
 Or with an npm package:
 
 ```typescript
-import { digit-talentWalkthrough } from "@digit-talent/walkthrough";
+import { digitTalentWalkthrough } from "@digit-talent/walkthrough";
 
-digit-talentWalkthrough.init({
+digitTalentWalkthrough.init({
   organizationId: "org_123",
   userId: currentUser.id,
   traits: currentUser.traits
@@ -363,9 +363,9 @@ Runtime responsibilities:
 9. Expose a manual API:
 
 ```typescript
-window.digit-talentWalkthrough.start("walkthrough_key");
-window.digit-talentWalkthrough.end();
-window.digit-talentWalkthrough.identify(userId, traits);
+window.digitTalentWalkthrough.start("walkthrough_key");
+window.digitTalentWalkthrough.end();
+window.digitTalentWalkthrough.identify(userId, traits);
 ```
 
 ### FR-7: End-User Experience

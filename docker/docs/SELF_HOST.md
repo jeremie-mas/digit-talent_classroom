@@ -8,7 +8,7 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/digit-talent/digit-talent.git
+git clone https://github.com/jeremie-mas/digit-talent_classroom.git
 cd digit-talent
 cp .env.example .env
 # Edit .env — set your dashboard domain and secrets

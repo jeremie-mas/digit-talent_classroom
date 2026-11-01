@@ -121,23 +121,6 @@ import { internalRouter } from '@api/routes/internal';
 export const app = new Hono().route('/internal', internalRouter);
 ```
 
-**Route mounts in `app.ts` must use a single root segment.** Do not mount nested paths like `.route('/internal/compliance', ...)` directly in `app.ts`. If a domain has sub-routers, compose them inside the domain's `routes/{domain}/index.ts` and expose a single aggregate router that `app.ts` mounts at `/${domain}`.
-
-```typescript
-// apps/api/src/routes/internal/index.ts
-import { Hono } from '@api/utils/hono';
-import { internalAnalyticsRouter } from './analytics';
-import { internalComplianceRouter } from './compliance';
-
-export const internalRouter = new Hono()
-  .route('/compliance', internalComplianceRouter)
-  .route('/analytics', internalAnalyticsRouter);
-
-// apps/api/src/app.ts
-import { internalRouter } from '@api/routes/internal';
-export const app = new Hono().route('/internal', internalRouter);
-```
-
 ### Step 6: Build
 ```bash
 pnpm --filter @cio/api build
@@ -146,9 +129,9 @@ pnpm --filter @cio/api build
 ### Step 7: Frontend Types & API Class
 ```typescript
 // apps/dashboard/src/lib/features/account/utils/types.ts
-import { digit-talent } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 
-export type UpdateProfileRequest = typeof digit-talent.account.user.$put;
+export type UpdateProfileRequest = typeof digitTalent.account.user.$put;
 ```
 
 ```typescript
@@ -163,7 +146,7 @@ class AccountApi extends BaseApiWithErrors {
       return;
     }
     await this.execute<UpdateProfileRequest>({
-      requestFn: () => digit-talent.account.user.$put({ json: result.data }),
+      requestFn: () => digitTalent.account.user.$put({ json: result.data }),
       logContext: 'updating profile',
       onSuccess: () => {
         snackbar.success('Profile updated');
@@ -184,13 +167,13 @@ Define all request and response-related types in the feature’s `utils/types.ts
 
 ```typescript
 // apps/dashboard/src/lib/features/org/utils/types.ts
-import { digit-talent, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetTeamRequest = typeof digit-talent.organization.team.$get;
-export type CreateOrgRequest = typeof digit-talent.organization.$post;
-export type UpdateOrgRequest = typeof digit-talent.organization.$put;
+export type GetTeamRequest = typeof digitTalent.organization.team.$get;
+export type CreateOrgRequest = typeof digitTalent.organization.$post;
+export type UpdateOrgRequest = typeof digitTalent.organization.$put;
 
-export type DeleteTeamRequest = (typeof digit-talent.organization)['team'][':memberId']['$delete'];
+export type DeleteTeamRequest = (typeof digitTalent.organization)['team'][':memberId']['$delete'];
 
 export type GetTeamSuccess = Extract<InferResponseType<GetTeamRequest>, { success: true }>;
 export type OrganizationTeamMembers = GetTeamSuccess['data'];
@@ -203,7 +186,7 @@ export type OrganizationTeamMembers = GetTeamSuccess['data'];
 **Never define types in `.svelte.ts` files.** Put them in `{domain}/utils/types.ts` and infer from API return types.
 
 Pattern:
-1. Define request type: `typeof digit-talent.{route}.$method`
+1. Define request type: `typeof digitTalent.{route}.$method`
 2. Infer response type: `InferResponseType<RequestType>`
 3. Extract success response: `Extract<ResponseType, { success: true }>`
 4. Extract data type: `SuccessType['data']`
