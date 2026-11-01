@@ -31,7 +31,7 @@ run as the **cloud** product. (`README.md` → lines 11–50 — feature summary
 - **Frontend**: SvelteKit + Svelte 5 + TailwindCSS. `README.md` → 52–58 ("Built With");
   `apps/dashboard/svelte.config.js`.
 - **Backend API**: Hono (TypeScript). `apps/api/src/app.ts` → `new Hono()` app;
-  `ARCHITECHTURE.md` → layered architecture (Routes → Services → Queries).
+  `ARCHITECTURE.md` → layered architecture (Routes → Services → Queries).
 - **Database**: PostgreSQL via Drizzle ORM. `packages/db/src/schema.ts` (~3,400 lines
   of `pgTable`/`pgEnum`); `packages/db/src/drizzle.ts`.
 - **Auth**: Better Auth (sessions, OAuth, SSO). `apps/api/src/app.ts` → 12, 107–188
@@ -44,7 +44,7 @@ run as the **cloud** product. (`README.md` → lines 11–50 — feature summary
 - **AI providers**: OpenAI / Google (Gemini) / Anthropic. `.env.example` → 110–115;
   `packages/utils/src/agent-models` (per `README.md` → 236).
 
-**High‑level architecture** (`ARCHITECHTURE.md` → 9–51):
+**High‑level architecture** (`ARCHITECTURE.md` → 9–51):
 ```
 SvelteKit dashboard (apps/dashboard)  ──RPC (Hono client)──▶  Hono API (apps/api)
         │  server-side SSR proxy (.server.ts, PRIVATE_SERVER_KEY)        │
@@ -55,9 +55,9 @@ SvelteKit dashboard (apps/dashboard)  ──RPC (Hono client)──▶  Hono API
                                               PostgreSQL · Redis/BullMQ · S3/MinIO
 ```
 - Layered API: **Routes** (HTTP/validation/auth) → **Services** (business logic/
-  transactions) → **Queries** (pure Drizzle). `ARCHITECHTURE.md` → 44–50.
+  transactions) → **Queries** (pure Drizzle). `ARCHITECTURE.md` → 44–50.
 - Shared **Zod validation** in `packages/utils/src/validation/*`, used by both API and
-  dashboard. `ARCHITECHTURE.md` → 45; `AGENTS.md` → 17–25.
+  dashboard. `ARCHITECTURE.md` → 45; `AGENTS.md` → 17–25.
 - Dashboard talks to the API through a typed Hono RPC client and an SSR auth proxy
   authenticated with `PRIVATE_SERVER_KEY`. `README.md` → 149–156.
 
@@ -251,7 +251,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 ### 3.12 Community Q&A & Newsfeed
 - **Purpose:** per‑course discussion (questions/answers) and announcements.
 - **How it works:** `apps/api/src/routes/community/community.ts` with route‑specific
-  `middlewares/question-author-or-team` (`ARCHITECHTURE.md:241–252`); tables
+  `middlewares/question-author-or-team` (`ARCHITECTURE.md:241–252`); tables
   `communityQuestion`/`communityAnswer` (`schema.ts:1558`,`1522`), `courseNewsfeed`/
   `…Comment` (`1605`,`1632`). Comment‑author middlewares `newsfeed-comment-author-or-team.ts`,
   `cohort-newsfeed-comment-author-or-team.ts`.
@@ -437,7 +437,7 @@ per‑request DB lookup** (`apps/api/src/middlewares/org-team-member.ts:5–53`)
 **Resource‑scoped middlewares** (`apps/api/src/middlewares/`):
 - `authMiddleware` — requires a session (`auth.ts`).
 - `orgMemberMiddleware` — must be org member; `orgTeamMemberMiddleware` — ADMIN|TUTOR;
-  `orgAdminMiddleware` — ADMIN only (`ARCHITECHTURE.md:233–237`).
+  `orgAdminMiddleware` — ADMIN only (`ARCHITECTURE.md:233–237`).
 - `courseMemberMiddleware` / `courseTeamMemberMiddleware` — course‑level membership/team.
 - `cohortMemberMiddleware` / `cohortTeamMemberMiddleware` — cohort-level.
 - `apiKeyMiddleware` / `automationKeyMiddleware` (+ `automationKeyScopesMiddleware`) —
@@ -628,7 +628,7 @@ These exist in source but are infra/dev tooling rather than demoable product fea
 ---
 
 ### How this audit was verified
-Every section traces to files read during the audit: `README.md`, `ARCHITECHTURE.md`,
+Every section traces to files read during the audit: `README.md`, `ARCHITECTURE.md`,
 `AGENTS.md`, `.env.example`, `PRD-TRACKER.md`, `apps/api/src/app.ts`,
 `packages/db/src/schema.ts`, the role/RBAC middlewares, `signup-guard.ts`,
 `onboarding.ts`, `appSetup.ts`, the Polar webhook, the v1 public‑API router, and the

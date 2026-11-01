@@ -124,7 +124,7 @@ enough — developing costs nothing.
 
 | Service     | URL / Port            | Notes                            |
 |-------------|-----------------------|----------------------------------|
-| API         | http://localhost:3002 | backend (`API_PORT` default)     |
+| API         | http://localhost:3002 | backend (default when `PORT` unset) |
 | Dashboard   | http://localhost:5173 | Vite dev server                  |
 | Postgres    | localhost:5433        | Docker container `cio-postgres`  |
 | Redis       | localhost:6379        | Docker container `cio-redis`     |

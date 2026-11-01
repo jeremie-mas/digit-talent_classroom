@@ -214,7 +214,7 @@ The repository also contains shared packages under `packages/` (for example `pac
 10. Optional: run other apps:
 
    - **website**: `pnpm website:dev`
-   - **docs**: `pnpm dev --filter=@cio/docs`
+   - **docs**: `pnpm docs:dev`
 
 11. Login into `dashboard`:
 
