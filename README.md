@@ -134,16 +134,20 @@ Notes:
 - Optional Tinybird observability: set `TINYBIRD_TOKEN` (and optionally `TINYBIRD_BASE_URL`) in `apps/api/.env`. Events are silently skipped when the token is absent.
 - More detail on architecture, tools, and routes lives in [`prd/ai-course-assistant [DONE]/README.md`](prd/ai-course-assistant%20[DONE]/README.md).
 
-### Docker Compose (Full Stack)
+### Everything in Docker (one command)
 
 ```bash
-cp .env.example .env   # copy env template, edit for your domain
-./run-docker-full-stack.sh
+pnpm docker        # builds and starts Postgres, Redis, MinIO, API, dashboard and workers
+pnpm docker:logs   # follow the logs
+pnpm docker:down   # stop everything (data is kept)
 ```
 
-The script reads root `.env` via `docker compose --env-file .env` and auto-generates a secure `PRIVATE_SERVER_KEY` (and `BETTER_AUTH_SECRET`) when missing.
+Then open [http://localhost:3082](http://localhost:3082) and sign in (on a fresh database, create your account on `/signup`). The first run builds the images from source and takes several minutes; later runs reuse them.
 
-See [`.env.example`](.env.example) for the full list of environment variables with required/optional grouping, and [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) for the complete Docker self-hosting guide. To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env` — see the [docs](https://docs.digit-talent.com/docs/self-hosted/docker#optional--upload-file-size-limits).
+- `pnpm docker` creates the root `.env` from `.env.example` and generates the secrets and MinIO credentials once; your own values are never overwritten.
+- It shares Postgres and its data with `pnpm bootstrap`/`pnpm dev`, so you can switch between the two modes.
+
+For a server deployment, see [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) and [`.env.example`](.env.example) (full list of variables). To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env`.
 
 ## Publishing
 

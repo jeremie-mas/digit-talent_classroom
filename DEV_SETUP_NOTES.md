@@ -103,7 +103,7 @@ pnpm --filter @cio/db db:setup:seed              # creates schema + demo data
 
 ### Step 5 — Build the shared packages once
 ```bash
-pnpm turbo run build --filter=@cio/dashboard^... --filter=@cio/jobs-worker^...
+pnpm turbo run build --filter=@cio/dashboard... --filter=@cio/jobs-worker... --filter=!@cio/dashboard --filter=!@cio/jobs-worker
 ```
 The dashboard/api import workspace libs (`@cio/ui`, `@cio/api`, `@cio/db`, …) from
 their `dist/`, which only exists after a build. (If `@cio/jobs-worker` fails here on

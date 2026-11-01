@@ -7,9 +7,8 @@
   import { t } from '$lib/utils/functions/translations';
   import { digitTalent } from '$lib/utils/services/api';
 
-  let query = new URLSearchParams(page.url.search);
-  let welcomePopup = query.get('welcomePopup');
-  let open = $derived(welcomePopup === 'true' && !!$profile.isEmailVerified);
+  // Derived from the live URL so the modal closes once `welcomePopup` is dropped from it
+  let open = $derived(page.url.searchParams.get('welcomePopup') === 'true' && !!$profile.isEmailVerified);
 
   let isLoading = $state(false);
 
@@ -20,7 +19,8 @@
       isLoading = true;
       await digitTalent.onboarding.complete.$post({});
 
-      goto($currentOrgPath + '/courses?create=true');
+      // Stay on the org home: it is already the "create your first course" screen
+      goto($currentOrgPath, { replaceState: true });
     } catch (error) {
       console.error(error);
     }
@@ -35,7 +35,7 @@
 >
   <Dialog.Content class="w-[700px]! max-w-none!">
     <Dialog.Header>
-      <Dialog.Title>Welcome</Dialog.Title>
+      <Dialog.Title>{$t('welcome_modal.title')}</Dialog.Title>
     </Dialog.Header>
     <p class="text-md text-black dark:text-white">
       {$t('welcome_modal.we_at')}

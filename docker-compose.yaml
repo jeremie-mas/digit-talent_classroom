@@ -5,7 +5,7 @@ services:
     # Bound to localhost only so host tools (pnpm api:dev, db:setup) can reach it
     # without exposing the database to the LAN.
     ports:
-      - '127.0.0.1:5433:5432'
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432'
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-classroom_dt}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -15,7 +15,11 @@ services:
     healthcheck:
       # Require a successful query so we only pass once Postgres is out of recovery
       # (pg_isready can pass while DB is still in recovery, causing 57P03 on sign-in)
-      test: [ 'CMD-SHELL', "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} -tAc 'SELECT 1'" ]
+      test:
+        [
+          'CMD-SHELL',
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} -tAc 'SELECT 1'"
+        ]
       interval: 5s
       timeout: 5s
       retries: 15
@@ -26,12 +30,12 @@ services:
     container_name: cio-redis
     # Bound to localhost only (see postgres note above).
     ports:
-      - '127.0.0.1:6379:6379'
-    command: [ 'redis-server', '--appendonly', 'yes' ]
+      - '127.0.0.1:${REDIS_HOST_PORT:-6379}:6379'
+    command: ['redis-server', '--appendonly', 'yes']
     volumes:
       - redis-data:/data
     healthcheck:
-      test: [ 'CMD', 'redis-cli', 'ping' ]
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -79,7 +83,13 @@ services:
         condition: service_healthy
     healthcheck:
       # node:slim has no curl/wget; use Node's global fetch (Node 20+).
-      test: [ 'CMD', 'node', '-e', "fetch('http://localhost:3081/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" ]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://localhost:3081/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+        ]
       interval: 10s
       timeout: 5s
       retries: 12

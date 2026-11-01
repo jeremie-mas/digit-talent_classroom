@@ -1,10 +1,8 @@
 import {
-  ApiIcon,
   ChartColumnIcon,
   AttachmentIcon,
   CommunityIcon,
   CourseIcon,
-  DashboardIcon,
   GoalIcon,
   HomeIcon,
   LandingPageIcon,
@@ -16,7 +14,6 @@ import {
 } from '@cio/ui/custom/moving-icons';
 
 import type { AccountOrg } from '$features/app/types';
-import BotIcon from '@lucide/svelte/icons/bot';
 import type { Component } from 'svelte';
 import { isActive } from '$lib/utils/functions/app';
 import type { PlanLimitResource } from '@cio/utils/plans';
@@ -79,19 +76,17 @@ export const baseNavConfig: NavItemConfig[] = [
   },
   {
     group: 'home',
-    titleKey: 'org_navigation.dashboard',
-    path: '/dash',
-    icon: DashboardIcon,
-    matchPattern: '^/org/[^/]+/dash(/.*)?$'
-  },
-  {
-    group: 'home',
     titleKey: 'org_navigation.stats',
     path: '/stats',
     icon: ChartColumnIcon,
     useHashUrl: true,
-    matchPattern: '^/org/[^/]+/(analytics|compliance)(/.*)?$',
+    matchPattern: '^/org/[^/]+/(dash|analytics|compliance)(/.*)?$',
     items: [
+      {
+        titleKey: 'org_navigation.dashboard',
+        path: '/dash',
+        matchPattern: '^/org/[^/]+/dash(/.*)?$'
+      },
       {
         titleKey: 'org_navigation.analytics',
         path: '/analytics',
@@ -159,7 +154,7 @@ export const baseNavConfig: NavItemConfig[] = [
     nestedRoutes: [
       {
         path: 'ask',
-        titleKey: 'Ask Question' // Could be translated
+        titleKey: 'community.ask_button'
       }
     ]
   },
@@ -172,31 +167,32 @@ export const baseNavConfig: NavItemConfig[] = [
     matchPattern: '^/org/[^/]+/audience(/.*)?$' // Matches nested routes
   },
   {
-    group: 'automation',
-    titleKey: 'automation.tabs.mcp',
-    path: '/mcp',
-    icon: BotIcon,
-    requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/mcp(/.*)?$'
-  },
-  {
-    group: 'automation',
-    titleKey: 'automation.tabs.api',
-    path: '/api',
-    icon: ApiIcon,
-    requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/api(/.*)?$'
-  },
-  {
-    group: 'automation',
-    titleKey: 'automation.tabs.zapier',
-    path: '/zapier',
+    titleKey: 'org_navigation.automation',
+    path: '/automation',
     icon: ZapIcon,
     requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/zapier(/.*)?$'
+    useHashUrl: true,
+    matchPattern: '^/org/[^/]+/(mcp|api|zapier)(/.*)?$',
+    items: [
+      {
+        titleKey: 'automation.tabs.mcp',
+        path: '/mcp',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/mcp(/.*)?$'
+      },
+      {
+        titleKey: 'automation.tabs.api',
+        path: '/api',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/api(/.*)?$'
+      },
+      {
+        titleKey: 'automation.tabs.zapier',
+        path: '/zapier',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/zapier(/.*)?$'
+      }
+    ]
   },
   {
     titleKey: 'org_navigation.settings',
@@ -303,6 +299,16 @@ export const baseNavConfig: NavItemConfig[] = [
 ];
 
 /**
+ * Breadcrumbs render nested route titles as-is, so resolve the translation keys here.
+ */
+export function translateNestedRoutes(
+  nestedRoutes: NestedRouteConfig[] | undefined,
+  t: (key: string) => string
+): NestedRouteConfig[] | undefined {
+  return nestedRoutes?.map((nestedRoute) => ({ ...nestedRoute, titleKey: t(nestedRoute.titleKey) }));
+}
+
+/**
  * Get navigation items based on organization context and permissions
  */
 export function getOrgNavigationItems(
@@ -343,7 +349,7 @@ export function getOrgNavigationItems(
       isExpanded: config.items ? isActive(pagePathname, fullPath, matchPattern) : undefined,
       disabled: Boolean(config.disableWhenNotAdmin && !isOrgAdmin),
       useHashUrl: config.useHashUrl,
-      nestedRoutes: config.nestedRoutes,
+      nestedRoutes: translateNestedRoutes(config.nestedRoutes, t),
       supportsDynamicSegment: config.supportsDynamicSegment,
       isPaid: config.isPaid
     };
@@ -364,7 +370,7 @@ export function getOrgNavigationItems(
           path: subConfig.path,
           matchPattern: subMatchPattern,
           isPaid: subConfig.isPaid,
-          nestedRoutes: subConfig.nestedRoutes
+          nestedRoutes: translateNestedRoutes(subConfig.nestedRoutes, t)
         };
       });
     }
@@ -379,7 +385,6 @@ const GROUP_ORDER: Array<{ key: string | null; labelKey: string | null }> = [
   { key: 'home', labelKey: 'org_navigation.home' },
   { key: 'content', labelKey: 'org_navigation.content' },
   { key: 'people', labelKey: 'org_navigation.people' },
-  { key: 'automation', labelKey: 'org_navigation.automation' },
   { key: null, labelKey: null }
 ];
 
@@ -427,7 +432,7 @@ export function getOrgNavigationGroups(
       isExpanded: config.items ? isActive(pathnameOnly, fullPath, matchPattern) : undefined,
       disabled: Boolean(config.disableWhenNotAdmin && !isOrgAdmin),
       useHashUrl: config.useHashUrl,
-      nestedRoutes: config.nestedRoutes,
+      nestedRoutes: translateNestedRoutes(config.nestedRoutes, t),
       supportsDynamicSegment: config.supportsDynamicSegment,
       isPaid: config.isPaid,
       upgrade: config.upgradeResource ? Boolean(limitsReached[config.upgradeResource]) : undefined
@@ -447,7 +452,7 @@ export function getOrgNavigationGroups(
           path: subConfig.path,
           matchPattern: subMatchPattern,
           isPaid: subConfig.isPaid,
-          nestedRoutes: subConfig.nestedRoutes
+          nestedRoutes: translateNestedRoutes(subConfig.nestedRoutes, t)
         };
       });
     }
