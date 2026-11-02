@@ -393,6 +393,10 @@
     "need_help": "Need help?"
   },
   "settings": {
+    "groups": {
+      "account": "My account",
+      "billing_ai": "Billing & AI"
+    },
     "heading": "Settings",
     "subheadings": {
       "view_site": "Open Academy"

@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "मेरा खाता",
+      "billing_ai": "बिलिंग और AI"
+    },
     "heading": "सेटिंग्स",
     "billing": {
       "sub_title": "बिलिंग विवरण",

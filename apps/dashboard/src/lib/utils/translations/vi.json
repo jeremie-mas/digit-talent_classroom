@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Tài khoản của tôi",
+      "billing_ai": "Thanh toán & AI"
+    },
     "heading": "Cài đặt",
     "billing": {
       "sub_title": "Chi tiết thanh toán",

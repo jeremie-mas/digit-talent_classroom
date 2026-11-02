@@ -522,7 +522,7 @@ Run the app (two long-lived processes; use tmux):
 `pnpm dev` runs all four in one terminal instead. If you see `Failed to resolve entry for package "@cio/*"`, run `pnpm bootstrap` (it builds the shared packages).
 
 ### Known caveats
-- **Vite SSR circular dependency (layerchart):** authenticated/chart pages occasionally render "Something unexpected occurred" on a cold load. Reload the page (or restart `dashboard:dev`) and it renders — it is intermittent, not a setup failure.
+- **Vite SSR circular dependency (layerchart):** in dev, `init` in `apps/dashboard/src/hooks.server.ts` loads `layerchart` once before the first request; without it, concurrent cold requests hit its circular imports and render "Something unexpected occurred".
 - **MinIO is optional and not started by default.** Without it, image/media thumbnails show "Failed to load"; that is expected. Start it with `docker compose -f docker-compose.yaml --profile minio up -d minio minio-init` and add the `OBJECT_STORAGE_*` vars from `DEV_SETUP_NOTES.md` (Step 3) to `apps/api/.env`.
 - **Pre-existing lint/test issues (not environment problems):** `pnpm --filter @cio/api lint` fails (missing ESLint v9 `eslint.config.*`); `pnpm --filter @cio/dashboard lint` runs but reports pre-existing errors; api `vitest run` passes 61 tests but 5 files fail to load `@cio/core/services/*/*` subpaths (Vite nested-wildcard exports quirk; Node resolves them fine); `pnpm --filter @cio/dashboard test` (jest) fails to parse `jest.config.ts`. The pre-commit gate `pnpm format:check` passes.
 - The optional `@cio/storybook` build fails on an unresolved `@lucide/svelte/icons/bot` import; it does not affect api/dashboard.

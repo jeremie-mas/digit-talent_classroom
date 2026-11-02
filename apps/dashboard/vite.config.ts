@@ -43,12 +43,7 @@ export default ({ mode }) => {
         'tldts-core',
         'svelte-motion',
         'svelte-inview'
-      ],
-      // Pre-bundle layerchart for dev SSR: evaluated module by module, its circular imports
-      // (Chart <-> TransformContext) throw "not yet fully initialized" on cold page loads.
-      optimizeDeps: {
-        include: ['layerchart']
-      }
+      ]
     },
     optimizeDeps: {
       entries: ['src/routes/**/+*.{js,ts,svelte}'],

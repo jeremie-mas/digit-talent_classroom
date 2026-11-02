@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Mein Konto",
+      "billing_ai": "Abrechnung & KI"
+    },
     "heading": "Einstellungen",
     "billing": {
       "sub_title": "Rechnungsdetails",

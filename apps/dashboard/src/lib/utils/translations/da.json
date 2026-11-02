@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Min konto",
+      "billing_ai": "Fakturering og AI"
+    },
     "heading": "Indstillinger",
     "billing": {
       "sub_title": "Faktureringsoplysninger",

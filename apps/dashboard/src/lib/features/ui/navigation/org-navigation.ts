@@ -120,7 +120,7 @@ export const baseNavConfig: NavItemConfig[] = [
     titleKey: 'org_navigation.cohorts',
     path: '/cohorts',
     icon: GoalIcon,
-    matchPattern: '^/org/[^/]+/cohorts(/.*)?$'
+    matchPattern: '^/org/[^/]+/(cohorts|teams-overview)(/.*)?$'
   },
   {
     group: 'content',
@@ -200,63 +200,36 @@ export const baseNavConfig: NavItemConfig[] = [
     icon: SettingsIcon,
     useHashUrl: true, // Use '#' for collapsible parent
     matchPattern: '^/org/[^/]+/settings(/.*)?$', // Matches nested routes
+    // Three groups; each group's pages are tabs on top of the page (see features/settings/utils/settings-tabs.ts)
     items: [
       {
-        titleKey: 'settings.tabs.profile_tab',
+        titleKey: 'settings.groups.account',
         path: '/settings',
-        matchPattern: '^/org/[^/]+/settings/?$'
-      },
-      {
-        titleKey: 'settings.tabs.notifications_tab',
-        path: '/settings/notifications',
-        matchPattern: '^/org/[^/]+/settings/notifications/?$'
+        matchPattern: '^/org/[^/]+/settings(/(notifications|workspaces))?/?$'
       },
       {
         titleKey: 'settings.tabs.organization_tab',
         path: '/settings/org',
-        matchPattern: '^/org/[^/]+/settings/(org|customize-lms|domains|teams)(/.*)?$',
-        nestedRoutes: [
-          {
-            path: 'domains',
-            titleKey: 'settings.organization.organization_profile.custom_domain.heading'
-          },
-          {
-            path: 'teams',
-            titleKey: 'settings.organization.organization_profile.team.heading'
-          },
-          {
-            path: 'customize-lms',
-            titleKey: 'settings.tabs.customize_lms_tab'
-          }
-        ]
+        matchPattern: '^/org/[^/]+/settings/(org|customize-lms|domains|teams|landingpage|auth)(/.*)?$'
       },
       {
-        titleKey: 'settings.tabs.landing_page_tab',
-        path: '/settings/landingpage'
-      },
-      {
-        titleKey: 'settings.tabs.billing_tab',
-        path: '/settings/billing'
-      },
-      {
-        titleKey: 'settings.tabs.ai_credits_tab',
-        path: '/settings/ai-credits'
-      },
-      {
-        titleKey: 'settings.tabs.ai_tutor_tab',
-        path: '/settings/ai-tutor'
-      },
-      {
-        titleKey: 'settings.tabs.auth_tab',
-        matchPattern: '^/org/[^/]+/settings/auth(/.*)?$',
-        path: '/settings/auth',
-        isPaid: true
+        titleKey: 'settings.groups.billing_ai',
+        path: '/settings/billing',
+        matchPattern: '^/org/[^/]+/settings/(billing|ai-credits|ai-tutor)/?$'
       }
     ],
     nestedRoutes: [
       {
         path: 'notifications',
         titleKey: 'settings.tabs.notifications_tab'
+      },
+      {
+        path: 'workspaces',
+        titleKey: 'account.workspaces.page_title'
+      },
+      {
+        path: 'landingpage',
+        titleKey: 'settings.tabs.landing_page_tab'
       },
       {
         path: 'billing',

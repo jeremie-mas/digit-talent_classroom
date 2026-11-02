@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Mi cuenta",
+      "billing_ai": "Facturación e IA"
+    },
     "heading": "Configuración",
     "billing": {
       "sub_title": "Detalles de facturación",

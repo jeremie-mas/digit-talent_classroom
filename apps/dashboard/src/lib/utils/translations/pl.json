@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Moje konto",
+      "billing_ai": "Rozliczenia i AI"
+    },
     "heading": "Ustawienia",
     "billing": {
       "sub_title": "Szczegóły rozliczenia",

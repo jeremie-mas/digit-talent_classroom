@@ -2976,6 +2976,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Мой аккаунт",
+      "billing_ai": "Оплата и ИИ"
+    },
     "heading": "Настройки",
     "billing": {
       "sub_title": "Платежные реквизиты",
