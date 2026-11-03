@@ -24,6 +24,7 @@ import { isOrgStudent, globalStore } from '$lib/utils/store/app';
 import { isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
 import { licenseApi } from '$features/license/api/license.svelte';
 import { logout } from '$lib/utils/functions/logout';
+import { consumeJustSignedIn } from '$features/auth/utils/post-login';
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
 import { setSentryUser } from '$lib/utils/services/sentry';
@@ -213,10 +214,7 @@ class AppInitApi extends BaseApi {
 
   private async autoJoinOnTenantSite(orgId: string): Promise<boolean> {
     try {
-      const response = await digitTalent.organization['auto-join'].$post(
-        {},
-        { headers: { 'cio-org-id': orgId } }
-      );
+      const response = await digitTalent.organization['auto-join'].$post({}, { headers: { 'cio-org-id': orgId } });
 
       if (!response.ok) {
         // 403 is expected for invite-only / disabled-signup orgs — the user
@@ -360,14 +358,16 @@ class AppInitApi extends BaseApi {
       return undefined;
     }
 
+    return this.pickManagedOrg() ?? organizations[0];
+  }
+
+  /** The org the user administers or teaches in, preferring the last one they used. */
+  private pickManagedOrg() {
+    const organizations = this.data?.success ? this.data.organizations : [];
     const managedOrganizations = organizations.filter((org) => isOrgManagerRole(org.roleId));
     const lastOrgSiteName = localStorage.getItem('digit-talent_org_sitename');
 
-    return (
-      managedOrganizations.find((org) => org.siteName === lastOrgSiteName) ??
-      managedOrganizations[0] ??
-      organizations[0]
-    );
+    return managedOrganizations.find((org) => org.siteName === lastOrgSiteName) ?? managedOrganizations[0];
   }
 
   routeUserToNextPage({ isOrgSite }: AppSetupParams) {
@@ -376,12 +376,23 @@ class AppInitApi extends BaseApi {
       return;
     }
 
+    // Read (and clear) the flag before any early return so it never leaks into a later navigation.
+    // Not on /login itself: setup also runs there right after sign-in, just before the login
+    // page reloads the app — the flag must survive until that reload.
+    const isOnLoginPage = window.location.pathname.startsWith('/login');
+    const justSignedIn = !isOnLoginPage && consumeJustSignedIn();
     const redirect = page.url.searchParams.get('redirect');
     if (redirect) {
       console.log('redirecting to', redirect);
       // goto redirect won't accept dynamic url so we need to use window.location.href
       window.location.href = redirect;
       return;
+    }
+
+    // Right after signing in, admins/tutors and learners each get their own interface,
+    // whatever public page the login sent them back to
+    if (justSignedIn && this.data.organizations.length > 0) {
+      return this.goToRoleHome(isOrgSite);
     }
 
     const path = window.location.pathname;
@@ -391,9 +402,7 @@ class AppInitApi extends BaseApi {
     // Allow staying on a tenant public landing page after auth. Self-hosted uses `/`
     // as both the org landing page and the app root — admins still need the dashboard.
     const shouldStayOnPublicLanding =
-      isPublicRoute(path) &&
-      (path !== '/' || isOrgSite) &&
-      !(isSelfHosted && path === '/' && !isStudent);
+      isPublicRoute(path) && (path !== '/' || isOrgSite) && !(isSelfHosted && path === '/' && !isStudent);
 
     if (shouldStayOnPublicLanding) {
       console.log('no redirect is needed');
@@ -453,6 +462,16 @@ class AppInitApi extends BaseApi {
     }
 
     goto(resolve('/lms', {}));
+  }
+
+  /** Admins and tutors land on their organization's dashboard, learners on the LMS. */
+  goToRoleHome(isOrgSite: boolean) {
+    const managedOrg = this.pickManagedOrg();
+    if (!managedOrg) return this.goToLMS(isOrgSite);
+
+    // Pin the managed org first: the dashboard layout sends anyone whose current org role is STUDENT to /lms
+    currentOrg.set(mergeAccountOrgFromServer(managedOrg));
+    goto(resolve(`/org/${managedOrg.siteName}`, {}));
   }
 
   goToOrg() {
