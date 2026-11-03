@@ -248,7 +248,12 @@
     "what_brings": "What brings you to",
     "how": "How did you hear about us?",
     "back": "Back",
-    "continue": "Continue"
+    "continue": "Continue",
+    "no_access": {
+      "title": "No organization yet",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "Log out"
+    }
   },
   "welcome_modal": {
     "title": "Welcome",
@@ -4311,6 +4316,12 @@
           "cohort_newsfeed_comment_not_found": "That comment could not be found."
         }
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_removed": "Admin removed"
     }
   },
   "specialization": {
@@ -4887,5 +4898,28 @@
         "no_deadline": "No deadline"
       }
     }
+  },
+  "platform": {
+    "heading": "Organizations",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "Log out",
+    "create_organization": "New organization",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "Cancel",
+    "create": "Create",
+    "admins": "Admins",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "Add admin",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "No organization yet",
+    "empty_description": "Create the first school on the platform and name its admin."
   }
 }

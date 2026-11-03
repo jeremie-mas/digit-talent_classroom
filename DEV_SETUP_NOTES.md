@@ -155,11 +155,22 @@ enough — developing costs nothing.
 
 ## 4. Demo accounts
 
-Seeded accounts use password **`123456`** (verified against the seed's bcrypt hashes):
+Seeded accounts use password **`123456`** (verified against the seed's bcrypt hashes).
+Each person lands on their own interface after signing in:
 
-- `admin@test.com` / `123456`  (admin — "Elon Gates")
-- `enterprise@test.com`, `early-adopter@test.com`, and the `*-student@test.com`
-  accounts — also `123456`
+| Account | Role | Lands on |
+|---------|------|----------|
+| `superadmin@test.com` | **Super admin** (platform): creates organizations, appoints their admins | `/platform` |
+| `admin@test.com` | Admin of `udemy-test` and `coursera-test` | org dashboard |
+| `enterprise@test.com` | Admin of `coursera-test` | org dashboard |
+| `early-adopter@test.com` | Admin of `skillshare-test` | org dashboard |
+| `student@test.com` | Learner in `udemy-test` and `coursera-test` | `/lms` |
+| `enterprise-student@test.com` | Learner in `coursera-test` | `/lms` |
+| `early-adopter-student@test.com` | Learner in `skillshare-test` | `/lms` |
+
+The super admin is the auth user with `role = 'admin'` (Better Auth admin plugin), seeded from
+`is_super_admin: true` in `packages/db/users.json`. With `PUBLIC_IS_SELFHOSTED=false` only the super
+admin can create organizations.
 
 > `test@test.com`'s seed hash doesn't match common passwords — use `admin@test.com`.
 

@@ -446,6 +446,12 @@
         "post_created": "Message créé avec succès",
         "post_updated": "Message mis à jour avec succès"
       }
+    },
+    "platform": {
+      "organization_created": "Organisation créée",
+      "admin_granted": "Accès admin accordé",
+      "admin_invited": "Invitation envoyée : la personne deviendra admin à son inscription",
+      "admin_removed": "Admin retiré"
     }
   },
   "explore": {
@@ -3759,7 +3765,12 @@
     "what_brings": "Qu'est-ce qui t'amène à",
     "how": "Comment avez-vous entendu parler de nous ?",
     "back": "Retour",
-    "continue": "Continuer"
+    "continue": "Continuer",
+    "no_access": {
+      "title": "Aucune organisation pour l’instant",
+      "description": "Votre compte ({email}) n’est rattaché à aucune école. Demandez à l’administrateur de votre école de vous ajouter, puis reconnectez-vous.",
+      "logout": "Se déconnecter"
+    }
   },
   "new_course_modal": {
     "live_class_label": "Cours en direct",
@@ -4897,5 +4908,28 @@
         "cancel": "Annuler"
       }
     }
+  },
+  "platform": {
+    "heading": "Organisations",
+    "description": "Créez les écoles de la plateforme et choisissez qui administre chacune d’elles.",
+    "super_admin": "Super admin",
+    "logout": "Se déconnecter",
+    "create_organization": "Nouvelle organisation",
+    "organization_name": "Nom de l’organisation",
+    "site_name": "Adresse (nom du site)",
+    "site_name_help": "Lettres minuscules, chiffres et tirets. Sert dans l’adresse web de l’école.",
+    "first_admin_email": "Email du premier admin (facultatif)",
+    "first_admin_help": "Un compte existant est ajouté tout de suite ; sinon une invitation est envoyée par email.",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "admins": "Admins",
+    "no_admins": "Aucun admin pour l’instant.",
+    "pending_invite": "Invitation envoyée",
+    "remove_admin": "Retirer cet admin",
+    "admin_email_placeholder": "admin@ecole.com",
+    "add_admin": "Ajouter un admin",
+    "member_counts": "{admins} admins · {tutors} formateurs · {students} apprenants",
+    "empty_title": "Aucune organisation pour l’instant",
+    "empty_description": "Créez la première école de la plateforme et désignez son admin."
   }
 }

@@ -446,6 +446,12 @@
         "post_created": "पोस्ट सफलतापूर्वक बनाई गई",
         "post_updated": "पोस्ट सफलतापूर्वक अपडेट की गई"
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_removed": "Admin removed"
     }
   },
   "explore": {
@@ -3759,7 +3765,12 @@
     "what_brings": "आपको क्या लाता है",
     "how": "आपने हमारे बारे में कैसे सुना?",
     "back": "वापस",
-    "continue": "जारी रखें"
+    "continue": "जारी रखें",
+    "no_access": {
+      "title": "अभी कोई संगठन नहीं",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "लॉग आउट"
+    }
   },
   "new_course_modal": {
     "live_class_label": "लाइव क्लास",
@@ -4897,5 +4908,28 @@
         "cancel": "रद्द करें"
       }
     }
+  },
+  "platform": {
+    "heading": "संगठन",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "लॉग आउट",
+    "create_organization": "नया संगठन",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "रद्द करें",
+    "create": "बनाएँ",
+    "admins": "व्यवस्थापक",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "व्यवस्थापक जोड़ें",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "अभी कोई संगठन नहीं",
+    "empty_description": "Create the first school on the platform and name its admin."
   }
 }

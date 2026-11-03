@@ -205,7 +205,7 @@ export const baseNavConfig: NavItemConfig[] = [
       {
         titleKey: 'settings.groups.account',
         path: '/settings',
-        matchPattern: '^/org/[^/]+/settings(/(notifications|workspaces))?/?$'
+        matchPattern: '^/org/[^/]+/settings(/notifications)?/?$'
       },
       {
         titleKey: 'settings.tabs.organization_tab',

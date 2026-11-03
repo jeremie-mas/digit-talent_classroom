@@ -1,5 +1,3 @@
-import { PUBLIC_IS_SELFHOSTED } from '$env/static/public';
-
 export interface SettingsTab {
   /** Path relative to the org root, e.g. `/settings/billing` */
   href: string;
@@ -13,8 +11,6 @@ export interface SettingsTabGroup {
   tabs: SettingsTab[];
 }
 
-const isSelfHosted = PUBLIC_IS_SELFHOSTED === 'true';
-
 /**
  * The org settings pages, grouped the same way as the three "Settings" entries in the sidebar.
  * Each group renders as a tab bar on top of its pages.
@@ -24,9 +20,7 @@ export const SETTINGS_TAB_GROUPS: SettingsTabGroup[] = [
     id: 'account',
     tabs: [
       { href: '/settings', label: 'settings.tabs.profile_tab' },
-      { href: '/settings/notifications', label: 'settings.tabs.notifications_tab' },
-      // Self-hosted runs a single organization, so there are no other workspaces to manage
-      ...(isSelfHosted ? [] : [{ href: '/settings/workspaces', label: 'account.workspaces.page_title' }])
+      { href: '/settings/notifications', label: 'settings.tabs.notifications_tab' }
     ]
   },
   {

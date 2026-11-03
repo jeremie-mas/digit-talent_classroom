@@ -22,6 +22,7 @@ import { courseRouter } from '@api/routes/course';
 import { dashAnalyticsRouter } from '@api/routes/dash';
 import { domainRouter } from '@api/routes/domain/domain';
 import { internalRouter } from '@api/routes/internal';
+import { platformRouter } from '@api/routes/platform';
 import { inviteRouter } from '@api/routes/invite';
 import { jobsRouter } from '@api/routes/jobs';
 import { licenseRouter } from '@api/routes/license';
@@ -255,6 +256,7 @@ export const app = new Hono()
   .route('/unsplash', unsplashRouter)
   .route('/widgets', publicWidgetsRouter)
   .route('/internal', internalRouter)
+  .route('/platform', platformRouter)
   .route('/agent', agentRouter)
 
   // Error handling

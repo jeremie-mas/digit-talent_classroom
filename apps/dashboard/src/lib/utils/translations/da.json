@@ -446,6 +446,12 @@
         "post_created": "Indlægget er oprettet",
         "post_updated": "Opslaget blev opdateret"
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_removed": "Admin removed"
     }
   },
   "explore": {
@@ -3759,7 +3765,12 @@
     "what_brings": "Hvad bringer dig til",
     "how": "Hvordan hørte du om os?",
     "back": "Tilbage",
-    "continue": "Fortsæt"
+    "continue": "Fortsæt",
+    "no_access": {
+      "title": "Ingen organisation endnu",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "Log ud"
+    }
   },
   "new_course_modal": {
     "live_class_label": "Live klasse",
@@ -4897,5 +4908,28 @@
         "cancel": "Annuller"
       }
     }
+  },
+  "platform": {
+    "heading": "Organisationer",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "Log ud",
+    "create_organization": "Ny organisation",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "Annuller",
+    "create": "Opret",
+    "admins": "Administratorer",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "Tilføj administrator",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "Ingen organisation endnu",
+    "empty_description": "Create the first school on the platform and name its admin."
   }
 }

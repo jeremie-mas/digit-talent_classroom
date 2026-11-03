@@ -31,7 +31,7 @@ import { setSentryUser } from '$lib/utils/services/sentry';
 import { setTheme } from '$lib/utils/functions/theme';
 import { setupAnalyticsBasedOnLicense } from '$lib/utils/functions/appSetup';
 import shouldRedirectOnAuth from '$lib/utils/functions/routes/shouldRedirectOnAuth';
-import { ROLE } from '@cio/utils/constants';
+import { ROLE, isSuperAdminRole } from '@cio/utils/constants';
 
 type AppSetupParams = AppOrgParams;
 
@@ -386,6 +386,15 @@ class AppInitApi extends BaseApi {
       console.log('redirecting to', redirect);
       // goto redirect won't accept dynamic url so we need to use window.location.href
       window.location.href = redirect;
+      return;
+    }
+
+    // The platform super admin has their own console, outside any organization: they land there
+    // after signing in, and whenever they have no organization of their own to go to
+    const isSuperAdmin = isSuperAdminRole((this.session?.user as { role?: string | null } | undefined)?.role);
+    if (isSuperAdmin && (justSignedIn || this.data.organizations.length === 0)) {
+      if (!window.location.pathname.startsWith('/platform')) goto(resolve('/platform', {}));
+
       return;
     }
 

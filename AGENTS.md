@@ -544,7 +544,7 @@ A single flag, `PUBLIC_IS_SELFHOSTED`, switches the whole product between **self
 Non-obvious gotcha: the README local-dev setup only sets `PUBLIC_IS_SELFHOSTED=true` in `apps/dashboard/.env`; `apps/api/.env` leaves it unset, so the **API behaves as cloud** (license no-op, 2nd org allowed) while the **dashboard UI is self-hosted**. To exercise a coherent mode, set the flag the same way in both files. The flag is read at process start, so restart the dev servers after editing it.
 
 ### Seeded tenants (good for multi-tenant testing)
-The seed (`packages/db/src/utils/seed/organizationmember.ts`) creates **three independent organizations**, each with its own admin + student. All accounts use password `123456`:
+The seed (`packages/db/src/utils/seed/organizationmember.ts`) creates **three independent organizations**, each with its own admin + student, plus the platform **super admin** `superadmin@test.com` (`user.role = 'admin'`; console at `/platform`, the only account allowed to create organizations in cloud mode). All accounts use password `123456`:
 
 | Org (siteName) | Admin | Student | Example courses |
 |---|---|---|---|

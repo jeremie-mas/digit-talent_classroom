@@ -6,12 +6,13 @@ import {
   createOrganizationMember,
   createOrganizationPlan,
   getOrganizationByProfileId,
-  getOrganizationCount
+  getOrganizationCount,
+  getUserPlatformRole
 } from '@cio/db/queries';
 import { getProfileById, updateProfile } from '@cio/db/queries/auth';
 
 import { env } from '@cio/core/config/env';
-import { ROLE } from '@cio/utils/constants';
+import { ROLE, isSuperAdminRole } from '@cio/utils/constants';
 import { PLAN } from '@cio/utils/plans';
 import { db } from '@cio/db/drizzle';
 import { enqueueTransactionalEmail } from '@api/services/jobs';
@@ -29,6 +30,12 @@ export async function createOrganizationWithOwner(
     const count = await getOrganizationCount();
     if (count > 0) {
       throw new AppError('Self-hosted instances support only one organization', ErrorCodes.VALIDATION_ERROR, 403);
+    }
+  } else {
+    // Multi-organization platform: only the super admin creates organizations and appoints their admins
+    const platformRole = await getUserPlatformRole(profileId);
+    if (!isSuperAdminRole(platformRole)) {
+      throw new AppError('Only the platform super admin can create organizations', ErrorCodes.FORBIDDEN, 403);
     }
   }
 

@@ -446,6 +446,12 @@
         "post_created": "Сообщение успешно создано",
         "post_updated": "Сообщение успешно обновлено"
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_removed": "Admin removed"
     }
   },
   "explore": {
@@ -3759,7 +3765,12 @@
     "what_brings": "Что привело вас к",
     "how": "Как вы узнали о нас?",
     "back": "Назад",
-    "continue": "Продолжить"
+    "continue": "Продолжить",
+    "no_access": {
+      "title": "Пока нет организаций",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "Выйти"
+    }
   },
   "new_course_modal": {
     "live_class_label": "Живой урок",
@@ -4897,5 +4908,28 @@
         "cancel": "Отмена"
       }
     }
+  },
+  "platform": {
+    "heading": "Организации",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "Выйти",
+    "create_organization": "Новая организация",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "Отмена",
+    "create": "Создать",
+    "admins": "Администраторы",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "Добавить администратора",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "Пока нет организаций",
+    "empty_description": "Create the first school on the platform and name its admin."
   }
 }
