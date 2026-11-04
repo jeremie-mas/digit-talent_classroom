@@ -120,7 +120,9 @@ export function getOrgPublicOrigin(org: OrgPublicOrigin): string {
     return `https://${org.customDomain}`;
   }
 
-  if (dev && browser) {
+  // Local runs (dev server or the Docker stack on localhost) have no tenant subdomains:
+  // stay on this origin and select the org with `?org=` (see getOrgPublicUrl)
+  if (browser && (dev || window.location.hostname === 'localhost')) {
     return window.location.origin;
   }
 

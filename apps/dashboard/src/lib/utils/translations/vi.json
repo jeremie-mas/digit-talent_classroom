@@ -4930,6 +4930,13 @@
     "add_admin": "Thêm quản trị viên",
     "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
     "empty_title": "Chưa có tổ chức",
-    "empty_description": "Create the first school on the platform and name its admin."
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Quản lý trường này"
+  },
+  "interface_switcher": {
+    "learner_view": "Chế độ học viên",
+    "learner_view_hint": "Xem trường như học viên thấy",
+    "administration": "Quản trị",
+    "platform_console": "Bảng điều khiển nền tảng"
   }
 }

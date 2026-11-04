@@ -11,6 +11,7 @@
   import Building2Icon from '@lucide/svelte/icons/building-2';
   import PlusIcon from '@lucide/svelte/icons/plus';
   import XIcon from '@lucide/svelte/icons/x';
+  import LayoutDashboardIcon from '@lucide/svelte/icons/layout-dashboard';
 
   import { platformApi } from '../api/platform.svelte';
   import { t } from '$lib/utils/functions/translations';
@@ -136,7 +137,7 @@
               {/if}
 
               <form
-                class="flex gap-2"
+                class="mb-3 flex gap-2"
                 onsubmit={(event) => {
                   event.preventDefault();
                   onGrantAdmin(organization.id);
@@ -149,6 +150,15 @@
                 />
                 <Button type="submit" variant="outline">{$t('platform.add_admin')}</Button>
               </form>
+
+              <Button
+                class="w-full"
+                variant="secondary"
+                onclick={() => platformApi.manageOrganization(organization.id)}
+              >
+                <LayoutDashboardIcon size={16} />
+                {$t('platform.manage_organization')}
+              </Button>
             </div>
           {/each}
         </div>

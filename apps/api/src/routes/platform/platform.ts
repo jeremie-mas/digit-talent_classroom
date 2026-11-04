@@ -4,6 +4,7 @@ import {
   grantOrganizationAdmin,
   isPlatformSuperAdmin,
   listPlatformOrganizations,
+  manageOrganizationAsSuperAdmin,
   revokeOrganizationAdmin
 } from '@api/services/platform';
 
@@ -88,6 +89,21 @@ export const platformRouter = new Hono()
       }
     }
   )
+  /**
+   * POST /platform/organizations/:orgId/manage
+   * The super admin becomes an admin of this school to run it themselves
+   */
+  .post('/organizations/:orgId/manage', authMiddleware, superAdminMiddleware, async (c) => {
+    try {
+      const user = c.get('user')!;
+      const orgId = c.req.param('orgId');
+      const result = await manageOrganizationAsSuperAdmin(orgId, { id: user.id, email: user.email });
+
+      return c.json({ success: true, data: result }, 200);
+    } catch (error) {
+      return handleError(c, error, 'Failed to open organization');
+    }
+  })
   /**
    * DELETE /platform/organizations/:orgId/admins/:memberId
    * Remove an admin from an organization

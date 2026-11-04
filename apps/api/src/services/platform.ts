@@ -8,16 +8,32 @@ import {
   getUserPlatformRole,
   listAllOrganizations,
   listOrganizationAdmins,
+  promoteUsersToSuperAdmin,
   selectOrganizationMemberByOrgAndNormalizedEmail,
   selectOrganizationMemberByOrgAndProfile,
   updateOrganizationMemberById
 } from '@cio/db/queries';
 import { getProfilesByEmails } from '@cio/db/queries/auth';
 import { db } from '@cio/db/drizzle';
+import { env } from '@cio/core/config/env';
 import { ROLE, isSuperAdminRole } from '@cio/utils/constants';
 import type { TPlatformCreateOrganization } from '@cio/utils/validation/organization';
 
 import { inviteTeamMembers, removeTeamMember } from '@api/services/organization';
+
+/**
+ * Give the super admin role to existing accounts listed in SUPER_ADMIN_EMAILS (new sign-ups get it
+ * from the auth create hook). Lets a deployment designate its super admin without demo data.
+ */
+export async function promoteConfiguredSuperAdmins() {
+  const configuredEmails = (env.SUPER_ADMIN_EMAILS ?? '')
+    .split(',')
+    .map((email) => email.trim())
+    .filter(Boolean);
+  const promoted = await promoteUsersToSuperAdmin(configuredEmails);
+
+  return promoted.length;
+}
 
 export async function isPlatformSuperAdmin(userId: string): Promise<boolean> {
   const platformRole = await getUserPlatformRole(userId);
@@ -124,6 +140,20 @@ export async function createPlatformOrganization(data: TPlatformCreateOrganizati
   const grant = await grantOrganizationAdmin(organization.id, data.adminEmail, superAdminId);
 
   return { organization, adminStatus: grant.status };
+}
+
+/**
+ * Let the super admin run a school themselves: they become one of its admins (a regular,
+ * visible membership, so every org permission check keeps working unchanged).
+ */
+export async function manageOrganizationAsSuperAdmin(
+  organizationId: string,
+  superAdmin: { id: string; email: string }
+) {
+  await grantOrganizationAdmin(organizationId, superAdmin.email, superAdmin.id);
+  const organization = await getOrganizationById(organizationId);
+
+  return { siteName: organization?.siteName ?? null };
 }
 
 /**

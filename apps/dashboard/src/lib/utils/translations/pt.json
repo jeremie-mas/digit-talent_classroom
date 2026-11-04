@@ -4930,6 +4930,13 @@
     "add_admin": "Adicionar administrador",
     "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
     "empty_title": "Nenhuma organização ainda",
-    "empty_description": "Create the first school on the platform and name its admin."
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Gerir esta escola"
+  },
+  "interface_switcher": {
+    "learner_view": "Visão do aluno",
+    "learner_view_hint": "Ver a escola como um aluno a vê",
+    "administration": "Administração",
+    "platform_console": "Consola da plataforma"
   }
 }

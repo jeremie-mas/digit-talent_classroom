@@ -4930,6 +4930,13 @@
     "add_admin": "व्यवस्थापक जोड़ें",
     "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
     "empty_title": "अभी कोई संगठन नहीं",
-    "empty_description": "Create the first school on the platform and name its admin."
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "इस स्कूल का प्रबंधन करें"
+  },
+  "interface_switcher": {
+    "learner_view": "शिक्षार्थी दृश्य",
+    "learner_view_hint": "स्कूल को शिक्षार्थी की तरह देखें",
+    "administration": "प्रशासन",
+    "platform_console": "प्लेटफ़ॉर्म कंसोल"
   }
 }

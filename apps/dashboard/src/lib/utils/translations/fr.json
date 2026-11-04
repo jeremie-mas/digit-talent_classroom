@@ -4930,6 +4930,13 @@
     "add_admin": "Ajouter un admin",
     "member_counts": "{admins} admins · {tutors} formateurs · {students} apprenants",
     "empty_title": "Aucune organisation pour l’instant",
-    "empty_description": "Créez la première école de la plateforme et désignez son admin."
+    "empty_description": "Créez la première école de la plateforme et désignez son admin.",
+    "manage_organization": "Gérer cette école"
+  },
+  "interface_switcher": {
+    "learner_view": "Vue apprenant",
+    "learner_view_hint": "Voir l’école comme un apprenant",
+    "administration": "Administration",
+    "platform_console": "Console plateforme"
   }
 }

@@ -4930,6 +4930,13 @@
     "add_admin": "Tilføj administrator",
     "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
     "empty_title": "Ingen organisation endnu",
-    "empty_description": "Create the first school on the platform and name its admin."
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Administrer denne skole"
+  },
+  "interface_switcher": {
+    "learner_view": "Elevvisning",
+    "learner_view_hint": "Se skolen, som en elev ser den",
+    "administration": "Administration",
+    "platform_console": "Platformskonsol"
   }
 }

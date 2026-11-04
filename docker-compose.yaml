@@ -97,6 +97,9 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3081
+      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
+      # Platform super admins: accounts with these emails can create schools and appoint their admins
+      SUPER_ADMIN_EMAILS: ${SUPER_ADMIN_EMAILS:-}
       PUBLIC_SERVER_URL: ${PUBLIC_SERVER_URL:-http://localhost:3081}
       TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-classroom_dt}
@@ -137,7 +140,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.dashboard
       args:
-        PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-true}
+        PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
     container_name: cio-dashboard
     ports:
       - '3082:3082'
@@ -148,7 +151,7 @@ services:
       NODE_ENV: production
       PORT: 3082
       ORIGIN: ${DASHBOARD_ORIGIN:-http://localhost:3082}
-      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-true}
+      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
       PRIVATE_SERVER_URL: ${PRIVATE_SERVER_URL:-http://api:3081}
       PRIVATE_SERVER_KEY: ${PRIVATE_SERVER_KEY:?set a strong PRIVATE_SERVER_KEY in .env}
       PRIVATE_APP_HOST: ${PRIVATE_APP_HOST:-localhost}

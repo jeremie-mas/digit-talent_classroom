@@ -80,6 +80,15 @@ if (command !== 'up') {
 step('Preparing .env (secrets + MinIO credentials)');
 prepareEnv();
 
+// Multi-school platform: someone must be super admin to create the schools
+const superAdminEmails = readEnv('.env').get('SUPER_ADMIN_EMAILS') ?? '';
+if (!superAdminEmails.trim()) {
+  console.warn(
+    '  ⚠ SUPER_ADMIN_EMAILS is empty in .env: nobody will be able to create schools.\n' +
+      '    Set it to your email (e.g. SUPER_ADMIN_EMAILS=you@example.com) and run `pnpm docker` again.'
+  );
+}
+
 step('Building and starting all services (first build takes several minutes)');
 const status = compose(['up', '-d', '--build', '--wait']);
 if (status !== 0) {
@@ -90,7 +99,9 @@ if (status !== 0) {
 console.log(`
 ✔ The platform is running.
 
-  Dashboard:  ${DASHBOARD_URL}   (first visit: create your account on /signup)
+  Dashboard:  ${DASHBOARD_URL}
+              Super admin: sign up on /signup with an email from SUPER_ADMIN_EMAILS (${superAdminEmails || 'not set'}),
+              then create the schools and their admins from the console (/platform)
   API:        ${API_URL}
   MinIO:      http://localhost:9001
 

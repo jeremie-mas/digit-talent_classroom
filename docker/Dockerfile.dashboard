@@ -6,7 +6,7 @@ ENV CI=true
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
-ARG PUBLIC_IS_SELFHOSTED=true
+ARG PUBLIC_IS_SELFHOSTED=false
 
 RUN corepack enable && corepack prepare pnpm@10.19.0 --activate
 
@@ -32,7 +32,7 @@ EXPOSE 3082
 
 ENV NODE_ENV=production \
     PORT=3082 \
-    PUBLIC_IS_SELFHOSTED=true
+    PUBLIC_IS_SELFHOSTED=${PUBLIC_IS_SELFHOSTED}
 
 WORKDIR /app/apps/dashboard
 CMD ["node", "build/index.js"]

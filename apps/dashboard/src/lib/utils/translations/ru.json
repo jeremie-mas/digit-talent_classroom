@@ -4930,6 +4930,13 @@
     "add_admin": "Добавить администратора",
     "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
     "empty_title": "Пока нет организаций",
-    "empty_description": "Create the first school on the platform and name its admin."
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Управлять этой школой"
+  },
+  "interface_switcher": {
+    "learner_view": "Вид ученика",
+    "learner_view_hint": "Посмотреть школу глазами ученика",
+    "administration": "Администрирование",
+    "platform_console": "Консоль платформы"
   }
 }

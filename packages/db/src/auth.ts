@@ -6,6 +6,8 @@ import { sendChangeEmailConfirmation, sendVerificationEmail } from './auth/email
 
 import { betterAuth } from 'better-auth/minimal';
 import { createProfileHook } from './auth/hooks/create-profile';
+import { isConfiguredSuperAdminEmail } from './auth/hooks/super-admin';
+import { PLATFORM_ROLE } from '@cio/utils/constants';
 import { customSession } from 'better-auth/plugins/custom-session';
 import { db } from '@db/drizzle';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -97,6 +99,12 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
   databaseHooks: {
     user: {
       create: {
+        // Accounts signing up with an email listed in SUPER_ADMIN_EMAILS become platform super admins
+        before: async (user) => {
+          if (!isConfiguredSuperAdminEmail(user.email)) return;
+
+          return { data: { ...user, role: PLATFORM_ROLE.SUPER_ADMIN } };
+        },
         after: async (user) => {
           console.log('[auth] databaseHooks.user.create.after: running', { userId: user.id });
           await createProfileHook(user);

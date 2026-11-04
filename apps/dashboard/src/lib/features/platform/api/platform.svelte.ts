@@ -3,6 +3,7 @@ import type {
   GetPlatformMeRequest,
   GrantPlatformOrgAdminRequest,
   ListPlatformOrganizationsRequest,
+  ManagePlatformOrganizationRequest,
   PlatformOrganization,
   RevokePlatformOrgAdminRequest
 } from '../utils/types';
@@ -15,6 +16,7 @@ import {
 
 import { mapZodErrorsToTranslations } from '$lib/utils/validation';
 import { snackbar } from '$features/ui/snackbar/store';
+import { authClient } from '$lib/utils/services/auth/client';
 
 class PlatformApi extends BaseApiWithErrors {
   organizations = $state<PlatformOrganization[]>([]);
@@ -79,6 +81,21 @@ class PlatformApi extends BaseApiWithErrors {
           response.data.status === 'invited' ? 'snackbar.platform.admin_invited' : 'snackbar.platform.admin_granted';
         snackbar.success(message);
         await this.listOrganizations();
+      }
+    });
+  }
+
+  /** Become an admin of the school, then open its dashboard */
+  async manageOrganization(orgId: string) {
+    return this.execute<ManagePlatformOrganizationRequest>({
+      requestFn: () => digitTalent.platform.organizations[':orgId'].manage.$post({ param: { orgId } }),
+      logContext: 'opening organization as super admin',
+      onSuccess: async (response) => {
+        if (!response.data.siteName) return;
+
+        // The new membership is not in the cached session yet: refresh it before the full reload
+        await authClient.getSession({ query: { disableCookieCache: true } });
+        window.location.href = `/org/${response.data.siteName}`;
       }
     });
   }

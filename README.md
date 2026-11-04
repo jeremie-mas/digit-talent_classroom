@@ -142,9 +142,17 @@ pnpm docker:logs   # follow the logs
 pnpm docker:down   # stop everything (data is kept)
 ```
 
-Then open [http://localhost:3082](http://localhost:3082) and sign in (on a fresh database, create your account on `/signup`). The first run builds the images from source and takes several minutes; later runs reuse them.
+Digit Talent runs as a **multi-school platform**: a super admin creates the schools (organizations) and appoints their admins; each school's admins only manage their own school.
+
+1. Put your email in `SUPER_ADMIN_EMAILS` in the root `.env` (e.g. `SUPER_ADMIN_EMAILS=you@example.com`).
+2. Run `pnpm docker`, open [http://localhost:3082/signup](http://localhost:3082/signup) and sign up with that email.
+3. You land on the super admin console (`/platform`): create a school, name its admin, or open it yourself with **Manage this school**.
+
+The first run builds the images from source and takes several minutes; later runs reuse them.
 
 - `pnpm docker` creates the root `.env` from `.env.example` and generates the secrets and MinIO credentials once; your own values are never overwritten.
+- An existing account whose email is added to `SUPER_ADMIN_EMAILS` later becomes super admin at the next API start.
+- For a single self-hosted school instead, set `PUBLIC_IS_SELFHOSTED=true` (then the first sign-up creates the school).
 - It shares Postgres and its data with `pnpm bootstrap`/`pnpm dev`, so you can switch between the two modes.
 
 For a server deployment, see [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) and [`.env.example`](.env.example) (full list of variables). To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env`.

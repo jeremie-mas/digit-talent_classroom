@@ -1,8 +1,8 @@
 import * as schema from '@db/schema';
 
-import { and, asc, count, eq, inArray } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 
-import { ROLE } from '@cio/utils/constants';
+import { PLATFORM_ROLE, ROLE } from '@cio/utils/constants';
 import { db } from '@db/drizzle';
 
 /**
@@ -98,5 +98,31 @@ export async function getUserPlatformRole(userId: string) {
   } catch (error) {
     console.error('getUserPlatformRole error:', error);
     throw new Error(`Failed to load user role: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+}
+
+/**
+ * Give the platform super admin role to the accounts with these emails (case-insensitive).
+ * Returns the ids of the accounts that were promoted.
+ */
+export async function promoteUsersToSuperAdmin(emails: string[]) {
+  if (emails.length === 0) return [];
+
+  const normalizedEmails = emails.map((email) => email.trim().toLowerCase());
+
+  try {
+    return await db
+      .update(schema.user)
+      .set({ role: PLATFORM_ROLE.SUPER_ADMIN })
+      .where(
+        and(
+          inArray(sql`lower(${schema.user.email})`, normalizedEmails),
+          or(isNull(schema.user.role), ne(schema.user.role, PLATFORM_ROLE.SUPER_ADMIN))
+        )
+      )
+      .returning({ id: schema.user.id });
+  } catch (error) {
+    console.error('promoteUsersToSuperAdmin error:', error);
+    throw new Error(`Failed to promote super admins: ${error instanceof Error ? error.message : 'Unknown error'}`);
   }
 }

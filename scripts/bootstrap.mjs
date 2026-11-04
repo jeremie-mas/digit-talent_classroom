@@ -86,7 +86,9 @@ ensureEnvFile('apps/api/.env', {
     TRUSTED_ORIGINS: DASHBOARD_URL,
     DASHBOARD_ORIGIN: DASHBOARD_URL,
     BETTER_AUTH_SECRET: generateSecret(),
-    PRIVATE_SERVER_KEY: sharedServerKey
+    PRIVATE_SERVER_KEY: sharedServerKey,
+    // Demo super admin from the seed (packages/db/users.json)
+    SUPER_ADMIN_EMAILS: 'superadmin@test.com'
   },
   forced: apiConnection.forced
 });

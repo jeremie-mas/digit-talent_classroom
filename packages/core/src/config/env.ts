@@ -48,6 +48,8 @@ const envSchema = z.object({
   PUBLIC_IS_SELFHOSTED: z.string().optional(),
   /** License key for enterprise features (SSO, token-auth, no-tracking, etc.) */
   LICENSE_KEY: z.string().optional(),
+  /** Comma-separated emails of the platform super admins (role granted at sign-up and at API startup) */
+  SUPER_ADMIN_EMAILS: z.string().optional(),
   /** Dashboard origin for invite/email links (e.g. https://app.yourdomain.com). When set, all email links point here instead of app.digit-talent.com. Required for self-hosted. */
   DASHBOARD_ORIGIN: z.string().optional(),
   /**
