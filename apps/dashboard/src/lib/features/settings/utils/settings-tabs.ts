@@ -30,7 +30,6 @@ export const SETTINGS_TAB_GROUPS: SettingsTabGroup[] = [
       { href: '/settings/domains', label: 'settings.organization.organization_profile.custom_domain.heading' },
       { href: '/settings/teams', label: 'settings.organization.organization_profile.team.heading' },
       { href: '/settings/customize-lms', label: 'settings.tabs.customize_lms_tab' },
-      { href: '/settings/landingpage', label: 'settings.tabs.landing_page_tab' },
       { href: '/settings/auth', label: 'settings.tabs.auth_tab', matchesSubpaths: true }
     ]
   },

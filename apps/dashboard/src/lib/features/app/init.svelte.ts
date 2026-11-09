@@ -391,16 +391,19 @@ class AppInitApi extends BaseApi {
 
     // The platform super admin has their own console, outside any organization: they land there
     // after signing in, and whenever they have no organization of their own to go to
+    // `/` is no longer a landing page: it is only the entry point that dispatches signed-in users
+    const isOnAppRoot = window.location.pathname === '/';
+    const shouldGoToRoleHome = justSignedIn || isOnAppRoot;
+
     const isSuperAdmin = isSuperAdminRole((this.session?.user as { role?: string | null } | undefined)?.role);
-    if (isSuperAdmin && (justSignedIn || this.data.organizations.length === 0)) {
+    if (isSuperAdmin && (shouldGoToRoleHome || this.data.organizations.length === 0)) {
       if (!window.location.pathname.startsWith('/platform')) goto(resolve('/platform', {}));
 
       return;
     }
 
-    // Right after signing in, admins/tutors and learners each get their own interface,
-    // whatever public page the login sent them back to
-    if (justSignedIn && this.data.organizations.length > 0) {
+    // After signing in (or when landing on `/`), admins/tutors and learners each get their own interface
+    if (shouldGoToRoleHome && this.data.organizations.length > 0) {
       return this.goToRoleHome(isOrgSite);
     }
 
