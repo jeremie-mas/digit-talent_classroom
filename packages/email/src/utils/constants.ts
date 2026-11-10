@@ -2,6 +2,7 @@ import { env } from '../config/env';
 
 export const EMAIL_IDS = [
   'forgotPassword',
+  'accountActivation',
   'inviteTeacher',
   'newsfeedComment',
   'newsfeedPost',

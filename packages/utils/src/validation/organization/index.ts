@@ -10,3 +10,4 @@ export * from './token-auth';
 export * from './automation-key';
 export * from './search';
 export * from './platform';
+export * from './access-request';

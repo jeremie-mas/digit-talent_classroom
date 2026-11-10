@@ -16,10 +16,13 @@ import {
 import { getProfilesByEmails } from '@cio/db/queries/auth';
 import { db } from '@cio/db/drizzle';
 import { env } from '@cio/core/config/env';
+import { getAppBaseUrl } from '@cio/core/config/dashboard-url';
+import { createAccountActivationToken, ensureUserAccount } from '@cio/db/auth/activation';
 import { ROLE, isSuperAdminRole } from '@cio/utils/constants';
 import type { TPlatformCreateOrganization } from '@cio/utils/validation/organization';
 
-import { inviteTeamMembers, removeTeamMember } from '@api/services/organization';
+import { removeTeamMember } from '@api/services/organization';
+import { grantOrganizationAccess } from '@api/services/organization-access';
 
 /**
  * Give the super admin role to existing accounts listed in SUPER_ADMIN_EMAILS (new sign-ups get it
@@ -28,8 +31,21 @@ import { inviteTeamMembers, removeTeamMember } from '@api/services/organization'
 export async function promoteConfiguredSuperAdmins() {
   const configuredEmails = (env.SUPER_ADMIN_EMAILS ?? '')
     .split(',')
-    .map((email) => email.trim())
+    .map((email) => email.trim().toLowerCase())
     .filter(Boolean);
+
+  // Sign-up is closed: create missing super admin accounts here (the create hook gives them the
+  // role) and print an activation link so the first super admin of a new deployment can get in
+  for (const email of configuredEmails) {
+    const account = await ensureUserAccount({ email, fullname: email.split('@')[0] });
+    if (account.hasPassword) continue;
+
+    const token = await createAccountActivationToken(account.userId);
+    console.log(
+      `Super admin ${email}: set the password at ${getAppBaseUrl()}/reset?token=${encodeURIComponent(token)}`
+    );
+  }
+
   const promoted = await promoteUsersToSuperAdmin(configuredEmails);
 
   return promoted.length;
@@ -76,56 +92,32 @@ export async function listPlatformOrganizations() {
 }
 
 /**
- * Give `email` admin access to an organization.
- * Existing accounts are attached right away (or promoted if already a member);
- * people without an account get the regular team invite (pending row + email).
+ * Give `email` admin access to an organization (attached right away, or promoted if already a member).
+ * Sign-up is closed, so someone without an account gets one, plus an activation link to set a password.
  */
-export async function grantOrganizationAdmin(organizationId: string, email: string, superAdminId: string) {
-  const organization = await getOrganizationById(organizationId);
-  if (!organization) {
-    throw new AppError('Organization not found', ErrorCodes.ORGANIZATION_NOT_FOUND, 404);
-  }
-
+export async function grantOrganizationAdmin(organizationId: string, email: string) {
   const normalizedEmail = email.trim().toLowerCase();
   const [existingProfile] = await getProfilesByEmails([normalizedEmail]);
+  // Until the person sets their profile, show the start of their email as their name
+  const fullname = existingProfile?.fullname || normalizedEmail.split('@')[0];
 
-  if (!existingProfile) {
-    await inviteTeamMembers(organizationId, [normalizedEmail], ROLE.ADMIN, superAdminId);
-
-    return { status: 'invited' as const };
-  }
-
-  const memberByProfile = await selectOrganizationMemberByOrgAndProfile(db, organizationId, existingProfile.id);
-  const memberByEmail = memberByProfile
-    ? null
-    : await selectOrganizationMemberByOrgAndNormalizedEmail(db, organizationId, normalizedEmail);
-  const existingMember = memberByProfile ?? memberByEmail;
-
-  if (existingMember) {
-    await updateOrganizationMemberById(db, existingMember.id, {
-      roleId: ROLE.ADMIN,
-      profileId: existingProfile.id,
-      verified: true
-    });
-
-    return { status: 'granted' as const };
-  }
-
-  await createOrganizationMember({
+  const access = await grantOrganizationAccess({
     organizationId,
-    profileId: existingProfile.id,
     email: normalizedEmail,
-    roleId: ROLE.ADMIN,
-    verified: true
+    fullname,
+    roleId: ROLE.ADMIN
   });
 
-  return { status: 'granted' as const };
+  return {
+    status: access.activationUrl ? ('activation_sent' as const) : ('granted' as const),
+    activationUrl: access.activationUrl
+  };
 }
 
 /**
  * Create an organization; when `adminEmail` is given, that person becomes its first admin.
  */
-export async function createPlatformOrganization(data: TPlatformCreateOrganization, superAdminId: string) {
+export async function createPlatformOrganization(data: TPlatformCreateOrganization) {
   const siteNameTaken = await checkSiteNameExists(data.siteName);
   if (siteNameTaken) {
     throw new AppError(`Site name '${data.siteName}' already exists`, ErrorCodes.SITENAME_EXISTS, 409, 'siteName');
@@ -134,12 +126,12 @@ export async function createPlatformOrganization(data: TPlatformCreateOrganizati
   const organization = await createOrganization({ name: data.name, siteName: data.siteName });
 
   if (!data.adminEmail) {
-    return { organization, adminStatus: null };
+    return { organization, adminStatus: null, activationUrl: null };
   }
 
-  const grant = await grantOrganizationAdmin(organization.id, data.adminEmail, superAdminId);
+  const grant = await grantOrganizationAdmin(organization.id, data.adminEmail);
 
-  return { organization, adminStatus: grant.status };
+  return { organization, adminStatus: grant.status, activationUrl: grant.activationUrl };
 }
 
 /**
@@ -150,7 +142,7 @@ export async function manageOrganizationAsSuperAdmin(
   organizationId: string,
   superAdmin: { id: string; email: string }
 ) {
-  await grantOrganizationAdmin(organizationId, superAdmin.email, superAdmin.id);
+  await grantOrganizationAdmin(organizationId, superAdmin.email);
   const organization = await getOrganizationById(organizationId);
 
   return { siteName: organization?.siteName ?? null };

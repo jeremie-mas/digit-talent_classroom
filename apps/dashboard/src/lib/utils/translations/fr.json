@@ -450,8 +450,12 @@
     "platform": {
       "organization_created": "Organisation créée",
       "admin_granted": "Accès admin accordé",
-      "admin_invited": "Invitation envoyée : la personne deviendra admin à son inscription",
+      "admin_invited": "Compte créé : un lien d’activation a été envoyé",
       "admin_removed": "Admin retiré"
+    },
+    "access_request": {
+      "approved": "Demande acceptée",
+      "rejected": "Demande refusée"
     }
   },
   "explore": {
@@ -2835,7 +2839,8 @@
     "cohorts": "Cohortes",
     "upgrade_now": "Mettre à niveau maintenant",
     "upgrade_students": "{studentCount} sur {studentLimit} étudiants",
-    "upgrade_left": "Il reste {count}"
+    "upgrade_left": "Il reste {count}",
+    "access_requests": "Demandes d’accès"
   },
   "media_manager": {
     "page_title": "Gestionnaire de médias - digit-talent",
@@ -3708,7 +3713,9 @@
       "title": "Inscription désactivée",
       "invite_only_message": "L'inscription se fait sur invitation uniquement. Veuillez utiliser un lien d'invitation pour créer un compte.",
       "go_to_login": "Allez dans Connexion"
-    }
+    },
+    "no_access_yet": "Pas encore d’accès ?",
+    "request_access": "Demander un accès"
   },
   "app": {
     "search": {
@@ -4938,5 +4945,29 @@
     "learner_view_hint": "Voir l’école comme un apprenant",
     "administration": "Administration",
     "platform_console": "Console plateforme"
+  },
+  "access_request": {
+    "title": "Demander un accès",
+    "description": "Choisissez votre école et présentez-vous. Ses administrateurs créeront votre accès.",
+    "school": "École",
+    "school_placeholder": "Choisir une école",
+    "fullname": "Nom complet",
+    "message": "Message (facultatif)",
+    "message_placeholder": "Votre rôle, votre équipe, pourquoi vous avez besoin d’un accès…",
+    "submit": "Envoyer ma demande",
+    "sent_title": "Demande envoyée",
+    "sent_description": "Les administrateurs de l’école vont l’examiner. Si elle est acceptée, vous recevrez un email à {email} pour activer votre compte.",
+    "admin_heading": "Demandes d’accès",
+    "admin_description": "Les personnes qui demandent à rejoindre votre école. Acceptez-les avec un rôle, ou refusez-les.",
+    "role_student": "Apprenant",
+    "role_tutor": "Formateur",
+    "role_admin": "Admin",
+    "approve": "Accepter",
+    "reject": "Refuser",
+    "empty_title": "Aucune demande en attente",
+    "empty_description": "Les demandes envoyées depuis la page de connexion apparaîtront ici.",
+    "activation_title": "Lien d’activation",
+    "activation_description": "Cette personne n’a pas encore de mot de passe. Le lien lui a été envoyé par email ; vous pouvez aussi le lui transmettre (valable 7 jours).",
+    "copy_link": "Copier le lien"
   }
 }

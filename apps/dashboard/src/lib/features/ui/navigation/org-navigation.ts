@@ -13,6 +13,7 @@ import {
   ZapIcon
 } from '@cio/ui/custom/moving-icons';
 
+import UserPlusIcon from '@lucide/svelte/icons/user-plus';
 import type { AccountOrg } from '$features/app/types';
 import type { Component } from 'svelte';
 import { isActive } from '$lib/utils/functions/app';
@@ -165,6 +166,14 @@ export const baseNavConfig: NavItemConfig[] = [
     icon: PeopleIcon,
     upgradeResource: 'students',
     matchPattern: '^/org/[^/]+/audience(/.*)?$' // Matches nested routes
+  },
+  {
+    group: 'people',
+    titleKey: 'org_navigation.access_requests',
+    path: '/access-requests',
+    icon: UserPlusIcon,
+    requiresAdmin: true,
+    matchPattern: '^/org/[^/]+/access-requests/?$'
   },
   {
     titleKey: 'org_navigation.automation',

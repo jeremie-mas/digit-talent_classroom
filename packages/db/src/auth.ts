@@ -62,7 +62,9 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       accessType: 'offline',
-      prompt: 'select_account consent'
+      prompt: 'select_account consent',
+      // Google cannot create accounts (sign-up is closed); the login page no longer offers it
+      disableSignUp: true
     }
   },
   trustedOrigins: (request) => {

@@ -32,8 +32,6 @@
 
   const redirectUrl = $derived(page.url.searchParams.get('redirect'));
 
-  const hideGoogleAuth = $derived(!!($globalStore.isOrgSite && $currentOrg.disableGoogleAuth));
-
   const ssoState = $derived(discoveryState ?? $authSsoStore.ssoState);
   const orgSupportsSso = $derived($authSsoStore.orgSupportsSso);
 
@@ -154,7 +152,6 @@
   isLogin={true}
   {handleSubmit}
   isLoading={loading}
-  {hideGoogleAuth}
   getPasswordAuthAlternative={ssoState.available ? getPasswordAuthAlternative : undefined}
 >
   <div class="ui:flex ui:flex-col ui:gap-6">

@@ -21,6 +21,8 @@ import { authClient } from '$lib/utils/services/auth/client';
 class PlatformApi extends BaseApiWithErrors {
   organizations = $state<PlatformOrganization[]>([]);
   isSuperAdmin = $state<boolean | null>(null);
+  /** Activation link for the last admin who had no account yet (to pass on if email is not configured) */
+  lastActivationUrl = $state<string | null>(null);
 
   async loadMe() {
     return this.execute<GetPlatformMeRequest>({
@@ -53,7 +55,8 @@ class PlatformApi extends BaseApiWithErrors {
     return this.execute<CreatePlatformOrganizationRequest>({
       requestFn: () => digitTalent.platform.organizations.$post({ json: parsed.data }),
       logContext: 'creating organization',
-      onSuccess: async () => {
+      onSuccess: async (response) => {
+        this.lastActivationUrl = response.data.activationUrl;
         snackbar.success('snackbar.platform.organization_created');
         await this.listOrganizations();
       },
@@ -77,8 +80,11 @@ class PlatformApi extends BaseApiWithErrors {
         digitTalent.platform.organizations[':orgId'].admins.$post({ param: { orgId }, json: parsed.data }),
       logContext: 'granting organization admin',
       onSuccess: async (response) => {
+        this.lastActivationUrl = response.data.activationUrl;
         const message =
-          response.data.status === 'invited' ? 'snackbar.platform.admin_invited' : 'snackbar.platform.admin_granted';
+          response.data.status === 'activation_sent'
+            ? 'snackbar.platform.admin_invited'
+            : 'snackbar.platform.admin_granted';
         snackbar.success(message);
         await this.listOrganizations();
       }

@@ -4,6 +4,7 @@
   import { Button } from '@cio/ui/base/button';
   import { Input } from '@cio/ui/base/input';
   import { Spinner } from '@cio/ui/base/spinner';
+  import { CopyButton } from '@cio/ui/base/copy-button';
   import * as Dialog from '@cio/ui/base/dialog';
   import * as Field from '@cio/ui/base/field';
   import * as Page from '@cio/ui/base/page';
@@ -82,6 +83,21 @@
 
   <Page.Body>
     {#snippet child()}
+      {#if platformApi.lastActivationUrl}
+        <div class="ui:border-border ui:bg-card mb-6 rounded-2xl border p-4">
+          <p class="mb-1 text-sm font-medium">{$t('access_request.activation_title')}</p>
+          <p class="ui:text-muted-foreground mb-3 text-xs">{$t('access_request.activation_description')}</p>
+          <div class="flex items-center gap-2">
+            <code class="ui:bg-muted min-w-0 flex-1 truncate rounded px-2 py-1 text-xs"
+              >{platformApi.lastActivationUrl}</code
+            >
+            <CopyButton text={platformApi.lastActivationUrl} variant="outline"
+              >{$t('access_request.copy_link')}</CopyButton
+            >
+          </div>
+        </div>
+      {/if}
+
       {#if platformApi.isLoading && organizations.length === 0}
         <div class="flex justify-center py-10">
           <Spinner class="size-10!" />

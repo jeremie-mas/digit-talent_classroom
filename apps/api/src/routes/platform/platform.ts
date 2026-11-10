@@ -57,9 +57,8 @@ export const platformRouter = new Hono()
     zValidator('json', ZPlatformCreateOrganization),
     async (c) => {
       try {
-        const user = c.get('user')!;
         const data = c.req.valid('json');
-        const result = await createPlatformOrganization(data, user.id);
+        const result = await createPlatformOrganization(data);
 
         return c.json({ success: true, data: result }, 201);
       } catch (error) {
@@ -81,7 +80,7 @@ export const platformRouter = new Hono()
         const user = c.get('user')!;
         const orgId = c.req.param('orgId');
         const { email } = c.req.valid('json');
-        const result = await grantOrganizationAdmin(orgId, email, user.id);
+        const result = await grantOrganizationAdmin(orgId, email);
 
         return c.json({ success: true, data: result }, 200);
       } catch (error) {

@@ -382,7 +382,9 @@
       "title": "Signup Disabled",
       "invite_only_message": "Signup is invite-only. Please use an invite link to create an account.",
       "go_to_login": "Go to Login"
-    }
+    },
+    "no_access_yet": "No access yet?",
+    "request_access": "Request access"
   },
   "profileMenu": {
     "profile": "PROFILE",
@@ -1342,7 +1344,8 @@
     "upgrade_now": "Upgrade now",
     "upgrade_students": "{studentCount} of {studentLimit} students",
     "upgrade_left": "{count} left",
-    "cohorts": "Cohorts"
+    "cohorts": "Cohorts",
+    "access_requests": "Access requests"
   },
   "pricing": {
     "plan_names": {
@@ -4320,8 +4323,12 @@
     "platform": {
       "organization_created": "Organization created",
       "admin_granted": "Admin access granted",
-      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_invited": "Account created: an activation link was sent",
       "admin_removed": "Admin removed"
+    },
+    "access_request": {
+      "approved": "Request approved",
+      "rejected": "Request rejected"
     }
   },
   "specialization": {
@@ -4928,5 +4935,29 @@
     "learner_view_hint": "See the school as a learner sees it",
     "administration": "Administration",
     "platform_console": "Platform console"
+  },
+  "access_request": {
+    "title": "Request access",
+    "description": "Choose your school and introduce yourself. Its administrators will create your access.",
+    "school": "School",
+    "school_placeholder": "Choose a school",
+    "fullname": "Full name",
+    "message": "Message (optional)",
+    "message_placeholder": "Your role, your team, why you need access…",
+    "submit": "Send my request",
+    "sent_title": "Request sent",
+    "sent_description": "The school’s administrators will review it. If it is approved, you will receive an email at {email} to activate your account.",
+    "admin_heading": "Access requests",
+    "admin_description": "People asking to join your school. Approve them with a role, or reject them.",
+    "role_student": "Learner",
+    "role_tutor": "Tutor",
+    "role_admin": "Admin",
+    "approve": "Approve",
+    "reject": "Reject",
+    "empty_title": "No pending request",
+    "empty_description": "Requests sent from the login page will appear here.",
+    "activation_title": "Activation link",
+    "activation_description": "This person has no password yet. The link was sent by email; you can also pass it on yourself (valid for 7 days).",
+    "copy_link": "Copy link"
   }
 }

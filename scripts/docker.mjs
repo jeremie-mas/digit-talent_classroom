@@ -100,7 +100,7 @@ console.log(`
 ✔ The platform is running.
 
   Dashboard:  ${DASHBOARD_URL}
-              Super admin: sign up on /signup with an email from SUPER_ADMIN_EMAILS (${superAdminEmails || 'not set'}),
+              Super admin (${superAdminEmails || 'SUPER_ADMIN_EMAILS not set'}): the activation link is in pnpm docker:logs,
               then create the schools and their admins from the console (/platform)
   API:        ${API_URL}
   MinIO:      http://localhost:9001

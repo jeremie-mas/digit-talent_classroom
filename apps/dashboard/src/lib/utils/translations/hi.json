@@ -450,8 +450,12 @@
     "platform": {
       "organization_created": "Organization created",
       "admin_granted": "Admin access granted",
-      "admin_invited": "Invitation sent: they become admin once they sign up",
+      "admin_invited": "Account created: an activation link was sent",
       "admin_removed": "Admin removed"
+    },
+    "access_request": {
+      "approved": "Request approved",
+      "rejected": "Request rejected"
     }
   },
   "explore": {
@@ -2835,7 +2839,8 @@
     "cohorts": "कोहोर्ट",
     "upgrade_now": "अभी अपग्रेड करें",
     "upgrade_students": "{studentLimit} छात्रों की {studentCount}",
-    "upgrade_left": "{गिनती} बाएँ"
+    "upgrade_left": "{गिनती} बाएँ",
+    "access_requests": "पहुँच अनुरोध"
   },
   "media_manager": {
     "page_title": "मीडिया मैनेजर - क्लासरूमआईओ",
@@ -3708,7 +3713,9 @@
       "title": "साइनअप अक्षम",
       "invite_only_message": "साइनअप केवल आमंत्रण के लिए है। खाता बनाने के लिए कृपया आमंत्रण लिंक का उपयोग करें।",
       "go_to_login": "लॉगइन पर जाएं"
-    }
+    },
+    "no_access_yet": "अभी तक पहुँच नहीं?",
+    "request_access": "पहुँच का अनुरोध करें"
   },
   "app": {
     "search": {
@@ -4938,5 +4945,29 @@
     "learner_view_hint": "स्कूल को शिक्षार्थी की तरह देखें",
     "administration": "प्रशासन",
     "platform_console": "प्लेटफ़ॉर्म कंसोल"
+  },
+  "access_request": {
+    "title": "पहुँच का अनुरोध करें",
+    "description": "Choose your school and introduce yourself. Its administrators will create your access.",
+    "school": "स्कूल",
+    "school_placeholder": "Choose a school",
+    "fullname": "Full name",
+    "message": "Message (optional)",
+    "message_placeholder": "Your role, your team, why you need access…",
+    "submit": "अनुरोध भेजें",
+    "sent_title": "Request sent",
+    "sent_description": "The school’s administrators will review it. If it is approved, you will receive an email at {email} to activate your account.",
+    "admin_heading": "पहुँच अनुरोध",
+    "admin_description": "People asking to join your school. Approve them with a role, or reject them.",
+    "role_student": "शिक्षार्थी",
+    "role_tutor": "प्रशिक्षक",
+    "role_admin": "Admin",
+    "approve": "स्वीकार करें",
+    "reject": "अस्वीकार करें",
+    "empty_title": "No pending request",
+    "empty_description": "Requests sent from the login page will appear here.",
+    "activation_title": "Activation link",
+    "activation_description": "This person has no password yet. The link was sent by email; you can also pass it on yourself (valid for 7 days).",
+    "copy_link": "Copy link"
   }
 }
