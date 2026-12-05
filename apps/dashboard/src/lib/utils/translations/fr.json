@@ -582,7 +582,7 @@
       "description": "Inscriptions regroupées par type de cours",
       "subtitle": "{total} inscriptions dans tous les types",
       "empty": "Aucune donnée d'inscription pour l'instant",
-      "course_count": "{count, plural, one {# course} other {# courses}}",
+      "course_count": "{count, plural, one {# cours} other {# cours}}",
       "views_short": "vues",
       "types": {
         "SELF_PACED": "À votre rythme",
@@ -640,7 +640,7 @@
       "progress_distribution_card_description": "Combien d’élèves entrent dans chaque tranche d’achèvement.",
       "grade_distribution_card_description": "Combien d’élèves appartiennent à chaque tranche scolaire.",
       "students_table_description": "Aperçu triable avec des liens vers les profils des étudiants.",
-      "kpi_team_tutors": "{count, plural, one {# tutor on the course team} other {# tutors on the course team}}",
+      "kpi_team_tutors": "{count, plural, one {# tuteur dans l'équipe du cours} other {# tuteurs dans l'équipe du cours}}",
       "kpi_lessons_exercises": "{count, plural, one {# exercise} other {# exercises}} mappés aux leçons",
       "kpi_progress_grade": "{grade} % de note d'exercice moyenne parmi les étudiants inscrits"
     }
@@ -707,10 +707,10 @@
       "select_cohorts": "Sélectionnez des cohortes spécifiques",
       "select_cohorts_placeholder": "Choisissez des cohortes..."
     },
-    "page_subtitle": "See who belongs to your org, who is learning, who is invited, and how to reach them.",
+    "page_subtitle": "Voyez qui fait partie de votre organisation, qui apprend, qui est invité et comment les contacter.",
     "user_analytics": {
       "title": "Profil étudiant",
-      "page_subtitle": "Progress, grades, and activity across their courses."
+      "page_subtitle": "Progression, notes et activité dans leurs cours."
     },
     "delete": {
       "action": "Supprimer",
@@ -753,11 +753,11 @@
       "cancel": "Annuler",
       "give": "Donner une réponse",
       "comment": "Commentaire",
-      "page_subtitle": "Start a thread the whole community can see, and tie it to a course if you want."
+      "page_subtitle": "Lancez une discussion visible par toute la communauté, et liez-la à un cours si vous le souhaitez."
     },
-    "page_subtitle": "Questions and answers shared across your organization's courses.",
+    "page_subtitle": "Questions et réponses partagées dans les cours de votre organisation.",
     "question": {
-      "page_subtitle": "Follow answers, vote, and join the discussion."
+      "page_subtitle": "Suivez les réponses, votez et participez à la discussion."
     }
   },
   "course": {
@@ -1079,7 +1079,7 @@
           "summary_title": "Conception active",
           "summary_subtitle": "Aperçu de l'apparence du certificat une fois émis.",
           "field_template": "Modèle",
-          "field_accent": "Accent",
+          "field_accent": "Couleur d'accent",
           "field_signatories": "Signataires",
           "customize_design": "Personnaliser le design",
           "signatory_one_toggle": "Afficher le signataire 1",
@@ -1189,17 +1189,17 @@
           "recipient_emails_placeholder": "étudiant1@exemple.com, étudiant2@exemple.com",
           "send_invite_emails": "Envoyer immédiatement des e-mails d'invitation",
           "create_email_invites": "Créer des invitations par e-mail",
-          "existing_students_title": "Add existing org students",
+          "existing_students_title": "Ajouter des étudiants de l'organisation",
           "existing_students_description": "Choisissez les étudiants déjà dans cette organisation et accordez-leur un accès direct à ce cours.",
-          "existing_students_search": "Search organization students",
-          "loading_existing_students": "Loading organization students...",
-          "no_existing_students": "No organization students are available to add.",
-          "no_matching_existing_students": "No organization students match your search.",
-          "notify_existing_students": "Send course access email",
-          "grant_access": "Grant Access",
-          "invite_new_students_title": "Invite new students",
-          "invite_new_students_description": "Invite new people into your organization and pre-assign them to this course. They will create an account, accept the invite, and get access.",
-          "invite_new_students": "Invite Students",
+          "existing_students_search": "Rechercher des étudiants de l'organisation",
+          "loading_existing_students": "Chargement des étudiants de l'organisation...",
+          "no_existing_students": "Aucun étudiant de l'organisation à ajouter.",
+          "no_matching_existing_students": "Aucun étudiant de l'organisation ne correspond à votre recherche.",
+          "notify_existing_students": "Envoyer l'e-mail d'accès au cours",
+          "grant_access": "Donner l'accès",
+          "invite_new_students_title": "Inviter de nouveaux étudiants",
+          "invite_new_students_description": "Invitez de nouvelles personnes dans votre organisation et inscrivez-les d'avance à ce cours. Elles créeront un compte, accepteront l'invitation et obtiendront l'accès.",
+          "invite_new_students": "Inviter des étudiants",
           "existing_invites": "Invitations existantes",
           "refresh": "Actualiser",
           "loading_invites": "Chargement des invitations...",
@@ -1233,7 +1233,7 @@
           "snackbar_failed_load_audit": "Échec du chargement de l'audit d'invitation",
           "snackbar_metadata_copied": "Métadonnées d'invitation copiées",
           "snackbar_email_invites_success": "{count} invitation(s) créée(s). Envoyé {sent}, échec {failed}. {duplicates} doublon(s) ignoré(s).",
-          "select_at_least_one_student": "Select at least one existing student",
+          "select_at_least_one_student": "Sélectionnez au moins un étudiant existant",
           "presets": {
             "one_time_24h": "Une fois (24h)",
             "multi_use_7d": "Multi-usage (7 jours)",
@@ -1420,9 +1420,9 @@
             "finish": "Terminer",
             "next": "Suivant",
             "check": "Vérifier",
-            "auto_graded_badge": "Auto-grade",
-            "manual_grading_required_badge": "Manual grading required",
-            "points_required_auto_grade": "Points must be greater than 0 for auto-graded exercises.",
+            "auto_graded_badge": "Correction auto",
+            "manual_grading_required_badge": "Correction manuelle requise",
+            "points_required_auto_grade": "Les points doivent être supérieurs à 0 pour les exercices corrigés automatiquement.",
             "explanation_label": "Explication de la correction",
             "explanation_helper": "Visible aux étudiants uniquement après l’envoi de leurs réponses.",
             "explanation_placeholder": "Expliquez pourquoi la réponse est correcte.",
@@ -1507,9 +1507,9 @@
               },
               "select_type": "Sélectionnez le type",
               "question_type_auto_gradable": "Auto",
-              "question_type_auto_gradable_description": "Scored automatically by the system",
-              "question_type_manual_grading": "Manual",
-              "question_type_manual_grading_description": "Requires human review to score",
+              "question_type_auto_gradable_description": "Noté automatiquement par le système",
+              "question_type_manual_grading": "Manuelle",
+              "question_type_manual_grading_description": "Nécessite une correction humaine",
               "premium_question_type": "Mettre à niveau pour utiliser ce type de question"
             },
             "delete_confirmation": {
@@ -1530,16 +1530,16 @@
               "textarea": {
                 "take": {
                   "placeholder": "Écrivez votre réponse",
-                  "min_error": "Answer must be at least {min} characters.",
-                  "max_error": "Answer must be at most {max} characters.",
-                  "range_error": "Answer must be between {min} and {max} characters."
+                  "min_error": "La réponse doit contenir au moins {min} caractères.",
+                  "max_error": "La réponse doit contenir au plus {max} caractères.",
+                  "range_error": "La réponse doit contenir entre {min} et {max} caractères."
                 },
                 "edit": {
                   "placeholder": "Les étudiants répondront avec un texte long",
-                  "min_characters_label": "Minimum characters",
-                  "min_characters_placeholder": "Minimum characters",
-                  "max_characters_label": "Maximum characters",
-                  "max_characters_placeholder": "Maximum characters"
+                  "min_characters_label": "Nombre minimum de caractères",
+                  "min_characters_placeholder": "Nombre minimum de caractères",
+                  "max_characters_label": "Nombre maximum de caractères",
+                  "max_characters_placeholder": "Nombre maximum de caractères"
                 }
               },
               "hotspot": {
@@ -1988,7 +1988,7 @@
                 "add_from_library": "Ajouter depuis la bibliothèque",
                 "cancel_upload": "Annuler le téléchargement",
                 "upload_cancelled": "Téléchargement annulé par l'utilisateur",
-                "max_files": "{count, plural, one {You can upload # file} other {You can upload # files}}",
+                "max_files": "{count, plural, one {Vous pouvez téléverser # fichier} other {Vous pouvez téléverser # fichiers}}",
                 "max_files_and_size": "(jusqu'à {size} chacun)",
                 "google_drive_choose": "Choisissez parmi Google Drive",
                 "google_drive_opening": "Sélecteur d’ouverture…",
@@ -2010,14 +2010,14 @@
               "empty_title": "Aucune vidéo pour l'instant",
               "empty_description": "Ajoutez des vidéos de YouTube, téléchargez-les ou de votre bibliothèque multimédia",
               "google_drive": "Google Drive",
-              "generate_transcript": "Generate transcription",
-              "generate_transcript_in_progress": "Transcribing…",
+              "generate_transcript": "Générer la transcription",
+              "generate_transcript_in_progress": "Transcription en cours…",
               "transcript": {
-                "title": "Transcript",
-                "captions_label": "Captions",
-                "language": "Language: {language}",
-                "empty": "No transcript yet. You can generate one from this card’s menu after the video is uploaded.",
-                "loading": "Loading transcript…",
+                "title": "Transcription",
+                "captions_label": "Sous-titres",
+                "language": "Langue : {language}",
+                "empty": "Pas encore de transcription. Vous pouvez en générer une depuis le menu de cette carte une fois la vidéo téléversée.",
+                "loading": "Chargement de la transcription…",
                 "open_side_panel": "Ouvrir le panneau de transcription",
                 "edit": "Modifier la transcription",
                 "save": "Enregistrer",
@@ -2304,8 +2304,8 @@
       "empty": "Aucun résultat trouvé"
     },
     "header": {
-      "preview": "Preview course",
-      "preview_missing_slug": "Generate and save a course slug before previewing.",
+      "preview": "Aperçu du cours",
+      "preview_missing_slug": "Générez et enregistrez l'identifiant d'URL du cours avant l'aperçu.",
       "view_as_student": "Afficher en tant qu'étudiant",
       "view_course_site": "Voir le site du cours"
     },
@@ -2507,12 +2507,12 @@
       "valid_until": "Valable jusqu'au"
     },
     "course_filter": {
-      "date_created_newest": "Date Created: Newest first",
-      "date_created_oldest": "Date Created: Oldest first",
-      "published_first": "Published: Published first",
-      "unpublished_first": "Published: Unpublished first",
-      "most_lessons": "Lessons: Most first",
-      "fewest_lessons": "Lessons: Fewest first",
+      "date_created_newest": "Date de création : plus récents d'abord",
+      "date_created_oldest": "Date de création : plus anciens d'abord",
+      "published_first": "Publication : publiés d'abord",
+      "unpublished_first": "Publication : non publiés d'abord",
+      "most_lessons": "Leçons : le plus d'abord",
+      "fewest_lessons": "Leçons : le moins d'abord",
       "date_created": "Date de création",
       "published": "Publié",
       "lessons": "Leçons"
@@ -2529,7 +2529,7 @@
       "tags": "Balises",
       "empty_tags": "Aucune balise disponible"
     },
-    "page_subtitle": "Where lessons turn into courses and courses turn into enrollments."
+    "page_subtitle": "Là où les leçons deviennent des cours, et les cours des inscriptions."
   },
   "ai": {
     "help_me": "Aide-moi à écrire",
@@ -2556,13 +2556,13 @@
     "lms_dashboard_hero": "Aujourd'hui est un autre jour pour vous rapprocher de vos objectifs d'apprentissage. N'abandonnez pas, plus vous apprenez, mieux vous vous améliorez.",
     "lessons_completed": "Leçons terminées",
     "no_courses_started": "Aucun cours n'a commencé",
-    "certificates_earned": "Certificates issued",
-    "certificates_earned_description": "Total certificates issued to students in your organization",
+    "certificates_earned": "Certificats délivrés",
+    "certificates_earned_description": "Nombre total de certificats délivrés aux étudiants de votre organisation",
     "certification_rate": "Certifiés",
-    "recent_certifications": "Recent certifications",
-    "no_certifications_yet": "No certificates earned yet",
-    "no_certifications_yet_description": "When students complete a course and earn a certificate, they will appear here",
-    "view_courses": "View courses",
+    "recent_certifications": "Certifications récentes",
+    "no_certifications_yet": "Aucun certificat obtenu pour l'instant",
+    "no_certifications_yet_description": "Quand des étudiants terminent un cours et obtiennent un certificat, ils apparaîtront ici",
+    "view_courses": "Voir les cours",
     "no_of_courses": "Nombre de cours",
     "no_courses_description": "Cours créés au sein de cette organisation",
     "total_students": "Nombre total d'étudiants",
@@ -2831,7 +2831,7 @@
     "unlock": "Débloquez des fonctionnalités illimitées et investissez dans notre avenir",
     "upgrade": "Mettre à niveau maintenant",
     "tags": "Balises",
-    "automation": "Automation",
+    "automation": "Automatisation",
     "widgets": "Widgets",
     "stats": "Statistiques",
     "analytics": "Analyse",
@@ -2959,7 +2959,7 @@
       "not_available": "N/D"
     },
     "empty_description": "L'actif n'existe pas ou n'est pas disponible dans cette organisation.",
-    "page_subtitle": "Keep files, videos, and links for your courses in one library.",
+    "page_subtitle": "Rassemblez fichiers, vidéos et liens de vos cours dans une seule bibliothèque.",
     "thumbnails": {
       "manage_title": "Gérer les vignettes",
       "manage_description": "Prévisualisez la vidéo, choisissez l'une des images générées automatiquement ou téléchargez la vôtre.",
@@ -3013,7 +3013,7 @@
       "connect_button": "Se connecter",
       "success_message": "Intégration réussie",
       "disconnect": "Déconnecter",
-      "page_subtitle": "Connect Telegram to get notified when important things happen."
+      "page_subtitle": "Connectez Telegram pour être prévenu des événements importants."
     },
     "landing_page": {
       "heading": "Page de destination",
@@ -3109,7 +3109,7 @@
         "show_background": "Afficher l'arrière-plan",
         "hide_background": "Masquer l'arrière-plan"
       },
-      "page_subtitle": "Shape the marketing page people see before they sign up or enroll.",
+      "page_subtitle": "Façonnez la page de présentation que les visiteurs voient avant de s'inscrire.",
       "editor": {
         "save": "Enregistrer",
         "close": "Fermer",
@@ -3122,18 +3122,18 @@
           "link_href": "URL du lien",
           "remove": "Supprimer le lien de pied de page",
           "brand": {
-            "legend": "Brand",
-            "description": "Your organization logo and name always appear here (from organization settings). Add optional details below.",
-            "preview_label": "Footer brand preview",
-            "tagline": "Tagline",
-            "tagline_placeholder": "Small line under your brand",
+            "legend": "Marque",
+            "description": "Le logo et le nom de votre organisation apparaissent toujours ici (depuis les paramètres de l'organisation). Ajoutez des détails facultatifs ci-dessous.",
+            "preview_label": "Aperçu de la marque en pied de page",
+            "tagline": "Slogan",
+            "tagline_placeholder": "Petite ligne sous votre marque",
             "copyright": "Copyright",
-            "copyright_placeholder": "© 2026 Your Organization",
-            "social_label": "Social links",
-            "platform_field": "Platform",
-            "url_label": "Profile URL",
-            "add_social": "Add social link",
-            "remove_social": "Remove social link",
+            "copyright_placeholder": "© 2026 Votre organisation",
+            "social_label": "Réseaux sociaux",
+            "platform_field": "Plateforme",
+            "url_label": "URL du profil",
+            "add_social": "Ajouter un réseau social",
+            "remove_social": "Retirer le réseau social",
             "platforms": {
               "instagram": "Instagram",
               "x": "X",
@@ -3142,29 +3142,29 @@
               "youtube": "YouTube",
               "github": "GitHub",
               "tiktok": "TikTok",
-              "website": "Website"
+              "website": "Site web"
             }
           },
           "columns": {
-            "legend": "Link columns",
-            "description": "Add grouped links (like Company or Resources). Enables a multi-column footer layout.",
-            "empty_hint": "No columns yet — add one to show a multi-column footer beside your brand.",
-            "add": "Add column",
-            "remove": "Remove column",
-            "heading_label": "Column heading",
-            "heading_placeholder": "e.g. Company",
-            "add_link": "Add link",
-            "remove_link": "Remove link",
-            "links_max_reached": "Up to 10 links per column",
-            "cta_toggle": "Add CTA link",
-            "cta_label": "CTA label",
+            "legend": "Colonnes de liens",
+            "description": "Ajoutez des liens groupés (comme Entreprise ou Ressources). Active un pied de page en plusieurs colonnes.",
+            "empty_hint": "Aucune colonne pour l'instant. Ajoutez-en une pour afficher un pied de page en colonnes à côté de votre marque.",
+            "add": "Ajouter une colonne",
+            "remove": "Retirer la colonne",
+            "heading_label": "Titre de la colonne",
+            "heading_placeholder": "ex. Entreprise",
+            "add_link": "Ajouter un lien",
+            "remove_link": "Retirer le lien",
+            "links_max_reached": "Jusqu'à 10 liens par colonne",
+            "cta_toggle": "Ajouter un lien d'action",
+            "cta_label": "Texte du lien d'action",
             "cta_href": "CTA URL",
-            "cta_default_label": "Explore more",
-            "max_reached": "Up to 6 columns"
+            "cta_default_label": "En savoir plus",
+            "max_reached": "Jusqu'à 6 colonnes"
           },
           "bottom": {
-            "legend": "Bottom row",
-            "add_link": "Add bottom link"
+            "legend": "Ligne du bas",
+            "add_link": "Ajouter un lien en bas"
           }
         },
         "embed": {
@@ -3231,7 +3231,7 @@
           "embed": "Intégrer",
           "embed_desc": "Section iframe facultative affichée après les cours.",
           "footer": "Pied de page",
-          "footer_desc": "Brand line, socials, multi-column links, and bottom legal row.",
+          "footer_desc": "Ligne de marque, réseaux sociaux, liens en colonnes et mentions légales en bas.",
           "links": "Liens",
           "links_desc": "Bloc optionnel de liens externes (centre d'aide, communauté, webinaires) affichés après les cours."
         },
@@ -3315,7 +3315,7 @@
             "description": "Cadre en pointillés, accents doux, sensation de produit moderne"
           },
           "vibrant": {
-            "title": "Vibrant",
+            "title": "Éclatant",
             "description": "Panneaux primaires audacieux, héros dégradé au coucher du soleil, look d'affiche énergique"
           },
           "editorial": {
@@ -3420,7 +3420,7 @@
       "customize_lms_tab": "Personnaliser le LMS",
       "domains_tab": "Domaines",
       "teams_tab": "Équipes",
-      "ai_credits_tab": "AI Credits",
+      "ai_credits_tab": "Crédits IA",
       "ai_tutor_tab": "Tuteur IA",
       "notifications_tab": "Notifications"
     },
@@ -3533,7 +3533,7 @@
         "sso": "SSO",
         "token_auth": "Authentification du jeton"
       },
-      "page_subtitle": "Control sign-up, login, SSO, and token-based access for this org."
+      "page_subtitle": "Gérez l'inscription, la connexion, le SSO et l'accès par jeton pour cette organisation."
     },
     "token_auth": {
       "heading": "Authentification du jeton",
@@ -3556,12 +3556,12 @@
       "actions_menu": "Actions d'authentification par jeton"
     },
     "teams": {
-      "page_subtitle": "Invite teammates and control who helps run this organization."
+      "page_subtitle": "Invitez des collègues et choisissez qui aide à gérer cette organisation."
     },
     "ai_credits": {
-      "sub_title": "AI credits",
+      "sub_title": "Crédits IA",
       "page_subtitle": "Suivez l'utilisation de l'assistant IA, la consommation de l'équipe et achetez des packs d'AI credits.",
-      "cost_note": "Credit usage is weighted by model cost. Gemini 3.1 Flash Lite counts as 1 credit unit per token. GPT-5.4 Mini and Kimi K2.6 count as 4× per token. Claude Sonnet 4.6 counts as 11× per token, reflecting its higher API cost.",
+      "cost_note": "La consommation de crédits est pondérée par le coût du modèle. Gemini 3.1 Flash Lite compte 1 unité de crédit par token. GPT-5.4 Mini et Kimi K2.6 comptent 4× par token. Claude Sonnet 4.6 compte 11× par token, en raison de son coût d'API plus élevé.",
       "included": {
         "title": "Votre utilisation incluse",
         "subtitle": "AI credits mensuels inclus avec votre forfait.",
@@ -3576,8 +3576,8 @@
       "chart": {
         "heading": "Utilisation",
         "subheading": "Consommation quotidienne d'AI credits ce mois-ci.",
-        "tokens": "Credits",
-        "total_tokens": "Total credits",
+        "tokens": "Crédits",
+        "total_tokens": "Total des crédits",
         "total_requests": "Total des demandes",
         "empty": "Aucune utilisation enregistrée ce mois-ci pour l'instant."
       },
@@ -3586,83 +3586,83 @@
         "this_month": "Mois en cours",
         "user": "Utilisateur",
         "favorite_model": "Modèle préféré",
-        "tokens": "Credits",
+        "tokens": "Crédits",
         "empty": "Personne dans votre équipe n'a utilisé l'assistant IA ce mois-ci."
       },
       "buy_tokens": {
         "title": "Acheter plus de credits",
         "description": "Chaque pack ajoute 5,000,000 credits pour $5 USD. Choisissez le nombre de packs dont vous avez besoin.",
         "quantity_hint": "packs",
-        "preview": "{quantity} pack(s) · {tokens} credits · ${dollars}",
+        "preview": "{quantity} pack(s) · {tokens} crédits · ${dollars}",
         "buy_button": "Acheter pour ${dollars}"
       }
     },
     "notifications": {
       "heading": "Notifications",
       "page_title": "Notifications",
-      "page_subtitle": "Choose which email notifications you receive and, as an admin, which emails your organization sends.",
+      "page_subtitle": "Choisissez les notifications par e-mail que vous recevez et, en tant qu'admin, les e-mails envoyés par votre organisation.",
       "toggles": {
         "courseCompletion": {
-          "label": "Course completion and certificates",
-          "description": "Email students when they complete a course and earn a certificate."
+          "label": "Fin de cours et certificats",
+          "description": "Prévenir les étudiants par e-mail quand ils terminent un cours et obtiennent un certificat."
         },
         "enrollmentWelcome": {
-          "label": "Enrollment welcome emails",
-          "description": "Send welcome emails when staff enroll students in courses or cohorts."
+          "label": "E-mails de bienvenue à l'inscription",
+          "description": "Envoyer un e-mail de bienvenue quand l'équipe inscrit des étudiants à des cours ou des cohortes."
         },
         "session": {
-          "label": "Live session reminders and updates",
-          "description": "Email students before live sessions and when session details change."
+          "label": "Rappels et mises à jour des sessions en direct",
+          "description": "Prévenir les étudiants par e-mail avant les sessions en direct et quand leurs détails changent."
         },
         "cohortReminder": {
-          "label": "Cohort goal reminders",
-          "description": "Email students about upcoming or overdue cohort learning goals."
+          "label": "Rappels des objectifs de cohorte",
+          "description": "Prévenir les étudiants par e-mail des objectifs de cohorte à venir ou en retard."
         },
         "quizAssigned": {
-          "label": "Exercise assigned",
-          "description": "Email students when an exercise is assigned or nudged."
+          "label": "Exercice assigné",
+          "description": "Prévenir les étudiants par e-mail quand un exercice leur est assigné ou rappelé."
         },
         "newsfeed": {
-          "label": "Course announcements and comments",
-          "description": "Email course members about new posts and comments on the newsfeed."
+          "label": "Annonces et commentaires du cours",
+          "description": "Prévenir les membres du cours par e-mail des nouvelles publications et des commentaires du fil d'actualité."
         },
         "gradingResult": {
-          "label": "Grading results",
-          "description": "Email students when their submission is graded or updated."
+          "label": "Résultats de correction",
+          "description": "Prévenir les étudiants par e-mail quand leur devoir est corrigé ou mis à jour."
         },
         "newSubmission": {
-          "label": "New submissions to grade",
-          "description": "Email tutors when a student submits work that needs grading."
+          "label": "Nouveaux devoirs à corriger",
+          "description": "Prévenir les tuteurs par e-mail quand un étudiant rend un travail à corriger."
         },
         "newStudent": {
-          "label": "New student joins",
-          "description": "Email tutors when a student enrolls in a course."
+          "label": "Nouvel étudiant inscrit",
+          "description": "Prévenir les tuteurs par e-mail quand un étudiant s'inscrit à un cours."
         }
       },
       "org": {
-        "heading": "Organization defaults",
-        "description": "When disabled here, nobody in your organization receives that email. Members can still opt out of emails you leave enabled.",
-        "save": "Save organization defaults",
-        "save_success": "Organization notification defaults saved"
+        "heading": "Paramètres par défaut de l'organisation",
+        "description": "Désactivé ici, cet e-mail n'est envoyé à personne dans votre organisation. Les membres peuvent toujours refuser les e-mails que vous laissez activés.",
+        "save": "Enregistrer les paramètres de l'organisation",
+        "save_success": "Paramètres de notification de l'organisation enregistrés"
       },
       "personal": {
-        "heading": "Your email preferences",
-        "description": "These apply to emails sent to you across every organization you belong to. Your organization may still disable certain emails for everyone.",
-        "save": "Save personal preferences",
-        "save_success": "Personal notification preferences saved"
+        "heading": "Vos préférences d'e-mail",
+        "description": "Elles s'appliquent aux e-mails qui vous sont envoyés dans toutes vos organisations. Votre organisation peut tout de même désactiver certains e-mails pour tout le monde.",
+        "save": "Enregistrer mes préférences",
+        "save_success": "Préférences de notification enregistrées"
       },
       "sections": {
         "enrollment": {
-          "heading": "Enrollment",
-          "description": "Welcome emails sent when staff add members to courses or cohorts."
+          "heading": "Inscription",
+          "description": "E-mails de bienvenue envoyés quand l'équipe ajoute des membres à des cours ou des cohortes."
         },
         "cohort": {
-          "heading": "Cohort",
-          "description": "Reminders about cohort learning goals and deadlines."
+          "heading": "Cohorte",
+          "description": "Rappels sur les objectifs et échéances de la cohorte."
         },
         "course": {
-          "heading": "Course",
-          "description": "Enrollments, submissions, lessons, announcements, and completions in your courses."
+          "heading": "Cours",
+          "description": "Inscriptions, devoirs rendus, leçons, annonces et fins de cours."
         }
       }
     }
@@ -3921,7 +3921,7 @@
     "common": {
       "not_available": "N/D"
     },
-    "page_subtitle": "Organize courses with labels so filters and lists stay easy to scan."
+    "page_subtitle": "Classez vos cours avec des étiquettes pour garder filtres et listes faciles à parcourir."
   },
   "invite": {
     "organization": {
@@ -3975,12 +3975,12 @@
         "generate": "Générer une clé MCP",
         "secret_once": "Ce secret est montré une fois. Copiez-le dans votre client MCP maintenant.",
         "modal": {
-          "title": "Create MCP key",
-          "description": "Choose a name for this MCP key before it is generated.",
-          "name_label": "Key name",
+          "title": "Créer une clé MCP",
+          "description": "Choisissez un nom pour cette clé MCP avant sa génération.",
+          "name_label": "Nom de la clé",
           "name_placeholder": "digit-talent OpenCode",
-          "cancel": "Cancel",
-          "save": "Create key"
+          "cancel": "Annuler",
+          "save": "Créer la clé"
         }
       },
       "usage": {
@@ -3999,19 +3999,19 @@
     "api": {
       "subtitle": "Manage API keys to integrate with the digit-talent public API.",
       "keys": {
-        "title": "API keys",
+        "title": "Clés API",
         "description": "These keys authenticate the current organization when calling the digit-talent public API.",
-        "generate": "Generate API key",
-        "secret_once": "This secret is shown once. Copy it and store it securely.",
-        "empty_title": "No API keys yet",
+        "generate": "Générer une clé API",
+        "secret_once": "Ce secret n'est affiché qu'une fois. Copiez-le et conservez-le en lieu sûr.",
+        "empty_title": "Aucune clé API pour l'instant",
         "empty_description": "Create the first org-scoped API key to use the digit-talent public API.",
         "modal": {
-          "title": "Create API key",
-          "description": "Choose a name for this API key before it is generated.",
-          "name_label": "Key name",
-          "name_placeholder": "My API integration",
-          "cancel": "Cancel",
-          "save": "Create key"
+          "title": "Créer une clé API",
+          "description": "Choisissez un nom pour cette clé API avant sa génération.",
+          "name_label": "Nom de la clé",
+          "name_placeholder": "Mon intégration API",
+          "cancel": "Annuler",
+          "save": "Créer la clé"
         }
       },
       "setup": {
@@ -4064,7 +4064,7 @@
   "ai_assistant": {
     "empty_state": "Demandez-moi de vous aider avec le contenu de votre cours : rédigez des leçons, générez des questions ou planifiez un cours à partir d'un document.",
     "input_placeholder": "Demandez à l'assistant IA...",
-    "quote_lesson_note": "Quote in assistant",
+    "quote_lesson_note": "Citer dans l'assistant",
     "attach_document": "Joindre un document (PDF, DOCX, PPTX)",
     "upgrade_to_upload": "Mise à niveau pour télécharger des documents",
     "tokens_exhausted": "Limite mensuelle de jetons IA atteinte.",
@@ -4085,76 +4085,76 @@
     "agent_running_warning": "Les modifications apparaîtront dans le cours une fois que l'agent aura terminé. Ne rechargez pas la page.",
     "agent_running_warning_dismiss": "Fermer",
     "quick_action": {
-      "upload_document_course": "Upload a document to create a course",
-      "draft_lesson": "Draft a lesson",
-      "generate_questions_from_lesson": "Generate questions from this lesson",
-      "summarize_lesson": "Summarize this lesson",
-      "publish_course": "Help me publish this course"
+      "upload_document_course": "Téléverser un document pour créer un cours",
+      "draft_lesson": "Rédiger une leçon",
+      "generate_questions_from_lesson": "Générer des questions à partir de cette leçon",
+      "summarize_lesson": "Résumer cette leçon",
+      "publish_course": "M'aider à publier ce cours"
     },
-    "plan_applying_changes": "Applying changes",
-    "plan_working": "Working",
-    "plan_progress": "{completed} / {total} steps completed",
+    "plan_applying_changes": "Application des modifications",
+    "plan_working": "En cours",
+    "plan_progress": "{completed} / {total} étapes terminées",
     "stop": "Stop",
-    "copy_full_error": "Copy full error",
-    "resize_panel_aria_label": "Resize AI assistant panel",
-    "generic_working": "Working",
-    "run_failed_after": "{action} did not finish successfully.",
+    "copy_full_error": "Copier l'erreur complète",
+    "resize_panel_aria_label": "Redimensionner le panneau de l'assistant IA",
+    "generic_working": "En cours",
+    "run_failed_after": "{action} ne s'est pas terminé correctement.",
     "tool": {
       "pending": {
-        "working": "Working",
-        "unknown_tool": "Running {toolName}",
-        "get_course_structure": "Reading course structure",
-        "get_lesson_content": "Reading lesson content",
-        "get_exercise_details": "Reading exercise",
-        "create_section": "Creating section",
-        "update_section": "Updating section",
-        "create_lesson": "Creating lesson",
-        "update_lesson": "Updating lesson",
-        "update_lesson_content": "Writing lesson content",
-        "create_exercise": "Creating exercise",
-        "create_exercise_section": "Creating exercise section",
-        "update_exercise": "Updating exercise",
-        "update_exercise_section": "Updating exercise section",
-        "add_questions": "Adding questions",
-        "update_questions": "Updating questions",
-        "reorder_content": "Reordering content",
-        "update_course_landing_page": "Updating landing page",
-        "check_course_go_live_readiness": "Checking go-live readiness",
-        "go_live_course": "Publishing course",
-        "generate_course_plan": "Generating course plan",
+        "working": "En cours",
+        "unknown_tool": "Exécution de {toolName}",
+        "get_course_structure": "Lecture de la structure du cours",
+        "get_lesson_content": "Lecture du contenu de la leçon",
+        "get_exercise_details": "Lecture de l'exercice",
+        "create_section": "Création de la section",
+        "update_section": "Mise à jour de la section",
+        "create_lesson": "Création de la leçon",
+        "update_lesson": "Mise à jour de la leçon",
+        "update_lesson_content": "Rédaction du contenu de la leçon",
+        "create_exercise": "Création de l'exercice",
+        "create_exercise_section": "Création de la section d'exercice",
+        "update_exercise": "Mise à jour de l'exercice",
+        "update_exercise_section": "Mise à jour de la section d'exercice",
+        "add_questions": "Ajout des questions",
+        "update_questions": "Mise à jour des questions",
+        "reorder_content": "Réorganisation du contenu",
+        "update_course_landing_page": "Mise à jour de la page de présentation",
+        "check_course_go_live_readiness": "Vérification avant publication",
+        "go_live_course": "Publication du cours",
+        "generate_course_plan": "Génération du plan du cours",
         "ask_template_questions": "Préparation du formulaire modèle",
         "fetch_documentation_url": "Lecture de la page de documentation",
         "fetch_documentation_url_with_url": "Lecture de {url}"
       },
       "meta": {
-        "lesson_char_count": "({count, plural, one {# character} other {# characters}})",
-        "landing_page_preview": "· Preview changes",
-        "exercise_questions_added": "· {count, plural, one {# question added} other {# questions added}}",
-        "exercise_questions_updated": "· {count, plural, one {# question updated} other {# questions updated}}"
+        "lesson_char_count": "({count, plural, one {# caractère} other {# caractères}})",
+        "landing_page_preview": "· Aperçu des modifications",
+        "exercise_questions_added": "· {count, plural, one {# question ajoutée} other {# questions ajoutées}}",
+        "exercise_questions_updated": "· {count, plural, one {# question mise à jour} other {# questions mises à jour}}"
       },
       "done": {
         "generic": "Done",
-        "create_section": "Created section: {title}",
-        "update_section": "Updated section: {title}",
-        "create_lesson": "Created lesson: {title}",
-        "update_lesson": "Updated lesson: {title}",
-        "update_lesson_content_fallback": "Wrote {count, plural, one {# character} other {# characters}}",
-        "create_exercise": "Created exercise «{title}» · {count, plural, one {# question} other {# questions}}",
-        "update_exercise": "Updated exercise: {title}",
-        "update_exercise_section": "Updated exercise section: {title}",
-        "add_questions_fallback": "{count, plural, one {Added # question} other {Added # questions}}",
-        "update_questions_fallback": "{count, plural, one {Updated # question} other {Updated # questions}}",
-        "create_exercise_section": "Created exercise section: {title}",
-        "get_course_structure": "Course structure loaded",
-        "get_lesson_content": "Lesson content loaded",
-        "get_exercise_details": "Exercise loaded",
-        "reorder_content": "Content reordered",
-        "update_course_landing_page": "Updated landing page: {title}",
-        "check_go_live_ready": "{warningCount, plural, =0{Ready to go live} other{Ready to go live — # warnings}}",
-        "check_go_live_blocked": "{blockerCount, plural, one{# blocker before go-live} other{# blockers before go-live}}",
-        "go_live_published": "Published course: {title}",
-        "go_live_not_published": "Course was not published",
-        "generate_course_plan": "Course plan generated",
+        "create_section": "Section créée : {title}",
+        "update_section": "Section mise à jour : {title}",
+        "create_lesson": "Leçon créée : {title}",
+        "update_lesson": "Leçon mise à jour : {title}",
+        "update_lesson_content_fallback": "{count, plural, one {# caractère rédigé} other {# caractères rédigés}}",
+        "create_exercise": "Exercice «{title}» créé · {count, plural, one {# question} other {# questions}}",
+        "update_exercise": "Exercice mis à jour : {title}",
+        "update_exercise_section": "Section d'exercice mise à jour : {title}",
+        "add_questions_fallback": "{count, plural, one {# question ajoutée} other {# questions ajoutées}}",
+        "update_questions_fallback": "{count, plural, one {# question mise à jour} other {# questions mises à jour}}",
+        "create_exercise_section": "Section d'exercice créée : {title}",
+        "get_course_structure": "Structure du cours chargée",
+        "get_lesson_content": "Contenu de la leçon chargé",
+        "get_exercise_details": "Exercice chargé",
+        "reorder_content": "Contenu réorganisé",
+        "update_course_landing_page": "Page de présentation mise à jour : {title}",
+        "check_go_live_ready": "{warningCount, plural, =0{Prêt à être publié} other{Prêt à être publié — # avertissements}}",
+        "check_go_live_blocked": "{blockerCount, plural, one{# blocage avant publication} other{# blocages avant publication}}",
+        "go_live_published": "Cours publié : {title}",
+        "go_live_not_published": "Le cours n'a pas été publié",
+        "generate_course_plan": "Plan du cours généré",
         "ask_template_questions": "Formulaire modèle prêt",
         "fetch_documentation_url": "Lire {url}"
       }
@@ -4176,7 +4176,7 @@
     "error_network": "Erreur réseau. Veuillez vérifier votre connexion et réessayer.",
     "context_usage_tooltip": "{used} / {max} jetons utilisés",
     "context_full_title": "La fenêtre contextuelle est pleine",
-    "context_full_description": "The assistant will summarize older messages automatically so you can keep working in this chat.",
+    "context_full_description": "L'assistant résumera automatiquement les anciens messages pour que vous puissiez continuer dans cette conversation.",
     "context_full_compact": "Conversation compacte",
     "context_full_compacting": "Compactage...",
     "context_full_new_chat": "Démarrer une nouvelle discussion avec résumé",
@@ -4389,7 +4389,7 @@
       "show_thumbnail": "Afficher la vignette",
       "show_tags": "Afficher les balises",
       "title_style": "Style de titre",
-      "title_style_serif": "Serif",
+      "title_style_serif": "Avec empattement",
       "title_style_sans": "Sans",
       "category_tags": "Balises de catégorie",
       "category_tags_required": "Sélectionnez au moins une balise pour l’étagère des catégories.",
@@ -4466,11 +4466,11 @@
     }
   },
   "side_panel": {
-    "close_aria": "Close panel",
-    "resize_panel_aria_label": "Resize panel",
+    "close_aria": "Fermer le panneau",
+    "resize_panel_aria_label": "Redimensionner le panneau",
     "titles": {
-      "ai_assistant": "AI Assistant",
-      "transcript": "Transcript"
+      "ai_assistant": "Assistant IA",
+      "transcript": "Transcription"
     }
   },
   "compliance": {
@@ -4919,7 +4919,7 @@
   "platform": {
     "heading": "Organisations",
     "description": "Créez les écoles de la plateforme et choisissez qui administre chacune d’elles.",
-    "super_admin": "Super admin",
+    "super_admin": "Super administrateur",
     "logout": "Se déconnecter",
     "create_organization": "Nouvelle organisation",
     "organization_name": "Nom de l’organisation",
@@ -4929,13 +4929,13 @@
     "first_admin_help": "Un compte existant est ajouté tout de suite ; sinon une invitation est envoyée par email.",
     "cancel": "Annuler",
     "create": "Créer",
-    "admins": "Admins",
+    "admins": "Administrateurs",
     "no_admins": "Aucun admin pour l’instant.",
     "pending_invite": "Invitation envoyée",
     "remove_admin": "Retirer cet admin",
     "admin_email_placeholder": "admin@ecole.com",
     "add_admin": "Ajouter un admin",
-    "member_counts": "{admins} admins · {tutors} formateurs · {students} apprenants",
+    "member_counts": "Admins : {admins} · Formateurs : {tutors} · Apprenants : {students}",
     "empty_title": "Aucune organisation pour l’instant",
     "empty_description": "Créez la première école de la plateforme et désignez son admin.",
     "manage_organization": "Gérer cette école"
@@ -4961,7 +4961,7 @@
     "admin_description": "Les personnes qui demandent à rejoindre votre école. Acceptez-les avec un rôle, ou refusez-les.",
     "role_student": "Apprenant",
     "role_tutor": "Formateur",
-    "role_admin": "Admin",
+    "role_admin": "Administrateur",
     "approve": "Accepter",
     "reject": "Refuser",
     "empty_title": "Aucune demande en attente",
