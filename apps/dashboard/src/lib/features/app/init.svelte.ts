@@ -18,6 +18,7 @@ import { authClient } from '$lib/utils/services/auth/client';
 import { get } from 'svelte/store';
 import { goto } from '$app/navigation';
 import { handleLocaleChange } from '$lib/utils/functions/translations';
+import { LAST_ORG_SITENAME_COOKIE } from './utils/role-home';
 import { identifyPosthogUser } from '$lib/utils/services/posthog';
 import { identifyUserJotUser } from '$lib/utils/services/userjot';
 import { isOrgStudent, globalStore } from '$lib/utils/store/app';
@@ -317,6 +318,8 @@ class AppInitApi extends BaseApi {
 
     if (nextOrg.siteName) {
       localStorage.setItem('digit-talent_org_sitename', nextOrg.siteName);
+      // Same value for the server, which redirects signed-in users from `/` to this org's dashboard
+      document.cookie = `${LAST_ORG_SITENAME_COOKIE}=${encodeURIComponent(nextOrg.siteName)}; path=/; max-age=31536000; SameSite=Lax`;
     }
 
     const theme = get(currentOrg)?.theme;

@@ -10,7 +10,9 @@ const IS_CLOUDFLARE = process.env.CI_ENVIRONMENT === 'cloudflare';
 const IS_VERCEL = process.env.VERCEL === '1';
 
 const adapterCloudflare = IS_CLOUDFLARE ? (await import('@sveltejs/adapter-cloudflare')).default : null;
-const adapter = IS_CLOUDFLARE ? adapterCloudflare() : IS_VERCEL ? adapterVercel() : adapterNode();
+// precompress: the Node server then sends brotli/gzip copies of the JS/CSS assets (it serves them
+// uncompressed otherwise, ~4× more to download on the first visit)
+const adapter = IS_CLOUDFLARE ? adapterCloudflare() : IS_VERCEL ? adapterVercel() : adapterNode({ precompress: true });
 const isSelfHosted = process.env.PUBLIC_IS_SELFHOSTED === 'true';
 const csp = getCspDomains(isSelfHosted, process.env.PUBLIC_SERVER_URL);
 

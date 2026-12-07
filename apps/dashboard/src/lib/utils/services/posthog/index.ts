@@ -1,4 +1,5 @@
 import { dev } from '$app/environment';
+import { env as publicEnv } from '$env/dynamic/public';
 import { licenseApi } from '$features/license/api/license.svelte';
 import posthog from 'posthog-js';
 
@@ -8,14 +9,22 @@ const hasNoTracking = () => {
   return noTracking;
 };
 
+/**
+ * Analytics only run when this deployment has its own PostHog project (PUBLIC_POSTHOG_KEY).
+ * Without a key nothing is sent: no events, and no `/ingest` requests that would 404 on every page.
+ */
+const getPosthogKey = () => publicEnv.PUBLIC_POSTHOG_KEY?.trim() ?? '';
+
+const isPosthogDisabled = () => dev || !getPosthogKey() || hasNoTracking();
+
 export const capturePosthogEvent = (event: string, properties?: Record<string, unknown>): void => {
-  if (dev || hasNoTracking()) return;
+  if (isPosthogDisabled()) return;
 
   posthog.capture(event, properties);
 };
 
 export const identifyPosthogUser = (id: string, properties?: Record<string, unknown>): void => {
-  if (dev || hasNoTracking()) return;
+  if (isPosthogDisabled()) return;
 
   posthog.identify(id, properties);
 };
@@ -35,12 +44,14 @@ export type PosthogBootstrapUser = {
  * autocapture events fire with the user's properties already on the person.
  */
 export const initPosthog = (user?: PosthogBootstrapUser): void => {
-  if (dev || hasNoTracking()) return;
+  if (isPosthogDisabled()) return;
 
-  posthog.init('phc_JfdHOZ6v0cVlGELBYx1Tmoen2nxNOrAzvgvrPA6Ksov', {
-    // Route PostHog through our own domain via the tenant-router Worker so the
-    // cookie is first-party and doesn't trigger the Lighthouse "third-party cookie" deduction.
-    api_host: `${window.location.origin}/ingest`,
+  const posthogKey = getPosthogKey();
+  // Defaults to PostHog EU directly; set PUBLIC_POSTHOG_HOST to a first-party proxy (e.g. `/ingest`) if you run one
+  const posthogHost = publicEnv.PUBLIC_POSTHOG_HOST?.trim() || 'https://eu.i.posthog.com';
+
+  posthog.init(posthogKey, {
+    api_host: posthogHost,
     ui_host: 'https://eu.posthog.com',
     ...(user && {
       bootstrap: { distinctID: user.id, isIdentifiedID: true }
