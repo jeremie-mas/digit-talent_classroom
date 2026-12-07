@@ -248,9 +248,15 @@
     "what_brings": "What brings you to",
     "how": "How did you hear about us?",
     "back": "Back",
-    "continue": "Continue"
+    "continue": "Continue",
+    "no_access": {
+      "title": "No organization yet",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "Log out"
+    }
   },
   "welcome_modal": {
+    "title": "Welcome",
     "we_at": "We at",
     "small_team": "are a small team with a large mission to empower educators with great software to help them make an impact in people's lives. Education is the most powerful gift you can give anyone, and it makes perfect sense to provide you with all the tools you need to give this GIFT to more people.",
     "thank_you": "Thank you for choosing us",
@@ -376,7 +382,9 @@
       "title": "Signup Disabled",
       "invite_only_message": "Signup is invite-only. Please use an invite link to create an account.",
       "go_to_login": "Go to Login"
-    }
+    },
+    "no_access_yet": "No access yet?",
+    "request_access": "Request access"
   },
   "profileMenu": {
     "profile": "PROFILE",
@@ -392,6 +400,10 @@
     "need_help": "Need help?"
   },
   "settings": {
+    "groups": {
+      "account": "My account",
+      "billing_ai": "Billing & AI"
+    },
     "heading": "Settings",
     "subheadings": {
       "view_site": "Open Academy"
@@ -740,7 +752,7 @@
       "gallery": {
         "heading": "Popular themes",
         "description": "Made with core features you can easily customize — no coding needed.",
-        "by_classroomio": "by Digit Talent",
+        "by_digit-talent": "by Digit Talent",
         "add": "Add",
         "upgrade": "Upgrade",
         "apply_theme": "Apply Theme",
@@ -1332,7 +1344,8 @@
     "upgrade_now": "Upgrade now",
     "upgrade_students": "{studentCount} of {studentLimit} students",
     "upgrade_left": "{count} left",
-    "cohorts": "Cohorts"
+    "cohorts": "Cohorts",
+    "access_requests": "Access requests"
   },
   "pricing": {
     "plan_names": {
@@ -1619,7 +1632,7 @@
     "goto": "Go to",
     "courses": "Courses",
     "home": "Home",
-    "classroomio_home": "Digit Talent Home",
+    "digit-talent_home": "Digit Talent Home",
     "dashboard": "Dashboard",
     "discussion": "Discussion",
     "people": "People",
@@ -1679,7 +1692,7 @@
         "save": "Save",
         "your_domain": "Your Domain",
         "custom_domain_error": "You can't add a top level domain as custom domain. Instead, use a subdomain like 'courses.[yourwebsite].com' or 'www.[yourwebsite].com'.",
-        "custom_domain_not_classroomio": "Domain cannot contain 'digit-talent'",
+        "custom_domain_not_digit-talent": "Domain cannot contain 'digit-talent'",
         "custom_domain_success": "Custom domain added successfully",
         "dns_description": "Set the following record on your DNS provider to continue:",
         "dns_type": "Type",
@@ -2513,6 +2526,10 @@
             "auto_graded_badge": "Auto-grade",
             "manual_grading_required_badge": "Manual grading required",
             "points_required_auto_grade": "Points must be greater than 0 for auto-graded exercises.",
+            "explanation_label": "Correction explanation",
+            "explanation_helper": "Shown to students only after they submit their answers.",
+            "explanation_placeholder": "Explain why the answer is correct.",
+            "explanation_title": "Explanation — Question {question}",
             "description": {
               "title": "Title",
               "heading": "Description",
@@ -3198,7 +3215,7 @@
           "audit_actor": "Actor",
           "audit_ip": "IP",
           "scan_qr": "Scan QR",
-          "classroomio_brand": "Digit Talent",
+          "digit-talent_brand": "Digit Talent",
           "snackbar_invite_link_copied": "Invite link copied",
           "snackbar_invite_link_regenerated": "A new invite link has been generated",
           "snackbar_failed_generate_link": "Failed to generate invite link",
@@ -3909,7 +3926,7 @@
       },
       "keys": {
         "title": "MCP keys",
-        "description": "These keys authenticate the current organization when an MCP client calls Digit Talent through `@classroomio/mcp`.",
+        "description": "These keys authenticate the current organization when an MCP client calls Digit Talent through `@digit-talent/mcp`.",
         "generate": "Generate MCP key",
         "secret_once": "This secret is shown once. Copy it into your MCP client now.",
         "modal": {
@@ -4302,6 +4319,16 @@
           "cohort_newsfeed_comment_not_found": "That comment could not be found."
         }
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Account created: an activation link was sent",
+      "admin_removed": "Admin removed"
+    },
+    "access_request": {
+      "approved": "Request approved",
+      "rejected": "Request rejected"
     }
   },
   "specialization": {
@@ -4878,5 +4905,59 @@
         "no_deadline": "No deadline"
       }
     }
+  },
+  "platform": {
+    "heading": "Organizations",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "Log out",
+    "create_organization": "New organization",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "Cancel",
+    "create": "Create",
+    "admins": "Admins",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "Add admin",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "No organization yet",
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Manage this school"
+  },
+  "interface_switcher": {
+    "learner_view": "Learner view",
+    "learner_view_hint": "See the school as a learner sees it",
+    "administration": "Administration",
+    "platform_console": "Platform console"
+  },
+  "access_request": {
+    "title": "Request access",
+    "description": "Choose your school and introduce yourself. Its administrators will create your access.",
+    "school": "School",
+    "school_placeholder": "Choose a school",
+    "fullname": "Full name",
+    "message": "Message (optional)",
+    "message_placeholder": "Your role, your team, why you need access…",
+    "submit": "Send my request",
+    "sent_title": "Request sent",
+    "sent_description": "The school’s administrators will review it. If it is approved, you will receive an email at {email} to activate your account.",
+    "admin_heading": "Access requests",
+    "admin_description": "People asking to join your school. Approve them with a role, or reject them.",
+    "role_student": "Learner",
+    "role_tutor": "Tutor",
+    "role_admin": "Admin",
+    "approve": "Approve",
+    "reject": "Reject",
+    "empty_title": "No pending request",
+    "empty_description": "Requests sent from the login page will appear here.",
+    "activation_title": "Activation link",
+    "activation_description": "This person has no password yet. The link was sent by email; you can also pass it on yourself (valid for 7 days).",
+    "copy_link": "Copy link"
   }
 }

@@ -4,7 +4,11 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@api': path.resolve(__dirname, 'src')
+      '@api': path.resolve(__dirname, 'src'),
+      '@cio/core': path.resolve(__dirname, '../../packages/core/src'),
+      '@cio/db': path.resolve(__dirname, '../../packages/db/src'),
+      '@cio/utils': path.resolve(__dirname, '../../packages/utils/src'),
+      '@db': path.resolve(__dirname, '../../packages/db/src')
     }
   },
   test: {

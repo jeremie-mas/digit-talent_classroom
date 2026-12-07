@@ -42,7 +42,7 @@ export const load = async ({ url, cookies, request, locals }): Promise<LoadOutpu
     if (warmUrl) {
       void fetch(warmUrl)
         .then((response) => response.body?.cancel())
-        .catch(() => {});
+        .catch(() => { });
     }
   }
 
@@ -53,7 +53,7 @@ export const load = async ({ url, cookies, request, locals }): Promise<LoadOutpu
     org: orgSiteInfo.org,
     baseMetaTags: await getBaseMetaTags(url, orgSiteInfo),
     serverLang: request.headers?.get('accept-language') || '',
-    localeCookie: cookies.get('classroomio_locale') || '',
+    localeCookie: cookies.get('digit-talent_locale') || '',
     locals,
     uploadLimits: getUploadLimits()
   };
@@ -65,7 +65,7 @@ export const load = async ({ url, cookies, request, locals }): Promise<LoadOutpu
 
   // If it isn't a registered dashboard domain and also not a valid sub domain.
   // if (!APP_SUBDOMAINS.includes(orgSiteInfo.subdomain) && !dev && !orgSiteInfo.isOrgSite) {
-  //   redirect(307, 'https://app.classroomio.com');
+  //   redirect(307, 'https://app.digit-talent.com');
   // }
 
   return response;

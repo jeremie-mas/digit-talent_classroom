@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 
 export interface SetupItem {
   id: string;
@@ -10,8 +10,8 @@ export interface SetupItem {
 
 export interface SetupProgressData {
   setup: SetupItem[];
-  courses: Array<{ id: string; [key: string]: unknown }>;
-  lessons: Array<{ id: string; [key: string]: unknown }>;
+  courses: Array<{ id: string;[key: string]: unknown }>;
+  lessons: Array<{ id: string;[key: string]: unknown }>;
   orgSiteName: string;
 }
 
@@ -31,49 +31,49 @@ const createSetupData = ({
   isExerciseCreated = false,
   isCoursePublished = false
 }: TCreateSetupData = {}): SetupItem[] => [
-  {
-    id: 'profile',
-    title: 'setup.personal_profile.title',
-    desc: 'setup.personal_profile.desc',
-    is_completed: false,
-    button_label: 'setup.personal_profile.button_label'
-  },
-  {
-    id: 'organization',
-    title: 'setup.organization_profile.title',
-    desc: 'setup.organization_profile.desc',
-    is_completed: orgHasAvatarUrl,
-    button_label: 'setup.organization_profile.button_label'
-  },
-  {
-    id: 'course',
-    title: 'setup.course.title',
-    desc: 'setup.course.desc',
-    is_completed: isCourseCreated,
-    button_label: 'setup.course.button_label'
-  },
-  {
-    id: 'lesson',
-    title: 'setup.lesson.title',
-    desc: 'setup.lesson.desc',
-    is_completed: isLessonCreated,
-    button_label: 'setup.lesson.button_label'
-  },
-  {
-    id: 'exercise',
-    title: 'setup.exercise.title',
-    desc: 'setup.exercise.desc',
-    is_completed: isExerciseCreated,
-    button_label: 'setup.exercise.button_label'
-  },
-  {
-    id: 'publish',
-    title: 'setup.publish_course.title',
-    desc: 'setup.publish_course.desc',
-    is_completed: isCoursePublished,
-    button_label: 'setup.publish_course.button_label'
-  }
-];
+    {
+      id: 'profile',
+      title: 'setup.personal_profile.title',
+      desc: 'setup.personal_profile.desc',
+      is_completed: false,
+      button_label: 'setup.personal_profile.button_label'
+    },
+    {
+      id: 'organization',
+      title: 'setup.organization_profile.title',
+      desc: 'setup.organization_profile.desc',
+      is_completed: orgHasAvatarUrl,
+      button_label: 'setup.organization_profile.button_label'
+    },
+    {
+      id: 'course',
+      title: 'setup.course.title',
+      desc: 'setup.course.desc',
+      is_completed: isCourseCreated,
+      button_label: 'setup.course.button_label'
+    },
+    {
+      id: 'lesson',
+      title: 'setup.lesson.title',
+      desc: 'setup.lesson.desc',
+      is_completed: isLessonCreated,
+      button_label: 'setup.lesson.button_label'
+    },
+    {
+      id: 'exercise',
+      title: 'setup.exercise.title',
+      desc: 'setup.exercise.desc',
+      is_completed: isExerciseCreated,
+      button_label: 'setup.exercise.button_label'
+    },
+    {
+      id: 'publish',
+      title: 'setup.publish_course.title',
+      desc: 'setup.publish_course.desc',
+      is_completed: isCoursePublished,
+      button_label: 'setup.publish_course.button_label'
+    }
+  ];
 
 /**
  * API class for setup progress operations
@@ -111,8 +111,8 @@ class SetupProgressApi extends BaseApiWithErrors {
       isCourseCreated?: boolean;
       isCoursePublished?: boolean;
       orgHasAvatarUrl?: boolean;
-      courseData?: Array<{ id: string; [key: string]: unknown }>;
-      lessonData?: Array<{ id: string; [key: string]: unknown }>;
+      courseData?: Array<{ id: string;[key: string]: unknown }>;
+      lessonData?: Array<{ id: string;[key: string]: unknown }>;
       isLessonCreated?: boolean;
       isExerciseCreated?: boolean;
     } | null,
@@ -167,8 +167,8 @@ class SetupProgressApi extends BaseApiWithErrors {
       isCourseCreated?: boolean;
       isCoursePublished?: boolean;
       orgHasAvatarUrl?: boolean;
-      courseData?: Array<{ id: string; [key: string]: unknown }>;
-      lessonData?: Array<{ id: string; [key: string]: unknown }>;
+      courseData?: Array<{ id: string;[key: string]: unknown }>;
+      lessonData?: Array<{ id: string;[key: string]: unknown }>;
       isLessonCreated?: boolean;
       isExerciseCreated?: boolean;
     } | null,
@@ -183,9 +183,9 @@ class SetupProgressApi extends BaseApiWithErrors {
    * @param siteName Organization site name
    */
   async fetchSetupProgress(siteName: string) {
-    await this.execute<typeof classroomio.organization.setup.$get>({
+    await this.execute < typeof digitTalent.organization.setup.$get > ({
       requestFn: () =>
-        classroomio.organization.setup.$get({
+        digitTalent.organization.setup.$get({
           query: { siteName }
         }),
       logContext: 'fetching setup progress',

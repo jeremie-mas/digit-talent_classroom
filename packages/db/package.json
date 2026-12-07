@@ -25,6 +25,10 @@
       "types": "./dist/auth.d.ts",
       "default": "./dist/auth.js"
     },
+    "./auth/activation": {
+      "types": "./dist/auth/activation.d.ts",
+      "default": "./dist/auth/activation.js"
+    },
     "./utils": {
       "types": "./dist/utils/index.d.ts",
       "default": "./dist/utils/index.js"

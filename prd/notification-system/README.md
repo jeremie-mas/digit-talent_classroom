@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Add a notification system to ClassroomIO that:
+Add a notification system to digit-talent that:
 1. Sends **in-app notifications** visible in the bell icon popover at the top nav bar
 2. Sends **email notifications** for important events via background tasks
 3. Runs **scheduled reminders** (exercise due dates, upcoming live classes)
@@ -1055,7 +1055,7 @@ These need to be converted to templates first (Phase 4: `submissionGraded` and `
 **Before:**
 ```typescript
 await deliverEmail([{
-  from: buildEmailFromName(`${orgName} (via ClassroomIO.com)`),
+  from: buildEmailFromName(`${orgName} (via digit-talent.com)`),
   to: fullSubmission.groupmember.profile.email,
   subject: 'Submission Update',
   content  // raw HTML string
@@ -1118,9 +1118,9 @@ async function sendNewsfeedNotifications(feedId: string, authorId: string, cours
   if (!feedData?.courseId || !feedData.courseTitle || !feedData.organization?.siteName) return;
   if (feedData.courseMembers.length === 0) return;
 
-  const orgName = feedData.organization?.name || 'ClassroomIO';
+  const orgName = feedData.organization?.name || 'digit-talent';
   const orgSiteName = feedData.organization?.siteName || 'app';
-  const postLink = `https://${orgSiteName}.classroomio.com/courses/${feedData.courseId}?feedId=${feedData.feedId}`;
+  const postLink = `https://${orgSiteName}.digit-talent.com/courses/${feedData.courseId}?feedId=${feedData.feedId}`;
 
   const recipients = feedData.courseMembers
     .filter((m) => m.email && m.profileId)
@@ -1142,8 +1142,8 @@ async function sendNewsfeedNotifications(feedId: string, authorId: string, cours
           postLink,
           orgName
         },
-        from: buildEmailFromName(`${orgName} - ClassroomIO`),
-        replyTo: feedData.author?.email || 'noreply@classroomio.com'
+        from: buildEmailFromName(`${orgName} - digit-talent`),
+        replyTo: feedData.author?.email || 'noreply@digit-talent.com'
       }
     }));
 
@@ -1263,17 +1263,17 @@ async function checkAndNotifyCourseCompletion(courseId: string, profileId: strin
 Create `apps/dashboard/src/lib/features/notification/utils/types.ts`:
 
 ```typescript
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetNotificationsRequest = typeof classroomio.notification.$get;
+export type GetNotificationsRequest = typeof digitTalent.notification.$get;
 export type GetNotificationsSuccess = Extract<InferResponseType<GetNotificationsRequest>, { success: true }>;
 export type NotificationItem = GetNotificationsSuccess['data'][number];
 
-export type GetUnreadCountRequest = (typeof classroomio.notification)['unread-count']['$get'];
+export type GetUnreadCountRequest = (typeof digitTalent.notification)['unread-count']['$get'];
 export type GetUnreadCountSuccess = Extract<InferResponseType<GetUnreadCountRequest>, { success: true }>;
 
-export type MarkAsReadRequest = (typeof classroomio.notification)[':id']['read']['$put'];
-export type MarkAllReadRequest = (typeof classroomio.notification)['read-all']['$put'];
+export type MarkAsReadRequest = (typeof digitTalent.notification)[':id']['read']['$put'];
+export type MarkAllReadRequest = (typeof digitTalent.notification)['read-all']['$put'];
 ```
 
 ### 7b. API Class
@@ -1281,7 +1281,7 @@ export type MarkAllReadRequest = (typeof classroomio.notification)['read-all']['
 Create `apps/dashboard/src/lib/features/notification/api/notification.svelte.ts`:
 
 ```typescript
-import { BaseApi, classroomio } from '$lib/utils/services/api';
+import { BaseApi, digitTalent } from '$lib/utils/services/api';
 import type {
   GetNotificationsRequest,
   GetUnreadCountRequest,
@@ -1299,7 +1299,7 @@ class NotificationApi extends BaseApi {
   async fetchNotifications(page = 1) {
     await this.execute<GetNotificationsRequest>({
       requestFn: () =>
-        classroomio.notification.$get({
+        digitTalent.notification.$get({
           query: { page: page.toString(), limit: '20' }
         }),
       logContext: 'fetching notifications',
@@ -1317,7 +1317,7 @@ class NotificationApi extends BaseApi {
 
   async fetchUnreadCount() {
     await this.execute<GetUnreadCountRequest>({
-      requestFn: () => classroomio.notification['unread-count'].$get(),
+      requestFn: () => digitTalent.notification['unread-count'].$get(),
       logContext: 'fetching unread count',
       onSuccess: (response) => {
         this.unreadCount = response.data.count;
@@ -1328,7 +1328,7 @@ class NotificationApi extends BaseApi {
   async markAsRead(id: string) {
     await this.execute<MarkAsReadRequest>({
       requestFn: () =>
-        classroomio.notification[':id'].read.$put({
+        digitTalent.notification[':id'].read.$put({
           param: { id }
         }),
       logContext: 'marking notification as read',
@@ -1343,7 +1343,7 @@ class NotificationApi extends BaseApi {
 
   async markAllAsRead() {
     await this.execute<MarkAllReadRequest>({
-      requestFn: () => classroomio.notification['read-all'].$put(),
+      requestFn: () => digitTalent.notification['read-all'].$put(),
       logContext: 'marking all notifications as read',
       onSuccess: () => {
         this.notifications = this.notifications.map((n) => ({ ...n, isRead: true }));
@@ -1589,7 +1589,7 @@ await notify({
     to: recipientEmail,
     fields: {
       userName: 'John',
-      link: 'https://app.classroomio.com/some/deep/link',
+      link: 'https://app.digit-talent.com/some/deep/link',
       orgName: 'Acme School'
     }
   }

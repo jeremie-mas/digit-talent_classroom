@@ -15,7 +15,7 @@ export async function seedOrganization({
   const organizationsToInsert = [
     {
       id: testOrgId,
-      name: 'Digit Talent Academy',
+      name: 'Académie Numérique',
       siteName: 'udemy-test',
       settings: {},
       landingpage: {},
@@ -28,7 +28,7 @@ export async function seedOrganization({
     },
     {
       id: enterpriseOrgId,
-      name: 'Digit Talent Enterprise',
+      name: 'Institut Conformité',
       siteName: 'coursera-test',
       settings: {},
       landingpage: {},
@@ -41,7 +41,7 @@ export async function seedOrganization({
     },
     {
       id: earlyAdopterOrgId,
-      name: 'Digit Talent Early Access',
+      name: 'École Produit',
       siteName: 'skillshare-test',
       settings: {},
       landingpage: {},

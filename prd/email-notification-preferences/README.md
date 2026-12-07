@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Let people control which emails ClassroomIO sends them. Today every email is
+Let people control which emails digit-talent sends them. Today every email is
 **fire-and-forget per event** — there is no preference table, no opt-out, and no
 settings UI anywhere in the product. This PRD adds notification preferences in
 **Settings**, at two scopes:
@@ -315,7 +315,7 @@ CLAUDE.md ("Form Structure"). Each personal toggle is a horizontal switch row.
 Reuse the profile API flow: the toggles bind to a `$state` object and save
 through the existing profile-update API class
 (`apps/dashboard/src/lib/features/auth/api/profile.svelte.ts` → `updateProfile()`
-→ `classroomio.account.profile.$put`), sending `emailNotifications` in the
+→ `digitTalent.account.profile.$put`), sending `emailNotifications` in the
 payload. Server side, `PUT /account/profile` → `updateUser()`
 (`apps/api/src/services/account/profile.ts`) → `updateProfile()` query.
 

@@ -1,10 +1,10 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type ListAccountWorkspacesRequest = typeof classroomio.account.workspaces.$get;
-export type CreateAccountWorkspaceRequest = typeof classroomio.account.workspaces.$post;
-export type DeleteAccountWorkspaceRequest = (typeof classroomio.account.workspaces)[':workspaceId']['$delete'];
-export type GetAccountUsageRequest = typeof classroomio.account.usage.$get;
-export type ViewAsStudentTokenRequest = (typeof classroomio.account)['view-as-student-token']['$post'];
+export type ListAccountWorkspacesRequest = typeof digitTalent.account.workspaces.$get;
+export type CreateAccountWorkspaceRequest = typeof digitTalent.account.workspaces.$post;
+export type DeleteAccountWorkspaceRequest = (typeof digitTalent.account.workspaces)[':workspaceId']['$delete'];
+export type GetAccountUsageRequest = typeof digitTalent.account.usage.$get;
+export type ViewAsStudentTokenRequest = (typeof digitTalent.account)['view-as-student-token']['$post'];
 
 type ListSuccess = Extract<InferResponseType<ListAccountWorkspacesRequest>, { success: true }>;
 type UsageSuccess = Extract<InferResponseType<GetAccountUsageRequest>, { success: true }>;

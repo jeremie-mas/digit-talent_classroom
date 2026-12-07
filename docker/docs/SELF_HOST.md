@@ -1,4 +1,4 @@
-# ClassroomIO Docker Self-Hosting
+# digit-talent Docker Self-Hosting
 
 ## Prerequisites
 
@@ -8,8 +8,8 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/classroomio/classroomio.git
-cd classroomio
+git clone https://github.com/jeremie-mas/digit-talent_classroom.git
+cd digit-talent
 cp .env.example .env
 # Edit .env — set your dashboard domain and secrets
 ./run-docker-full-stack.sh
@@ -24,13 +24,13 @@ It auto-generates secure values for `PRIVATE_SERVER_KEY` and `BETTER_AUTH_SECRET
 ## Run from Pre-built Images (no build)
 
 The Quick Start builds images from source — that needs the full repo and ~8 GB RAM for the
-dashboard build. Most self-hosters should instead **pull** the published `classroomio/{api,dashboard,jobs}`
+dashboard build. Most self-hosters should instead **pull** the published `digit-talent/{api,dashboard,jobs}`
 images. You only need [`docker-compose.images.yaml`](../../docker-compose.images.yaml) and a `.env`:
 
 ```bash
 # 1. Get just the compose file + env template (no full clone required)
-curl -O https://raw.githubusercontent.com/classroomio/classroomio/main/docker-compose.images.yaml
-curl -o .env https://raw.githubusercontent.com/classroomio/classroomio/main/.env.example
+curl -O https://raw.githubusercontent.com/digit-talent/digit-talent/main/docker-compose.images.yaml
+curl -o .env https://raw.githubusercontent.com/digit-talent/digit-talent/main/.env.example
 # 2. Edit .env — set CIO_VERSION (pin a release!), DASHBOARD_ORIGIN, secrets, SMTP
 # 3. Pull and start
 CIO_VERSION=1.4.2 docker compose -f docker-compose.images.yaml --env-file .env pull
@@ -77,7 +77,8 @@ All Docker services read from a single root `.env` file. See [`.env.example`](..
 
 Key points:
 
-- **Required:** `PUBLIC_IS_SELFHOSTED=true`, `DASHBOARD_ORIGIN` (set this to your real domain in production — it also drives public media URLs, see [Production Object Storage](#production-object-storage)).
+- **Required:** `DASHBOARD_ORIGIN` (set this to your real domain in production — it also drives public media URLs, see [Production Object Storage](#production-object-storage)).
+- **Platform mode:** `PUBLIC_IS_SELFHOSTED=false` (default) runs the multi-school platform — set `SUPER_ADMIN_EMAILS` to the email(s) of the platform super admin, who signs up with it and creates the schools and their admins from `/platform`. `PUBLIC_IS_SELFHOSTED=true` runs a single school instead (the first sign-up creates it). The dashboard bakes this flag in at build time, so rebuild after changing it.
 - **API routing:** Browser dashboard calls go to the dashboard origin and are proxied to `PRIVATE_SERVER_URL` (default: `http://api:3081`). You do not need API/dashboard cookie-domain matching for normal dashboard auth.
 - **Direct API access (optional):** Set `PUBLIC_SERVER_URL` and `TRUSTED_ORIGINS` only if browsers or third-party clients need to call the API origin directly.
 - **CSP (runtime):** `ALLOWED_EXTERNAL_DOMAINS` (overrides all) or per-directive: `CSP_SCRIPT_SRC_DOMAINS`, `CSP_STYLE_SRC_DOMAINS`, `CSP_CONNECT_SRC_DOMAINS`, `CSP_FRAME_SRC_DOMAINS`, `CSP_FONT_SRC_DOMAINS`, `CSP_MEDIA_SRC_DOMAINS`. These are read at container startup — no image rebuild needed. The API does not need to be added for normal dashboard calls.
@@ -93,7 +94,7 @@ Key points:
 ## Verify
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml ps
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml ps
 curl -sS http://localhost:3081/    # API — returns JSON
 curl -I  http://localhost:3082/    # Dashboard — returns 200
 ```
@@ -112,7 +113,7 @@ docker exec cio-api pnpm --filter @cio/db db:setup:seed
 All commands use this prefix — abbreviated as `dc` below:
 
 ```
-dc = docker compose --env-file .env -p classroomio -f docker-compose.yaml
+dc = docker compose --env-file .env -p digit-talent -f docker-compose.yaml
 ```
 
 | Task | Command |
@@ -131,8 +132,8 @@ dc = docker compose --env-file .env -p classroomio -f docker-compose.yaml
 ### Build Images Locally
 
 ```bash
-docker build -f docker/Dockerfile.api -t classroomio/api:latest .
-docker build -f docker/Dockerfile.dashboard -t classroomio/dashboard:latest .
+docker build -f docker/Dockerfile.api -t digit-talent/api:latest .
+docker build -f docker/Dockerfile.dashboard -t digit-talent/dashboard:latest .
 ```
 
 ### Inspect Container Env Vars
@@ -174,7 +175,7 @@ Data is preserved in the `minio-data` volume.
 
 ## Background Jobs Worker
 
-The `jobs` service (`cio-jobs`) is a BullMQ worker that processes everything ClassroomIO does
+The `jobs` service (`cio-jobs`) is a BullMQ worker that processes everything digit-talent does
 asynchronously:
 
 - **Video processing** — probe, thumbnails, audio extraction, transcoding
@@ -187,7 +188,7 @@ It shares Redis and the database with the API. It is started automatically by th
 script. If it is not running, jobs accumulate in Redis and silently never complete.
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml logs -f jobs
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml logs -f jobs
 ```
 
 > Note: the in-course **AI tutor chat** runs synchronously inside the API and does not need the
@@ -227,7 +228,7 @@ data.** Back up regularly:
 
 ```bash
 # Database (most important)
-docker exec cio-postgres pg_dump -U postgres classroomio > backup-$(date +%F).sql
+docker exec cio-postgres pg_dump -U postgres digit-talent > backup-$(date +%F).sql
 
 # Object storage — copy the minio-data volume, or use `mc mirror` to an off-box bucket
 ```
@@ -254,10 +255,10 @@ This setup builds images from source (no live hot reload). Code changes require 
 
 ```bash
 # One service
-docker compose --env-file .env -p classroomio -f docker-compose.yaml up -d --build api
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --build api
 
 # Both (e.g. shared packages/* changed)
-docker compose --env-file .env -p classroomio -f docker-compose.yaml up -d --build api dashboard
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --build api dashboard
 
 # Full stack
 ./run-docker-full-stack.sh
@@ -288,7 +289,7 @@ Postgres has not finished starting. Wait 30-60 seconds and retry. The compose he
 Same root cause as disk full. Free space using the steps above and restart MinIO:
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml restart minio
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml restart minio
 ```
 
 ### SMTP Errors in Logs
@@ -304,5 +305,5 @@ lsof -nP -iTCP:3082 -sTCP:LISTEN
 
 ## Related
 
-- [Self-hosting docs](https://classroomio.com/docs/self-hosted/docker) — published guide with Docker, Railway, and Coolify instructions
+- [Self-hosting docs](https://digit-talent.com/docs/self-hosted/docker) — published guide with Docker, Railway, and Coolify instructions
 - [`docker/docs/PUBLISHING_IMAGES.md`](PUBLISHING_IMAGES.md) — publishing Docker images to Docker Hub

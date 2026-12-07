@@ -5,9 +5,9 @@ services:
     # Bound to localhost only so host tools (pnpm api:dev, db:setup) can reach it
     # without exposing the database to the LAN.
     ports:
-      - '127.0.0.1:5432:5432'
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432'
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-classroomio}
+      POSTGRES_DB: ${POSTGRES_DB:-classroom_dt}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     volumes:
@@ -18,7 +18,7 @@ services:
       test:
         [
           'CMD-SHELL',
-          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroomio} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroomio} -tAc 'SELECT 1'"
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} && psql -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-classroom_dt} -tAc 'SELECT 1'"
         ]
       interval: 5s
       timeout: 5s
@@ -30,7 +30,7 @@ services:
     container_name: cio-redis
     # Bound to localhost only (see postgres note above).
     ports:
-      - '127.0.0.1:6379:6379'
+      - '127.0.0.1:${REDIS_HOST_PORT:-6379}:6379'
     command: ['redis-server', '--appendonly', 'yes']
     volumes:
       - redis-data:/data
@@ -62,17 +62,7 @@ services:
     depends_on:
       - minio
     entrypoint: >
-      /bin/sh -c "
-      echo 'Waiting for MinIO to be ready...';
-      sleep 5;
-      mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin};
-      mc mb local/videos --ignore-existing;
-      mc mb local/documents --ignore-existing;
-      mc mb local/media --ignore-existing;
-      mc anonymous set download local/media;
-      echo 'MinIO buckets created';
-      exit 0;
-      "
+      /bin/sh -c " echo 'Waiting for MinIO to be ready...'; sleep 5; mc alias set local http://minio:9000 $${MINIO_ROOT_USER:-minioadmin} $${MINIO_ROOT_PASSWORD:-minioadmin}; mc mb local/videos --ignore-existing; mc mb local/documents --ignore-existing; mc mb local/media --ignore-existing; mc anonymous set download local/media; echo 'MinIO buckets created'; exit 0; "
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
@@ -107,9 +97,12 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3081
+      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
+      # Platform super admins: accounts with these emails can create schools and appoint their admins
+      SUPER_ADMIN_EMAILS: ${SUPER_ADMIN_EMAILS:-}
       PUBLIC_SERVER_URL: ${PUBLIC_SERVER_URL:-http://localhost:3081}
       TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-classroomio}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-classroom_dt}
       REDIS_URL: redis://redis:6379
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-docker-local-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-docker-local-client-secret}
@@ -147,7 +140,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.dashboard
       args:
-        PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-true}
+        PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
     container_name: cio-dashboard
     ports:
       - '3082:3082'
@@ -158,7 +151,7 @@ services:
       NODE_ENV: production
       PORT: 3082
       ORIGIN: ${DASHBOARD_ORIGIN:-http://localhost:3082}
-      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-true}
+      PUBLIC_IS_SELFHOSTED: ${PUBLIC_IS_SELFHOSTED:-false}
       PRIVATE_SERVER_URL: ${PRIVATE_SERVER_URL:-http://api:3081}
       PRIVATE_SERVER_KEY: ${PRIVATE_SERVER_KEY:?set a strong PRIVATE_SERVER_KEY in .env}
       PRIVATE_APP_HOST: ${PRIVATE_APP_HOST:-localhost}
@@ -195,7 +188,7 @@ services:
     environment:
       NODE_ENV: production
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-classroomio}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-classroom_dt}
       # Object storage (workers stream object bytes). Mirrors the api service.
       OBJECT_STORAGE_ENDPOINT: ${OBJECT_STORAGE_ENDPOINT:-}
       OBJECT_STORAGE_PUBLIC_ENDPOINT: ${OBJECT_STORAGE_PUBLIC_ENDPOINT:-}

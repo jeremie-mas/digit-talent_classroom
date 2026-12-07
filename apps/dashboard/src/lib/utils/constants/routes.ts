@@ -8,6 +8,7 @@ export const ROUTE = {
   COURSE: '/course',
   LOGIN: '/login',
   SIGN_UP: '/signup',
+  REQUEST_ACCESS: '/request-access',
   INVITE: '/invite',
   PROFILE: '/profile',
   PEOPLE: '/people',
@@ -25,6 +26,7 @@ export const PUBLIC_ROUTES = [
   ROUTE.LOGIN,
   ROUTE.LOGOUT,
   ROUTE.SIGN_UP,
+  ROUTE.REQUEST_ACCESS,
   `^${ROUTE.INVITE}/.*`,
   ROUTE.FORGOT,
   ROUTE.RESET,
@@ -43,6 +45,7 @@ export const PUBLIC_API_ROUTES = ['/api/polar/webhook', '/api/lmz', '/api/verify
 export const ROUTES_TO_HIDE_NAV = [
   `^${ROUTE.LOGIN}$`,
   `^${ROUTE.SIGN_UP}$`,
+  `^${ROUTE.REQUEST_ACCESS}$`,
   ROUTE.LMS_HOME,
   `^${ROUTE.INVITE}/.*`,
   `^/course/.*/enroll$`,

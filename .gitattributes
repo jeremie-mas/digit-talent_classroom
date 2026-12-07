@@ -2,3 +2,5 @@
 # shebangs at container start (e.g. /app/entrypoint.sh) regardless of core.autocrlf.
 *.sh text eol=lf
 Dockerfile* text eol=lf
+# pnpm hashes patch files; CRLF checkouts on Windows change the hash and break --frozen-lockfile
+*.patch text eol=lf

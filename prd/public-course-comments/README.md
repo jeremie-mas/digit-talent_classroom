@@ -6,7 +6,7 @@ Enable learners to leave comments on public course lessons. Comments are visible
 
 ## Problem Statement
 
-Public course lessons on ClassroomIO are currently one-way. Learners can read and watch content but have no way to engage with it publicly. Courses with enrollment already support comments, but public courses — which are primarily used as top-of-funnel and community content — have no equivalent. This creates a lower-quality experience for orgs who publish public courses as a lead-generation or thought-leadership surface: there is no social proof, no discussion, and no way to build a learner community around the content.
+Public course lessons on digit-talent are currently one-way. Learners can read and watch content but have no way to engage with it publicly. Courses with enrollment already support comments, but public courses — which are primarily used as top-of-funnel and community content — have no equivalent. This creates a lower-quality experience for orgs who publish public courses as a lead-generation or thought-leadership surface: there is no social proof, no discussion, and no way to build a learner community around the content.
 
 ## Confirmed Decisions
 
@@ -136,9 +136,9 @@ Add to the existing `publicCourseRouter` after the HLS cookie endpoint.
 
 Add:
 ```typescript
-export type GetPublicCommentsRequest = typeof classroomio['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$get;
-export type CreatePublicCommentRequest = typeof classroomio['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$post;
-export type DeletePublicCommentRequest = (typeof classroomio['org-site'].course[':courseSlug'].item[':itemSlug'].comment)[':commentId']['$delete'];
+export type GetPublicCommentsRequest = typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$get;
+export type CreatePublicCommentRequest = typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment.$post;
+export type DeletePublicCommentRequest = (typeof digitTalent['org-site'].course[':courseSlug'].item[':itemSlug'].comment)[':commentId']['$delete'];
 
 export type PublicCommentsSuccess = Extract<InferResponseType<GetPublicCommentsRequest>, { success: true }>;
 export type PublicCommentItem = PublicCommentsSuccess['data']['items'][number];

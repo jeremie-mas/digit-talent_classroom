@@ -9,10 +9,10 @@
 
   const state = usePasswordStrength();
 
-  const score = $derived(state.strength.score);
+  const score = $derived(state.strength?.score ?? 0);
 
   $effect(() => {
-    strength = state.strength;
+    strength = state.strength ?? undefined;
   });
 
   const color = tv({
@@ -30,7 +30,7 @@
 </script>
 
 <Meter.Root
-  value={state.strength.score}
+  value={score}
   class={cn('ui:bg-accent ui:relative ui:h-[6px] ui:w-full ui:gap-1 ui:overflow-hidden ui:rounded-full', className)}
   min={0}
   max={4}

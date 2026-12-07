@@ -121,23 +121,6 @@ import { internalRouter } from '@api/routes/internal';
 export const app = new Hono().route('/internal', internalRouter);
 ```
 
-**Route mounts in `app.ts` must use a single root segment.** Do not mount nested paths like `.route('/internal/compliance', ...)` directly in `app.ts`. If a domain has sub-routers, compose them inside the domain's `routes/{domain}/index.ts` and expose a single aggregate router that `app.ts` mounts at `/${domain}`.
-
-```typescript
-// apps/api/src/routes/internal/index.ts
-import { Hono } from '@api/utils/hono';
-import { internalAnalyticsRouter } from './analytics';
-import { internalComplianceRouter } from './compliance';
-
-export const internalRouter = new Hono()
-  .route('/compliance', internalComplianceRouter)
-  .route('/analytics', internalAnalyticsRouter);
-
-// apps/api/src/app.ts
-import { internalRouter } from '@api/routes/internal';
-export const app = new Hono().route('/internal', internalRouter);
-```
-
 ### Step 6: Build
 ```bash
 pnpm --filter @cio/api build
@@ -146,9 +129,9 @@ pnpm --filter @cio/api build
 ### Step 7: Frontend Types & API Class
 ```typescript
 // apps/dashboard/src/lib/features/account/utils/types.ts
-import { classroomio } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 
-export type UpdateProfileRequest = typeof classroomio.account.user.$put;
+export type UpdateProfileRequest = typeof digitTalent.account.user.$put;
 ```
 
 ```typescript
@@ -163,7 +146,7 @@ class AccountApi extends BaseApiWithErrors {
       return;
     }
     await this.execute<UpdateProfileRequest>({
-      requestFn: () => classroomio.account.user.$put({ json: result.data }),
+      requestFn: () => digitTalent.account.user.$put({ json: result.data }),
       logContext: 'updating profile',
       onSuccess: () => {
         snackbar.success('Profile updated');
@@ -184,13 +167,13 @@ Define all request and response-related types in the feature’s `utils/types.ts
 
 ```typescript
 // apps/dashboard/src/lib/features/org/utils/types.ts
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type GetTeamRequest = typeof classroomio.organization.team.$get;
-export type CreateOrgRequest = typeof classroomio.organization.$post;
-export type UpdateOrgRequest = typeof classroomio.organization.$put;
+export type GetTeamRequest = typeof digitTalent.organization.team.$get;
+export type CreateOrgRequest = typeof digitTalent.organization.$post;
+export type UpdateOrgRequest = typeof digitTalent.organization.$put;
 
-export type DeleteTeamRequest = (typeof classroomio.organization)['team'][':memberId']['$delete'];
+export type DeleteTeamRequest = (typeof digitTalent.organization)['team'][':memberId']['$delete'];
 
 export type GetTeamSuccess = Extract<InferResponseType<GetTeamRequest>, { success: true }>;
 export type OrganizationTeamMembers = GetTeamSuccess['data'];
@@ -203,7 +186,7 @@ export type OrganizationTeamMembers = GetTeamSuccess['data'];
 **Never define types in `.svelte.ts` files.** Put them in `{domain}/utils/types.ts` and infer from API return types.
 
 Pattern:
-1. Define request type: `typeof classroomio.{route}.$method`
+1. Define request type: `typeof digitTalent.{route}.$method`
 2. Infer response type: `InferResponseType<RequestType>`
 3. Extract success response: `Extract<ResponseType, { success: true }>`
 4. Extract data type: `SuccessType['data']`
@@ -404,18 +387,18 @@ Use `.server.ts` files for server-side code to isolate API keys.
 
 Every transactional email in `packages/email/src/emails` is one of two kinds — decide deliberately, because it changes the branding, the schema, and the `from` address.
 
-- **System emails** — ClassroomIO (the platform) addressing a user/account owner/admin about their *ClassroomIO account*: auth (verify/reset password), billing, **plan limits & usage**, license, workspace. These are **ClassroomIO-branded**:
+- **System emails** — digit-talent (the platform) addressing a user/account owner/admin about their *digit-talent account*: auth (verify/reset password), billing, **plan limits & usage**, license, workspace. These are **digit-talent-branded**:
   - No `branding` field in the schema.
-  - Render with `getDefaultTemplate(content)` (no branding arg) — falls back to the ClassroomIO logo + default button color.
+  - Render with `getDefaultTemplate(content)` (no branding arg) — falls back to the digit-talent logo + default button color.
   - Send from the default `EMAIL_FROM`; do **not** override `from` with the org name.
   - Examples: `welcome`, `forgot-password`, `on-password-reset`, `studentLimitReached`.
 - **Org-branded emails** — an *organization* addressing its own members (students/tutors): course invites, welcome/completion, newsfeed, cohort, session reminders. These carry the org's identity:
   - Add a `branding: ZEmailBranding` field.
   - Render with `getDefaultTemplate(content, fields.branding)`.
-  - Callers build branding via `buildEmailBranding({ name, avatarUrl, theme })` and send with `from: buildEmailFromName('<Org> (via ClassroomIO.com)')`.
+  - Callers build branding via `buildEmailBranding({ name, avatarUrl, theme })` and send with `from: buildEmailFromName('<Org> (via digit-talent.com)')`.
   - Examples: `teacherStudentJoined`, `studentCourseWelcome`, `studentCourseInvite`, `verifyEmail` (org-scoped signup).
 
-Rule of thumb: if the recipient is being addressed **as a ClassroomIO customer** (account/billing/limits), it's a system email → ClassroomIO branding. If they're addressed **as a member of a specific org**, it's org-branded.
+Rule of thumb: if the recipient is being addressed **as a digit-talent customer** (account/billing/limits), it's a system email → digit-talent branding. If they're addressed **as a member of a specific org**, it's org-branded.
 
 ## Best Practices Summary
 
@@ -528,7 +511,7 @@ sudo chmod 666 /var/run/docker.sock   # or prefix docker commands with sudo
 docker compose -f docker/docker-compose.yaml up -d postgres redis
 ```
 
-The per-app `.env` files (`apps/api/.env`, `apps/dashboard/.env`, `apps/jobs/.env`, `packages/db/.env`) are gitignored but persist in the VM snapshot with a matching `PRIVATE_SERVER_KEY`. If any are missing, recreate them per `README.md` (generate secrets with `openssl rand -hex 32`; the two `PRIVATE_SERVER_KEY` values must match).
+The per-app `.env` files (`apps/api/.env`, `apps/dashboard/.env`, `apps/jobs/.env`, `packages/db/.env`) are gitignored but persist in the VM snapshot with a matching `PRIVATE_SERVER_KEY`. If any are missing, recreate them with `pnpm bootstrap` (it only fills missing keys and keeps the two `PRIVATE_SERVER_KEY` values in sync).
 
 The Postgres docker volume persists in the snapshot already seeded with demo data (login `admin@test.com` / `123456`). Re-seed only if needed: `pnpm --filter @cio/db db:setup:seed`.
 
@@ -536,11 +519,11 @@ Run the app (two long-lived processes; use tmux):
 - `pnpm api:dev` → API on `http://localhost:3002` + 5 BullMQ workers.
 - `pnpm dashboard:dev` → dashboard on `http://localhost:5173` + the `@cio/ui` Tailwind CSS watcher.
 
-Do not use `pnpm dev` (it trips turbo's concurrency cap). Build shared package `dist/` once with `pnpm build` if you see `Failed to resolve entry for package "@cio/*"`.
+`pnpm dev` runs all four in one terminal instead. If you see `Failed to resolve entry for package "@cio/*"`, run `pnpm bootstrap` (it builds the shared packages).
 
 ### Known caveats
-- **Vite SSR circular dependency (layerchart):** authenticated/chart pages occasionally render "Something unexpected occurred" on a cold load. Reload the page (or restart `dashboard:dev`) and it renders — it is intermittent, not a setup failure.
-- **MinIO is optional and not started by default.** Without it, image/media thumbnails show "Failed to load"; that is expected. Start it with `docker compose -f docker-compose.yaml --profile minio up -d minio minio-init` and add the `OBJECT_STORAGE_*` vars from `README.md` to `apps/api/.env`.
+- **Vite SSR circular dependency (layerchart):** in dev, `init` in `apps/dashboard/src/hooks.server.ts` loads `layerchart` once before the first request; without it, concurrent cold requests hit its circular imports and render "Something unexpected occurred".
+- **MinIO is optional and not started by default.** Without it, image/media thumbnails show "Failed to load"; that is expected. Start it with `docker compose -f docker-compose.yaml --profile minio up -d minio minio-init` and add the `OBJECT_STORAGE_*` vars from `DEV_SETUP_NOTES.md` (Step 3) to `apps/api/.env`.
 - **Pre-existing lint/test issues (not environment problems):** `pnpm --filter @cio/api lint` fails (missing ESLint v9 `eslint.config.*`); `pnpm --filter @cio/dashboard lint` runs but reports pre-existing errors; api `vitest run` passes 61 tests but 5 files fail to load `@cio/core/services/*/*` subpaths (Vite nested-wildcard exports quirk; Node resolves them fine); `pnpm --filter @cio/dashboard test` (jest) fails to parse `jest.config.ts`. The pre-commit gate `pnpm format:check` passes.
 - The optional `@cio/storybook` build fails on an unresolved `@lucide/svelte/icons/bot` import; it does not affect api/dashboard.
 
@@ -551,7 +534,7 @@ A single flag, `PUBLIC_IS_SELFHOSTED`, switches the whole product between **self
 
 - **Self-hosted (`PUBLIC_IS_SELFHOSTED=true`)** — the README contributor default:
   - Single organization, single domain: creating a 2nd org is blocked (`onboarding.ts`), the "add org" UI is hidden, and the org is auto-assigned a `selfhosted` `ENTERPRISE` plan.
-  - Enterprise features `sso`, `token-auth`, `no-tracking` are gated behind `LICENSE_KEY`, verified against the external `https://enterprise-api.classroomio.dev`. Without a key, `requireLicense` returns 403.
+  - Enterprise features `sso`, `token-auth`, `no-tracking` are gated behind `LICENSE_KEY`, verified against the external `https://enterprise-api.digit-talent.dev`. Without a key, `requireLicense` returns 403.
   - Polar billing and PostHog/Umami analytics are off.
 - **Cloud (`PUBLIC_IS_SELFHOSTED` unset or `false`)**:
   - Multi-tenant: multiple orgs per user, "add org" shown; org is resolved from the **subdomain** (`acme.<PRIVATE_APP_HOST>`) or a custom domain. Locally there are no subdomains, so an org public site is simulated with the `?org=<siteName>` query param (sets the `_orgSiteName` cookie — see `layout-setup.ts`).
@@ -561,12 +544,12 @@ A single flag, `PUBLIC_IS_SELFHOSTED`, switches the whole product between **self
 Non-obvious gotcha: the README local-dev setup only sets `PUBLIC_IS_SELFHOSTED=true` in `apps/dashboard/.env`; `apps/api/.env` leaves it unset, so the **API behaves as cloud** (license no-op, 2nd org allowed) while the **dashboard UI is self-hosted**. To exercise a coherent mode, set the flag the same way in both files. The flag is read at process start, so restart the dev servers after editing it.
 
 ### Seeded tenants (good for multi-tenant testing)
-The seed (`packages/db/src/utils/seed/organizationmember.ts`) creates **three independent organizations**, each with its own admin + student. All accounts use password `123456`:
+The seed (`packages/db/src/utils/seed/organizationmember.ts`) creates **three independent organizations**, each with its own admin + student, plus the platform **super admin** `superadmin@test.com` (`user.role = 'admin'`; console at `/platform`, the only account allowed to create organizations in cloud mode). All accounts use password `123456`:
 
 | Org (siteName) | Admin | Student | Example courses |
 |---|---|---|---|
-| Udemy Test (`udemy-test`) | `admin@test.com` | `student@test.com` | Modern Web Development with React; Getting started with MVC; Data Science with Python and Pandas |
-| Coursera Test (`coursera-test`) | `enterprise@test.com` | `enterprise-student@test.com` | SOC 2 Security Basics; HIPAA Awareness 2026 |
-| Skillshare Test (`skillshare-test`) | `early-adopter@test.com` | `early-adopter-student@test.com` | Product Management Fundamentals |
+| Académie Numérique (`udemy-test`) | `admin@test.com` | `student@test.com` | Modern Web Development with React; Getting started with MVC; Data Science with Python and Pandas |
+| Institut Conformité (`coursera-test`) | `enterprise@test.com` | `enterprise-student@test.com` | SOC 2 Security Basics; HIPAA Awareness 2026 |
+| École Produit (`skillshare-test`) | `early-adopter@test.com` | `early-adopter-student@test.com` | Product Management Fundamentals |
 
 In cloud mode you can demonstrate tenant isolation on the single local instance by visiting each org's public catalog via the `?org=<siteName>` param, e.g. `http://localhost:5173/?org=coursera-test` vs `?org=udemy-test` vs `?org=skillshare-test` — each renders its own branded catalog and courses. (Note: a user enrolled in courses across orgs becomes a member of multiple tenants, so after login the dashboard may open whichever org that user most recently used.)

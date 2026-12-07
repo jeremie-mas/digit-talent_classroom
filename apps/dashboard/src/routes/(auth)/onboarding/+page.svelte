@@ -12,6 +12,10 @@
   import { GOALS, ONBOARDING_STEPS, SOURCES, DROPDOWN_ITEMS } from '$features/onboarding/utils/constants';
   import type { OnboardingField } from '$features/onboarding/utils/types';
   import { untrack } from 'svelte';
+  import { PUBLIC_IS_SELFHOSTED } from '$env/static/public';
+  import { isSuperAdminRole } from '@cio/utils/constants';
+  import { authClient } from '$lib/utils/services/auth/client';
+  import { logout } from '$lib/utils/functions/logout';
 
   let fields: OnboardingField = $state({
     fullname: '',
@@ -49,9 +53,28 @@
   $effect(() => {
     setOrgSiteName(fields.orgName, isSiteNameTouched);
   });
+
+  const session = authClient.useSession();
+  // On the multi-organization platform only the super admin creates organizations;
+  // everyone else gets access when a super admin or an organization admin adds them
+  const canCreateOrganization = $derived(
+    PUBLIC_IS_SELFHOSTED === 'true' ||
+      isSuperAdminRole(($session.data?.user as { role?: string | null } | undefined)?.role)
+  );
 </script>
 
-{#if $profile.id}
+{#if $profile.id && !$session.isPending && !canCreateOrganization}
+  <div class="flex min-h-screen w-full items-center justify-center px-4 dark:bg-neutral-900">
+    <div class="flex max-w-md flex-col items-center text-center">
+      <img src="/logo-192.png" alt="Digit Talent logo" height="50" width="50" class="mb-4" />
+      <h1 class="mb-2 text-xl font-semibold">{$t('onboarding.no_access.title')}</h1>
+      <p class="ui:text-muted-foreground mb-6 text-sm">
+        {$t('onboarding.no_access.description', { email: $profile.email })}
+      </p>
+      <Button variant="outline" onclick={() => logout()}>{$t('onboarding.no_access.logout')}</Button>
+    </div>
+  </div>
+{:else if $profile.id}
   <div class="flex min-h-screen w-full justify-center dark:bg-neutral-900">
     <div class="flex w-9/12 max-w-md flex-col items-center justify-center">
       <!-- Header With Logo -->

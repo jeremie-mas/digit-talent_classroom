@@ -1,0 +1,171 @@
+services:
+  - type: web
+    runtime: docker
+    name: digit-talent-api
+    dockerfilePath: docker/Dockerfile.api
+    healthCheckPath: /
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: digit-talent-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: digit-talent-redis
+          property: connectionString
+      - key: PUBLIC_IS_SELFHOSTED
+        value: 'false'
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: PRIVATE_SERVER_KEY
+        generateValue: true
+      # Comma-separated emails of the platform super admins. On startup the API creates their
+      # accounts and logs a link to set the password (public sign-up is closed).
+      - key: SUPER_ADMIN_EMAILS
+        sync: false
+      - key: PUBLIC_SERVER_URL
+        sync: false
+      - key: DASHBOARD_ORIGIN
+        sync: false
+      - key: TRUSTED_ORIGINS
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      # Email via Brevo SMTP relay (port 587 = STARTTLS). SMTP_USER is the Brevo SMTP login,
+      # SMTP_PASSWORD an SMTP key (not an API key) from Settings > SMTP & API, and SMTP_SENDER
+      # an address on a domain verified in Brevo.
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: '587'
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_SENDER
+        sync: false
+      - key: OBJECT_STORAGE_ENDPOINT
+        sync: false
+      - key: OBJECT_STORAGE_PUBLIC_ENDPOINT
+        sync: false
+      - key: OBJECT_STORAGE_ACCESS_KEY_ID
+        sync: false
+      - key: OBJECT_STORAGE_SECRET_ACCESS_KEY
+        sync: false
+      - key: OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL
+        sync: false
+
+  - type: web
+    runtime: docker
+    name: digit-talent-dashboard
+    dockerfilePath: docker/Dockerfile.dashboard
+    # hostport has no scheme ("host:port"), so the start command builds the API URL from it.
+    # Browser API calls go through the dashboard's /proxy to this private URL.
+    dockerCommand: sh -c 'PRIVATE_SERVER_URL="http://$API_HOSTPORT" exec node build/index.js'
+    healthCheckPath: /login
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Also passed to the Docker build as a build arg (the dashboard bakes it in at build time).
+      - key: PUBLIC_IS_SELFHOSTED
+        value: 'false'
+      - key: API_HOSTPORT
+        fromService:
+          type: web
+          name: digit-talent-api
+          property: hostport
+      - key: PRIVATE_SERVER_KEY
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: PRIVATE_SERVER_KEY
+      # Public URL of the dashboard, e.g. https://app.example.com (same value as the API's DASHBOARD_ORIGIN)
+      - key: ORIGIN
+        sync: false
+      # Root domain whose subdomains are schools, e.g. example.com for acme.example.com
+      - key: PRIVATE_APP_HOST
+        sync: false
+      - key: PRIVATE_APP_SUBDOMAINS
+        value: app
+
+  - type: worker
+    runtime: docker
+    name: digit-talent-workers
+    dockerfilePath: docker/Dockerfile.jobs
+    plan: starter
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: digit-talent-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: digit-talent-redis
+          property: connectionString
+      - key: GOOGLE_API_KEY
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: GOOGLE_API_KEY
+      - key: SMTP_HOST
+        value: smtp-relay.brevo.com
+      - key: SMTP_PORT
+        value: '587'
+      - key: SMTP_USER
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: SMTP_USER
+      - key: SMTP_PASSWORD
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: SMTP_PASSWORD
+      - key: SMTP_SENDER
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: SMTP_SENDER
+      - key: OBJECT_STORAGE_ENDPOINT
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: OBJECT_STORAGE_ENDPOINT
+      - key: OBJECT_STORAGE_PUBLIC_ENDPOINT
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: OBJECT_STORAGE_PUBLIC_ENDPOINT
+      - key: OBJECT_STORAGE_ACCESS_KEY_ID
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: OBJECT_STORAGE_ACCESS_KEY_ID
+      - key: OBJECT_STORAGE_SECRET_ACCESS_KEY
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: OBJECT_STORAGE_SECRET_ACCESS_KEY
+      - key: OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL
+        fromService:
+          type: web
+          name: digit-talent-api
+          envVarKey: OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL
+
+  - type: keyvalue
+    name: digit-talent-redis
+    plan: starter
+    maxmemoryPolicy: noeviction
+    ipAllowList: []
+
+databases:
+  - name: digit-talent-postgres
+    plan: basic-256mb

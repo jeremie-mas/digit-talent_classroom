@@ -1,18 +1,17 @@
-<a href="https://classroomio.com/">
-  <img alt="ClassroomIO is a no-code tool that allows you build and scale your online bootcamp with ease." src="https://raw.githubusercontent.com/classroomio/classroomio/main/apps/website/static/classroomio-opengraph-image.jpg" />
-  <h1 align="center">ClassroomIO.com</h1>
+<a href="https://digit-talent.com/">
+  <h1 align="center">digit-talent.com</h1>
   <p align="center">
     The Open Source Learning Management System for Companies
     <br />
-    <a href="https://classroomio.com">Website</a>  |  <a href="https://dub.sh/ciodiscord">Join Discord community</a>
+    <a href="https://digit-talent.com">Website</a>  |  <a href="https://dub.sh/ciodiscord">Join Discord community</a>
   </p>
 </a>
 
-## ✨ About ClassroomIO.com
+## ✨ About digit-talent.com
 
-<img alt="ClassroomIO Courses page" src="https://assets.cdn.clsrio.com/www/home/ai-course-builder.jpeg" />
+<img alt="digit-talent Courses page" src="https://assets.cdn.clsrio.com/www/home/ai-course-builder.jpeg" />
 
-ClassroomIO is an open source LMS for companies. Run compliance/employee training, customer education, and partner certification cohorts — all from one platform. Self-host it on your own infrastructure or use the cloud version.
+digit-talent is an open source LMS for companies. Run compliance/employee training, customer education, and partner certification cohorts — all from one platform. Self-host it on your own infrastructure or use the cloud version.
 
 ### Who It's For
 
@@ -41,28 +40,28 @@ ClassroomIO is an open source LMS for companies. Run compliance/employee trainin
 
 **Integrations & Developer Tools**
 - **REST API + Webhooks** — enroll users, trigger automations, receive events (`certificate.issued`, `enrollment.completed`, and more)
-- **MCP server** — `@classroomio/mcp` on npm for AI-native integrations
+- **MCP server** — `@digit-talent/mcp` on npm for AI-native integrations
 - **Embeddable widget** — embed your course catalog on any website
 
 **Platform**
 - **Fully open source** — self-host the entire stack on your own servers
 
-For what's coming next, see the [public roadmap](https://classroomio.com/roadmap).
+For what's coming next, see the [public roadmap](https://digit-talent.com/roadmap).
 
 ## Built With
 
-- [SvelteKit](https://kit.svelte.dev/?ref=classroomio.com)
+- [SvelteKit](https://kit.svelte.dev/?ref=digit-talent.com)
 - [Hono](https://hono.dev/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [Better Auth](https://www.better-auth.com/)
-- [TailwindCSS](https://tailwindcss.com/?ref=classroomio.com)
+- [TailwindCSS](https://tailwindcss.com/?ref=digit-talent.com)
 
 ## Get a Demo
 
-You can book a quick 15 min demo to see if ClassroomIO is a good fit for you
+You can book a quick 15 min demo to see if digit-talent is a good fit for you
 
-<a href="https://cal.com/classroomio/demo">
-  <img src="https://cal.com/book-with-cal-dark.svg" alt="Book a Call with ClassroomIO.com">
+<a href="https://cal.com/digit-talent/demo">
+  <img src="https://cal.com/book-with-cal-dark.svg" alt="Book a Call with digit-talent.com">
 </a>
 
 <!-- GETTING STARTED -->
@@ -73,7 +72,7 @@ To get a local copy up and running, please follow these simple steps.
 
 ### Prerequisites
 
-Here is what you need to be able to run ClassroomIO.com
+Here is what you need to be able to run digit-talent.com
 
 - **[Node.js](https://nodejs.org/)** (Version: >=20.19.3) — _required_
 - **[pnpm](https://pnpm.io/installation)** (v10) — _required_; the package scripts call `pnpm` directly, so npm/yarn are not substitutes
@@ -81,148 +80,42 @@ Here is what you need to be able to run ClassroomIO.com
 
 ### Project Structure
 
-This repo is a monorepo that consists of these primary apps:
-
-1. `website`: The landing page of ClassroomIO hosted [here](https://classroomio.com)
-2. `api`: The api service that handles PDF, video processing, Emailing and Notifications.
-3. `dashboard`: The web application that runs the learning management system hosted [here](https://app.classroomio.com).
-4. `docs`: Official documentation of ClassroomIO hosted [here](https://classroomio.com/docs)
-
-The repository also contains shared packages under `packages/` (for example `packages/db`, `packages/utils`, and `packages/ui`).
+```
+apps/
+  api/            Hono API (auth, courses, media, emails, AI agent)        → :3002
+  dashboard/      SvelteKit LMS — admin dashboard + student app            → :5173
+  jobs/           BullMQ background workers (media, emails, notifications)
+  embeds/         Embeddable widgets (course catalog, question-type picker)
+  tenant-router/  Cloudflare Worker routing tenant subdomains / custom domains
+packages/
+  db/             Drizzle schema, migrations, queries, seed
+  core/ utils/    Shared config, env access, validation schemas
+  ui/             Svelte component library (Tailwind, `ui:` prefix)
+  email/ jobs/    Email templates, job queue definitions
+  ai-assistant/ analytics/ certificates/ question-types/ mcp/ storybook/ tsconfig/
+docker/           Dockerfiles + self-hosting guide
+prd/              Product specs
+scripts/          Repo tooling (bootstrap, formatting, postinstall)
+```
 
 ## Development
 
-### Local Setup
+### Quick start
 
-> **Before you start:** make sure **pnpm** and **Docker** are installed (see
-> [Prerequisites](#prerequisites)). New to the project? Read
-> [`DEV_SETUP_NOTES.md`](DEV_SETUP_NOTES.md) first — it's a full step-by-step
-> walkthrough with a troubleshooting reference for the errors you're likely to hit.
+```bash
+git clone https://github.com/jeremie-mas/digit-talent_classroom.git
+cd digit-talent_classroom
+nvm install && nvm use   # Node 20.19.3 from .nvmrc
+pnpm i
+pnpm bootstrap           # .env files, Postgres + Redis (Docker), schema + demo data, shared builds
+pnpm dev                 # api + jobs + dashboard + ui watcher in one terminal
+```
 
-1. Fork the repo, then clone it:
+Then open [http://localhost:5173/login](http://localhost:5173/login) and sign in with `admin@test.com` / `123456`.
 
-   ```bash
-   git clone https://github.com/classroomio/classroomio.git
-   ```
-
-2. Go to project folder:
-
-   ```bash
-   cd classroomio
-   ```
-
-3. Set up Node (using `nvm`):
-
-   ```bash
-   nvm use
-   ```
-
-   You first might need to install the specific version and then use it:
-
-   ```bash
-   nvm install && nvm use
-   ```
-
-   You can install nvm from [here](https://github.com/nvm-sh/nvm).
-
-4. Install dependencies:
-
-   ```bash
-   pnpm i
-   ```
-
-5. Set up your `.env` files:
-
-   Each app reads its **own** `.env`. In `apps/api` and `apps/dashboard`, duplicate
-   `.env.example` to `.env` and fill the values below (host ports). The secret values are
-   placeholders — **generate each one** with `openssl rand -hex 32` rather than copying
-   the example text. The two `PRIVATE_SERVER_KEY` values **must match** — they
-   authenticate the dashboard's server-to-server calls to the API, so generate it once
-   and paste the same value into both files.
-
-   - `apps/api/.env`:
-
-     ```bash
-     DATABASE_URL="postgresql://postgres:postgres@localhost:5432/classroomio"
-     REDIS_URL="redis://localhost:6379"
-     PUBLIC_SERVER_URL="http://localhost:3002"
-     TRUSTED_ORIGINS="http://localhost:5173"        # the dashboard dev origin
-     BETTER_AUTH_SECRET="<generate-with-openssl-rand-hex-32>"
-     PRIVATE_SERVER_KEY="<generate-with-openssl-rand-hex-32>"   # generate once; use the SAME value in the dashboard
-     DASHBOARD_ORIGIN="http://localhost:5173"        # optional; used for invite/email links back to the dashboard
-     ```
-
-   - `apps/dashboard/.env`:
-
-     ```bash
-     PUBLIC_SERVER_URL="http://localhost:3002"
-     PRIVATE_SERVER_URL="http://localhost:3002"      # used by the SSR auth proxy — required, or login returns "API upstream not configured"
-     PRIVATE_SERVER_KEY="<generate-with-openssl-rand-hex-32>"   # must match the API (paste the value generated above)
-     PUBLIC_IS_SELFHOSTED=true
-     ```
-
-   - Running the background workers? Also create `apps/jobs/.env` (e.g. `cp apps/api/.env apps/jobs/.env`); it needs `REDIS_URL`. The `packages/db/.env` used by the DB scripts is set up in step 6.
-   - Optional for self-hosted Enterprise-only features (SSO, token-auth, no-tracking): set `LICENSE_KEY` in `apps/api/.env`.
-   - Optional upload size limits: set matching `UPLOAD_MAX_*_MB` values in **both** `apps/api/.env` and `apps/dashboard/.env` (see `apps/api/.env.example`). Defaults are 5 MB documents, 2 MB assignment files, 800 MB videos.
-
-6. Start local infrastructure for API (Postgres + Redis) and seed the DB:
-
-   ```bash
-   docker compose -f docker-compose.yaml up -d postgres redis
-   cp packages/db/.env.example packages/db/.env   # one-time (Windows: Copy-Item)
-   pnpm --filter @cio/db db:setup:seed
-   ```
-
-   - Connect with `DATABASE_URL=postgresql://postgres:postgres@localhost:5432/classroomio`
-   - Connect with `REDIS_URL=redis://localhost:6379`
-   - `db:setup:seed` creates the schema and seeds demo data once Postgres is up. The db scripts run with their own working directory, so they read `DATABASE_URL` from `packages/db/.env` (not `apps/api/.env`).
-
-7. (Optional) Start MinIO locally for object storage (media/documents):
-
-   ```bash
-   docker compose -f docker-compose.yaml --profile minio up -d minio minio-init
-   ```
-
-   - Console: http://localhost:9001 (user/pass default `minioadmin` / `minioadmin`)
-   - S3 endpoint: http://localhost:9000
-   - Buckets created by `minio-init`: `videos`, `documents`, `media`
-   - Add to `apps/api/.env` when using MinIO locally:
-     - `OBJECT_STORAGE_ENDPOINT=http://localhost:9000`
-     - `OBJECT_STORAGE_PUBLIC_ENDPOINT=http://localhost:9000`
-     - `OBJECT_STORAGE_ACCESS_KEY_ID=minioadmin`
-     - `OBJECT_STORAGE_SECRET_ACCESS_KEY=minioadmin`
-     - `OBJECT_STORAGE_FORCE_PATH_STYLE=true`
-     - `OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL=http://localhost:9000/media`
-
-8. Run the local app services in separate terminals:
-
-   ```bash
-   pnpm api:dev
-   ```
-
-   ```bash
-   pnpm dashboard:dev
-   ```
-
-   - If you see `Failed to resolve entry for package "@cio/..."`, the shared workspace packages haven't been built yet (their `dist/` is missing). Build them once with `pnpm build`, then re-run the dev commands.
-
-9. Default local URLs:
-
-   - `api`: [http://localhost:3002](http://localhost:3002)
-   - `dashboard`: [http://localhost:5173](http://localhost:5173)
-
-10. Optional: run other apps:
-
-   - **website**: `pnpm website:dev`
-   - **docs**: `pnpm dev --filter=@cio/docs`
-
-11. Login into `dashboard`:
-
-    - Visit [http://localhost:5173/login](http://localhost:5173/login)
-    - Enter email: `admin@test.com`
-    - Enter password: `123456`
-
-    To learn more about how to login with a dummy account, [go here.](https://classroomio.com/docs/contributor-guides/demo-accounts)
+- `pnpm bootstrap` is safe to re-run: it only fills `.env` keys that are missing and never overwrites your values. Use `pnpm bootstrap --no-seed` to skip demo data.
+- Prefer separate terminals? `pnpm api:dev` (API + workers) and `pnpm dashboard:dev` (dashboard + UI watcher).
+- Manual setup, ports, optional services (MinIO, email) and troubleshooting: [`DEV_SETUP_NOTES.md`](DEV_SETUP_NOTES.md).
 
 ### Enabling the AI Course Assistant
 
@@ -237,20 +130,33 @@ ANTHROPIC_API_KEY=sk-ant-... # supported in code; not currently in the picker UI
 
 Notes:
 - The `GET /agent/status` endpoint flips to `enabled: true` as soon as any of those keys is set, which is what the dashboard checks before showing the AI button on a course.
-- Each chat request sends the user-selected `model` (persisted in `localStorage` as `classroomio-ai-chat-model`). The API resolves the provider for that model (`packages/utils/src/agent-models`) and returns 503 `AI_NOT_CONFIGURED` if that provider's key is missing.
+- Each chat request sends the user-selected `model` (persisted in `localStorage` as `digit-talent-ai-chat-model`). The API resolves the provider for that model (`packages/utils/src/agent-models`) and returns 503 `AI_NOT_CONFIGURED` if that provider's key is missing.
 - Optional Tinybird observability: set `TINYBIRD_TOKEN` (and optionally `TINYBIRD_BASE_URL`) in `apps/api/.env`. Events are silently skipped when the token is absent.
 - More detail on architecture, tools, and routes lives in [`prd/ai-course-assistant [DONE]/README.md`](prd/ai-course-assistant%20[DONE]/README.md).
 
-### Docker Compose (Full Stack)
+### Everything in Docker (one command)
 
 ```bash
-cp .env.example .env   # copy env template, edit for your domain
-./run-docker-full-stack.sh
+pnpm docker        # builds and starts Postgres, Redis, MinIO, API, dashboard and workers
+pnpm docker:logs   # follow the logs
+pnpm docker:down   # stop everything (data is kept)
 ```
 
-The script reads root `.env` via `docker compose --env-file .env` and auto-generates a secure `PRIVATE_SERVER_KEY` (and `BETTER_AUTH_SECRET`) when missing.
+Digit Talent runs as a **multi-school platform**: a super admin creates the schools (organizations) and appoints their admins; each school's admins only manage their own school.
 
-See [`.env.example`](.env.example) for the full list of environment variables with required/optional grouping, and [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) for the complete Docker self-hosting guide. To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env` — see the [docs](https://docs.classroomio.com/docs/self-hosted/docker#optional--upload-file-size-limits).
+1. Put your email in `SUPER_ADMIN_EMAILS` in the root `.env` (e.g. `SUPER_ADMIN_EMAILS=you@example.com`).
+2. Run `pnpm docker`, then `pnpm docker:logs`: the API prints an activation link for that email ("Super admin …: set the password at …"). Open it and choose your password.
+3. You land on the super admin console (`/platform`): create a school, name its admin, or open it yourself with **Manage this school**.
+
+The first run builds the images from source and takes several minutes; later runs reuse them.
+
+- `pnpm docker` creates the root `.env` from `.env.example` and generates the secrets and MinIO credentials once; your own values are never overwritten.
+- An existing account whose email is added to `SUPER_ADMIN_EMAILS` later becomes super admin at the next API start.
+- There is no public sign-up: people use **Request access** on the login page, a school admin approves them, and they receive an activation link (also shown to the admin, for when email is not configured).
+- For a single self-hosted school instead, set `PUBLIC_IS_SELFHOSTED=true` (the first account still comes from `SUPER_ADMIN_EMAILS`).
+- It shares Postgres and its data with `pnpm bootstrap`/`pnpm dev`, so you can switch between the two modes.
+
+For a server deployment, see [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.md) and [`.env.example`](.env.example) (full list of variables). To raise upload caps (documents, videos, assignment files), set the `UPLOAD_MAX_*_MB` vars in `.env`.
 
 ## Publishing
 
@@ -259,4 +165,4 @@ When cutting releases for hosted assets or the npm MCP package, run:
 - **Storybook** — `pnpm --filter @cio/storybook storybook:publish`
 - **Course widget embed** — `pnpm --filter @cio/embeds embeds:publish`
 - **Question type picker** — `pnpm --filter @cio/embeds embeds:publish` (same script builds and uploads both embeds)
-- **MCP (`@classroomio/mcp`)** — bump the version in `packages/mcp/package.json`, then `pnpm mcp:build` and `pnpm --filter @classroomio/mcp publish`
+- **MCP (`@digit-talent/mcp`)** — bump the version in `packages/mcp/package.json`, then `pnpm mcp:build` and `pnpm --filter @digit-talent/mcp publish`

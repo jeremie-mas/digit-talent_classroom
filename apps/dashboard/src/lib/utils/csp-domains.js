@@ -5,7 +5,7 @@
 const saasDefaults = {
   scriptSrc: [
     'https://assets.cdn.clsrio.com',
-    'https://embed.classroomio.com',
+    'https://embed.digit-talent.com',
     'https://cdnjs.cloudflare.com',
     'https://*.posthog.com',
     'https://*.senja.io',
@@ -23,13 +23,13 @@ const saasDefaults = {
     'https://fonts.googleapis.com'
   ],
   connectSrc: [
-    'https://*.classroomio.com',
-    'https://classroomio.com',
-    'https://app.classroomio.com',
-    'https://api.classroomio.com',
-    'https://pgrest.classroomio.com',
-    'https://play.classroomio.com',
-    'wss://*.classroomio.com',
+    'https://*.digit-talent.com',
+    'https://digit-talent.com',
+    'https://app.digit-talent.com',
+    'https://api.digit-talent.com',
+    'https://pgrest.digit-talent.com',
+    'https://play.digit-talent.com',
+    'wss://*.digit-talent.com',
     'https://assets.cdn.clsrio.com',
     'https://cdn.plyr.io',
     'https://*.posthog.com',

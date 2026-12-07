@@ -9,7 +9,7 @@
  *
  * Env:
  * - `DATABASE_URL` — connection string (default source).
- * - `PGDUMP_URL` — overrides `DATABASE_URL` (use Supabase **direct** Postgres `5432` if pooler rejects dump).
+ * - `PGDUMP_URL` — overrides `DATABASE_URL` (use Supabase **direct** Postgres `5433` if pooler rejects dump).
  * - `PG_DUMP_BIN` — path to `pg_dump` executable (defaults to `pg_dump` on `PATH`).
  * - `PG_DUMP_FORMAT=plain` — SQL text `.sql`; default is custom `-Fc` `.dump` (`pg_restore` compatible).
  */

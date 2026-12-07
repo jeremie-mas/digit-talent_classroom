@@ -22,6 +22,8 @@ import { courseRouter } from '@api/routes/course';
 import { dashAnalyticsRouter } from '@api/routes/dash';
 import { domainRouter } from '@api/routes/domain/domain';
 import { internalRouter } from '@api/routes/internal';
+import { platformRouter } from '@api/routes/platform';
+import { accessRequestRouter } from '@api/routes/access-request';
 import { inviteRouter } from '@api/routes/invite';
 import { jobsRouter } from '@api/routes/jobs';
 import { licenseRouter } from '@api/routes/license';
@@ -107,7 +109,7 @@ export const app = new Hono()
   // Routes
   .get('/', (c) =>
     c.json({
-      message: `"Welcome to Classroomio.com API - docs are at ${API_SERVER_URL}/docs"`
+      message: `"Welcome to digit-talent.com API - docs are at ${API_SERVER_URL}/docs"`
     })
   )
   .use('/api/auth/sign-up/*', signupGuard)
@@ -255,6 +257,8 @@ export const app = new Hono()
   .route('/unsplash', unsplashRouter)
   .route('/widgets', publicWidgetsRouter)
   .route('/internal', internalRouter)
+  .route('/platform', platformRouter)
+  .route('/access-request', accessRequestRouter)
   .route('/agent', agentRouter)
 
   // Error handling

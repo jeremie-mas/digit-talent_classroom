@@ -20,7 +20,7 @@
   import { showUserJotWidget } from '$lib/utils/services/userjot';
   import { ROLE } from '@cio/utils/constants';
 
-  const SUPPORT_EMAIL = 'help@digit-talent.com';
+  const SUPPORT_EMAIL = 'help@digitTalent.com';
   const DOCS_URL = 'https://www.digit-talent.com';
 
   const sidebar = useSidebar();

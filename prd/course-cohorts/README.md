@@ -6,7 +6,7 @@ Enable instructors to run a single course with multiple independent groups of le
 
 ## Problem Statement
 
-Currently, ClassroomIO has a 1:1 relationship between a course and its membership group. If an instructor wants to run the same training for a new batch of students, they must clone the entire course. This leads to:
+Currently, digit-talent has a 1:1 relationship between a course and its membership group. If an instructor wants to run the same training for a new batch of students, they must clone the entire course. This leads to:
 - Content duplication and drift between copies
 - No unified view of all batches running under one course
 - No way to deactivate a past batch while keeping content accessible for new ones
@@ -565,12 +565,12 @@ File: `apps/dashboard/src/lib/features/course/utils/types.ts`
 Add:
 
 ```typescript
-export type ListCohortsRequest = typeof classroomio.course[':courseId']['cohort']['$get'];
-export type CreateCohortRequest = typeof classroomio.course[':courseId']['cohort']['$post'];
-export type UpdateCohortRequest = typeof classroomio.course[':courseId']['cohort'][':cohortId']['$put'];
-export type EnableCohortsRequest = typeof classroomio.course[':courseId']['cohort']['enable']['$post'];
-export type DeactivateCohortRequest = typeof classroomio.course[':courseId']['cohort'][':cohortId']['deactivate']['$post'];
-export type CohortAnalyticsRequest = typeof classroomio.course[':courseId']['cohort'][':cohortId']['analytics']['$get'];
+export type ListCohortsRequest = typeof digitTalent.course[':courseId']['cohort']['$get'];
+export type CreateCohortRequest = typeof digitTalent.course[':courseId']['cohort']['$post'];
+export type UpdateCohortRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['$put'];
+export type EnableCohortsRequest = typeof digitTalent.course[':courseId']['cohort']['enable']['$post'];
+export type DeactivateCohortRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['deactivate']['$post'];
+export type CohortAnalyticsRequest = typeof digitTalent.course[':courseId']['cohort'][':cohortId']['analytics']['$get'];
 
 export type ListCohortsSuccess = Extract<InferResponseType<ListCohortsRequest>, { success: true }>;
 export type Cohort = ListCohortsSuccess['data'][number];

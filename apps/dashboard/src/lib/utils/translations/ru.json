@@ -446,6 +446,16 @@
         "post_created": "Сообщение успешно создано",
         "post_updated": "Сообщение успешно обновлено"
       }
+    },
+    "platform": {
+      "organization_created": "Organization created",
+      "admin_granted": "Admin access granted",
+      "admin_invited": "Account created: an activation link was sent",
+      "admin_removed": "Admin removed"
+    },
+    "access_request": {
+      "approved": "Request approved",
+      "rejected": "Request rejected"
     }
   },
   "explore": {
@@ -1212,7 +1222,7 @@
           "audit_actor": "Актер",
           "audit_ip": "ИП",
           "scan_qr": "Сканировать QR-код",
-          "classroomio_brand": "КлассIO.com",
+          "digit-talent_brand": "КлассIO.com",
           "snackbar_invite_link_copied": "Ссылка для приглашения скопирована.",
           "snackbar_invite_link_regenerated": "Создана новая ссылка для приглашения.",
           "snackbar_failed_generate_link": "Не удалось создать ссылку для приглашения.",
@@ -1413,6 +1423,10 @@
             "auto_graded_badge": "Auto-grade",
             "manual_grading_required_badge": "Manual grading required",
             "points_required_auto_grade": "Points must be greater than 0 for auto-graded exercises.",
+            "explanation_label": "Объяснение проверки",
+            "explanation_helper": "Показывается учащимся только после отправки ответов.",
+            "explanation_placeholder": "Объясните, почему ответ правильный.",
+            "explanation_title": "Объяснение — Вопрос {question}",
             "analytics": {
               "submissions": "Материалы",
               "individual": {
@@ -2366,7 +2380,7 @@
     },
     "creator": {
       "heading": "Какой курс вы хотите создать?",
-      "placeholder": "Попросите ClassroomIO создать для вас курс...",
+      "placeholder": "Попросите digit-talent создать для вас курс...",
       "type": {
         "self_paced": "Самостоятельный темп",
         "live_class": "Живой урок"
@@ -2644,7 +2658,7 @@
         "save": "Сохранить",
         "your_domain": "Ваш домен",
         "custom_domain_error": "Вы не можете добавить домен верхнего уровня в качестве личного домена. Вместо этого используйте поддомен, например «courses.[вашсайт].com» или «www.[вашсайт].com».",
-        "custom_domain_not_classroomio": "Домен не может содержать «classroomio»",
+        "custom_domain_not_digit-talent": "Домен не может содержать «digit-talent»",
         "custom_domain_success": "Персональный домен успешно добавлен",
         "dns_description": "Чтобы продолжить, установите следующую запись у своего DNS-провайдера:",
         "dns_type": "Тип",
@@ -2719,12 +2733,12 @@
     "goto": "Перейти к",
     "courses": "Курсы",
     "home": "Главная",
-    "classroomio_home": "КлассIO Главная страница",
+    "digit-talent_home": "КлассIO Главная страница",
     "dashboard": "Панель управления",
     "discussion": "Обсуждение",
     "people": "Люди",
     "goto_lms": "Перейти в СДО",
-    "goto_home": "Перейти на главную страницу ClassroomIO",
+    "goto_home": "Перейти на главную страницу digit-talent",
     "login": "Войти",
     "signup": "Зарегистрироваться",
     "redirecting": "Перенаправление",
@@ -2825,10 +2839,11 @@
     "cohorts": "Когорты",
     "upgrade_now": "Обновите сейчас",
     "upgrade_students": "{studentCount} из {studentLimit} студентов",
-    "upgrade_left": "{count} осталось"
+    "upgrade_left": "{count} осталось",
+    "access_requests": "Запросы на доступ"
   },
   "media_manager": {
-    "page_title": "Медиа-менеджер — ClassroomIO",
+    "page_title": "Медиа-менеджер — digit-talent",
     "heading": "Медиа-менеджер",
     "empty": "Активы не найдены",
     "usage": {
@@ -2972,6 +2987,10 @@
     }
   },
   "settings": {
+    "groups": {
+      "account": "Мой аккаунт",
+      "billing_ai": "Оплата и ИИ"
+    },
     "heading": "Настройки",
     "billing": {
       "sub_title": "Платежные реквизиты",
@@ -2980,7 +2999,7 @@
       "provider": "Мы используем Polar, чтобы управлять вашими платежами.",
       "open_billing": "Открыть биллинг",
       "error": "Произошла ошибка при открытии счета.",
-      "page_subtitle": "Your plan, billing portal, and how you pay for ClassroomIO.",
+      "page_subtitle": "Your plan, billing portal, and how you pay for digit-talent.",
       "ai_credits": "AI credits",
       "ai_tokens_used": "AI credits использовано в этом месяце",
       "ai_bonus_credits": "доступны bonus AI credits"
@@ -2988,7 +3007,7 @@
     "integrations": {
       "heading": "Телеграмма",
       "sub_heading": "Подключите свою учетную запись к Telegram, чтобы получать уведомления о любых изменениях в приложении.",
-      "step_authenticate": "Шаг 1. Подтвердите свою учетную запись с помощью бота ClassroomIO.",
+      "step_authenticate": "Шаг 1. Подтвердите свою учетную запись с помощью бота digit-talent.",
       "open_bot_button": "Открыть бот",
       "step_chatId": "Шаг 2. Введите идентификатор чата, предоставленный вам ботом.",
       "connect_button": "Подключиться",
@@ -3308,7 +3327,7 @@
       "gallery": {
         "heading": "Популярные темы",
         "description": "Создан с использованием основных функций, которые можно легко настроить — кодирование не требуется.",
-        "by_classroomio": "от ClassroomIO",
+        "by_digit-talent": "от digit-talent",
         "add": "Добавить",
         "upgrade": "Обновление",
         "apply_theme": "Применить тему",
@@ -3386,7 +3405,7 @@
         "accepted": "Принято:",
         "validation_error": "Размер файла превышает максимальный предел:"
       },
-      "page_subtitle": "Your name, email, and how you appear wherever you work in ClassroomIO."
+      "page_subtitle": "Your name, email, and how you appear wherever you work in digit-talent."
     },
     "tabs": {
       "profile_tab": "Профиль",
@@ -3694,7 +3713,9 @@
       "title": "Регистрация отключена",
       "invite_only_message": "Регистрация возможна только по приглашению. Пожалуйста, используйте ссылку-приглашение для создания учетной записи.",
       "go_to_login": "Перейти к входу"
-    }
+    },
+    "no_access_yet": "Ещё нет доступа?",
+    "request_access": "Запросить доступ"
   },
   "app": {
     "search": {
@@ -3728,6 +3749,7 @@
     "save": "Сохранить"
   },
   "welcome_modal": {
+    "title": "Добро пожаловать",
     "we_at": "Мы в",
     "small_team": "— это небольшая команда с большой миссией предоставить преподавателям отличное программное обеспечение, которое поможет им изменить жизнь людей. Образование — это самый мощный дар, который вы можете подарить кому-либо, и имеет смысл предоставить вам все необходимые инструменты, чтобы дать этот ДАР большему количеству людей.",
     "thank_you": "Спасибо, что выбрали нас",
@@ -3750,7 +3772,12 @@
     "what_brings": "Что привело вас к",
     "how": "Как вы узнали о нас?",
     "back": "Назад",
-    "continue": "Продолжить"
+    "continue": "Продолжить",
+    "no_access": {
+      "title": "Пока нет организаций",
+      "description": "Your account ({email}) doesn’t belong to any school yet. Ask your school’s administrator to add you, then sign in again.",
+      "logout": "Выйти"
+    }
   },
   "new_course_modal": {
     "live_class_label": "Живой урок",
@@ -3821,7 +3848,7 @@
     "snackbar_error": "ошибка при отправке кода"
   },
   "public_courses": {
-    "page_title": "Курсы - ClassroomIO",
+    "page_title": "Курсы - digit-talent",
     "heading": "Курсы",
     "subtitle": "Просмотреть все опубликованные курсы",
     "clear_filters": "Очистить фильтры",
@@ -3898,7 +3925,7 @@
   },
   "invite": {
     "organization": {
-      "page_title": "Присоединяйтесь к {orgName} в ClassroomIO.",
+      "page_title": "Присоединяйтесь к {orgName} в digit-talent.",
       "invitation_student": "Вас пригласили в {orgName} в качестве ученика.",
       "invitation_teacher": "Вас пригласили в {orgName} в качестве преподавателя.",
       "invitation_admin": "Вас пригласили в {orgName} в качестве администратора.",
@@ -3917,7 +3944,7 @@
       }
     },
     "link": {
-      "page_title": "Присоединяйтесь к {orgName} в ClassroomIO.",
+      "page_title": "Присоединяйтесь к {orgName} в digit-talent.",
       "invitation_student": "Вас пригласили присоединиться к {orgName} в качестве студента.",
       "invitation_teacher": "Вас пригласили присоединиться к {orgName} в качестве преподавателя.",
       "invitation_admin": "Вас пригласили присоединиться к {orgName} в качестве администратора.",
@@ -3937,21 +3964,21 @@
       "setup": {
         "title": "Настройка клиента",
         "description": "Используйте один ключ на уровне организации для каждой интеграции. Если ключ заменен или отозван, клиент перестает работать до тех пор, пока не будет настроен новый секрет.",
-        "claude_code_description": "Регистрирует `@classroomio/mcp` в Claude Code, используя сгенерированный ключ на уровне организации.",
-        "codex_description": "Добавляет сервер ClassroomIO MCP в Кодекс с тем же ключом на уровне организации.",
+        "claude_code_description": "Регистрирует `@digit-talent/mcp` в Claude Code, используя сгенерированный ключ на уровне организации.",
+        "codex_description": "Добавляет сервер digit-talent MCP в Кодекс с тем же ключом на уровне организации.",
         "cursor_description": "Вставьте это в `~/.cursor/mcp.json` или в конфигурацию MCP вашей рабочей области.",
         "opencode_description": "Добавьте это в `opencode.json` в корне проекта или в `~/.config/opencode/opencode.json`."
       },
       "keys": {
         "title": "Ключи MCP",
-        "description": "Эти ключи аутентифицируют текущую организацию, когда клиент MCP вызывает ClassroomIO через @classroomio/mcp.",
+        "description": "Эти ключи аутентифицируют текущую организацию, когда клиент MCP вызывает digit-talent через @digit-talent/mcp.",
         "generate": "Создать ключ MCP",
         "secret_once": "Этот секрет раскрывается один раз. Скопируйте его в свой клиент MCP сейчас.",
         "modal": {
           "title": "Create MCP key",
           "description": "Choose a name for this MCP key before it is generated.",
           "name_label": "Key name",
-          "name_placeholder": "ClassroomIO OpenCode",
+          "name_placeholder": "digit-talent OpenCode",
           "cancel": "Cancel",
           "save": "Create key"
         }
@@ -3967,17 +3994,17 @@
         "rate_limits_description": "Запросы на чтение/запись/публикацию разрешены в минуту.",
         "used_label": "Использовано:"
       },
-      "page_subtitle": "Connect AI tools to ClassroomIO with org-scoped keys you can rotate anytime."
+      "page_subtitle": "Connect AI tools to digit-talent with org-scoped keys you can rotate anytime."
     },
     "api": {
-      "subtitle": "Manage API keys to integrate with the ClassroomIO public API.",
+      "subtitle": "Manage API keys to integrate with the digit-talent public API.",
       "keys": {
         "title": "API keys",
-        "description": "These keys authenticate the current organization when calling the ClassroomIO public API.",
+        "description": "These keys authenticate the current organization when calling the digit-talent public API.",
         "generate": "Generate API key",
         "secret_once": "This secret is shown once. Copy it and store it securely.",
         "empty_title": "No API keys yet",
-        "empty_description": "Create the first org-scoped API key to use the ClassroomIO public API.",
+        "empty_description": "Create the first org-scoped API key to use the digit-talent public API.",
         "modal": {
           "title": "Create API key",
           "description": "Choose a name for this API key before it is generated.",
@@ -4031,7 +4058,7 @@
       "disabled_description": "Только администраторы организации могут создавать, менять или отзывать ключи автоматизации. Учителя могут ознакомиться с инструкциями по настройке здесь."
     },
     "zapier": {
-      "page_subtitle": "Automate ClassroomIO with thousands of apps through Zapier. Coming soon."
+      "page_subtitle": "Automate digit-talent with thousands of apps through Zapier. Coming soon."
     }
   },
   "ai_assistant": {
@@ -4267,7 +4294,7 @@
       "border_radius": "Радиус границы",
       "font_family": "Семейство шрифтов",
       "font_scale": "Шкала размера шрифта",
-      "show_powered_by": "Показать брендинг Classroomio",
+      "show_powered_by": "Показать брендинг digit-talent",
       "custom_css": "Пользовательский CSS",
       "custom_css_locked": "Обновите, чтобы включить пользовательский CSS.",
       "embed_code": "Встроить код",
@@ -4888,5 +4915,59 @@
         "cancel": "Отмена"
       }
     }
+  },
+  "platform": {
+    "heading": "Организации",
+    "description": "Create the schools on the platform and choose who administers each of them.",
+    "super_admin": "Super admin",
+    "logout": "Выйти",
+    "create_organization": "Новая организация",
+    "organization_name": "Organization name",
+    "site_name": "Address (site name)",
+    "site_name_help": "Lowercase letters, numbers and hyphens. Used in the school’s web address.",
+    "first_admin_email": "First admin email (optional)",
+    "first_admin_help": "An existing account is added right away; otherwise an invitation is sent by email.",
+    "cancel": "Отмена",
+    "create": "Создать",
+    "admins": "Администраторы",
+    "no_admins": "No admin yet.",
+    "pending_invite": "Invitation sent",
+    "remove_admin": "Remove this admin",
+    "admin_email_placeholder": "admin@school.com",
+    "add_admin": "Добавить администратора",
+    "member_counts": "{admins} admins · {tutors} tutors · {students} learners",
+    "empty_title": "Пока нет организаций",
+    "empty_description": "Create the first school on the platform and name its admin.",
+    "manage_organization": "Управлять этой школой"
+  },
+  "interface_switcher": {
+    "learner_view": "Вид ученика",
+    "learner_view_hint": "Посмотреть школу глазами ученика",
+    "administration": "Администрирование",
+    "platform_console": "Консоль платформы"
+  },
+  "access_request": {
+    "title": "Запросить доступ",
+    "description": "Choose your school and introduce yourself. Its administrators will create your access.",
+    "school": "Школа",
+    "school_placeholder": "Choose a school",
+    "fullname": "Full name",
+    "message": "Message (optional)",
+    "message_placeholder": "Your role, your team, why you need access…",
+    "submit": "Отправить запрос",
+    "sent_title": "Request sent",
+    "sent_description": "The school’s administrators will review it. If it is approved, you will receive an email at {email} to activate your account.",
+    "admin_heading": "Запросы на доступ",
+    "admin_description": "People asking to join your school. Approve them with a role, or reject them.",
+    "role_student": "Ученик",
+    "role_tutor": "Преподаватель",
+    "role_admin": "Admin",
+    "approve": "Принять",
+    "reject": "Отклонить",
+    "empty_title": "No pending request",
+    "empty_description": "Requests sent from the login page will appear here.",
+    "activation_title": "Activation link",
+    "activation_description": "This person has no password yet. The link was sent by email; you can also pass it on yourself (valid for 7 days).",
+    "copy_link": "Copy link"
   }
 }

@@ -1,4 +1,4 @@
-import { BaseApi, classroomio } from '$lib/utils/services/api';
+import { BaseApi, digitTalent } from '$lib/utils/services/api';
 import {
   currentOrg,
   getAppOrigin,
@@ -18,19 +18,21 @@ import { authClient } from '$lib/utils/services/auth/client';
 import { get } from 'svelte/store';
 import { goto } from '$app/navigation';
 import { handleLocaleChange } from '$lib/utils/functions/translations';
+import { LAST_ORG_SITENAME_COOKIE } from './utils/role-home';
 import { identifyPosthogUser } from '$lib/utils/services/posthog';
 import { identifyUserJotUser } from '$lib/utils/services/userjot';
 import { isOrgStudent, globalStore } from '$lib/utils/store/app';
 import { isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
 import { licenseApi } from '$features/license/api/license.svelte';
 import { logout } from '$lib/utils/functions/logout';
+import { consumeJustSignedIn } from '$features/auth/utils/post-login';
 import { page } from '$app/state';
 import { resolve } from '$app/paths';
 import { setSentryUser } from '$lib/utils/services/sentry';
 import { setTheme } from '$lib/utils/functions/theme';
 import { setupAnalyticsBasedOnLicense } from '$lib/utils/functions/appSetup';
 import shouldRedirectOnAuth from '$lib/utils/functions/routes/shouldRedirectOnAuth';
-import { ROLE } from '@cio/utils/constants';
+import { ROLE, isSuperAdminRole } from '@cio/utils/constants';
 
 type AppSetupParams = AppOrgParams;
 
@@ -151,7 +153,7 @@ class AppInitApi extends BaseApi {
 
   private async fetchAccountData(): Promise<AccountSuccess | undefined> {
     try {
-      const response = await classroomio.account.$get();
+      const response = await digitTalent.account.$get();
       const result = (await response.json()) as AccountResponse;
 
       if (!result?.success) {
@@ -198,7 +200,7 @@ class AppInitApi extends BaseApi {
 
   private async fetchPendingOrgInvite(orgId: string): Promise<PendingOrgInvite | null> {
     try {
-      const response = await classroomio.invite.organization.pending.$get({}, { headers: { 'cio-org-id': orgId } });
+      const response = await digitTalent.invite.organization.pending.$get({}, { headers: { 'cio-org-id': orgId } });
       const result = await response.json();
 
       if (result.success && result.data) {
@@ -213,10 +215,7 @@ class AppInitApi extends BaseApi {
 
   private async autoJoinOnTenantSite(orgId: string): Promise<boolean> {
     try {
-      const response = await classroomio.organization['auto-join'].$post(
-        {},
-        { headers: { 'cio-org-id': orgId } }
-      );
+      const response = await digitTalent.organization['auto-join'].$post({}, { headers: { 'cio-org-id': orgId } });
 
       if (!response.ok) {
         // 403 is expected for invite-only / disabled-signup orgs — the user
@@ -318,7 +317,9 @@ class AppInitApi extends BaseApi {
     currentOrg.set(mergeAccountOrgFromServer(nextOrg));
 
     if (nextOrg.siteName) {
-      localStorage.setItem('classroomio_org_sitename', nextOrg.siteName);
+      localStorage.setItem('digit-talent_org_sitename', nextOrg.siteName);
+      // Same value for the server, which redirects signed-in users from `/` to this org's dashboard
+      document.cookie = `${LAST_ORG_SITENAME_COOKIE}=${encodeURIComponent(nextOrg.siteName)}; path=/; max-age=31536000; SameSite=Lax`;
     }
 
     const theme = get(currentOrg)?.theme;
@@ -360,14 +361,16 @@ class AppInitApi extends BaseApi {
       return undefined;
     }
 
-    const managedOrganizations = organizations.filter((org) => isOrgManagerRole(org.roleId));
-    const lastOrgSiteName = localStorage.getItem('classroomio_org_sitename');
+    return this.pickManagedOrg() ?? organizations[0];
+  }
 
-    return (
-      managedOrganizations.find((org) => org.siteName === lastOrgSiteName) ??
-      managedOrganizations[0] ??
-      organizations[0]
-    );
+  /** The org the user administers or teaches in, preferring the last one they used. */
+  private pickManagedOrg() {
+    const organizations = this.data?.success ? this.data.organizations : [];
+    const managedOrganizations = organizations.filter((org) => isOrgManagerRole(org.roleId));
+    const lastOrgSiteName = localStorage.getItem('digit-talent_org_sitename');
+
+    return managedOrganizations.find((org) => org.siteName === lastOrgSiteName) ?? managedOrganizations[0];
   }
 
   routeUserToNextPage({ isOrgSite }: AppSetupParams) {
@@ -376,12 +379,35 @@ class AppInitApi extends BaseApi {
       return;
     }
 
+    // Read (and clear) the flag before any early return so it never leaks into a later navigation.
+    // Not on /login itself: setup also runs there right after sign-in, just before the login
+    // page reloads the app — the flag must survive until that reload.
+    const isOnLoginPage = window.location.pathname.startsWith('/login');
+    const justSignedIn = !isOnLoginPage && consumeJustSignedIn();
     const redirect = page.url.searchParams.get('redirect');
     if (redirect) {
       console.log('redirecting to', redirect);
       // goto redirect won't accept dynamic url so we need to use window.location.href
       window.location.href = redirect;
       return;
+    }
+
+    // The platform super admin has their own console, outside any organization: they land there
+    // after signing in, and whenever they have no organization of their own to go to
+    // `/` is no longer a landing page: it is only the entry point that dispatches signed-in users
+    const isOnAppRoot = window.location.pathname === '/';
+    const shouldGoToRoleHome = justSignedIn || isOnAppRoot;
+
+    const isSuperAdmin = isSuperAdminRole((this.session?.user as { role?: string | null } | undefined)?.role);
+    if (isSuperAdmin && (shouldGoToRoleHome || this.data.organizations.length === 0)) {
+      if (!window.location.pathname.startsWith('/platform')) goto(resolve('/platform', {}));
+
+      return;
+    }
+
+    // After signing in (or when landing on `/`), admins/tutors and learners each get their own interface
+    if (shouldGoToRoleHome && this.data.organizations.length > 0) {
+      return this.goToRoleHome(isOrgSite);
     }
 
     const path = window.location.pathname;
@@ -391,9 +417,7 @@ class AppInitApi extends BaseApi {
     // Allow staying on a tenant public landing page after auth. Self-hosted uses `/`
     // as both the org landing page and the app root — admins still need the dashboard.
     const shouldStayOnPublicLanding =
-      isPublicRoute(path) &&
-      (path !== '/' || isOrgSite) &&
-      !(isSelfHosted && path === '/' && !isStudent);
+      isPublicRoute(path) && (path !== '/' || isOrgSite) && !(isSelfHosted && path === '/' && !isStudent);
 
     if (shouldStayOnPublicLanding) {
       console.log('no redirect is needed');
@@ -455,6 +479,16 @@ class AppInitApi extends BaseApi {
     goto(resolve('/lms', {}));
   }
 
+  /** Admins and tutors land on their organization's dashboard, learners on the LMS. */
+  goToRoleHome(isOrgSite: boolean) {
+    const managedOrg = this.pickManagedOrg();
+    if (!managedOrg) return this.goToLMS(isOrgSite);
+
+    // Pin the managed org first: the dashboard layout sends anyone whose current org role is STUDENT to /lms
+    currentOrg.set(mergeAccountOrgFromServer(managedOrg));
+    goto(resolve(`/org/${managedOrg.siteName}`, {}));
+  }
+
   goToOrg() {
     const selectedOrg = get(currentOrg);
 
@@ -492,7 +526,7 @@ class AppInitApi extends BaseApi {
 
     await authClient.getSession({ query: { disableCookieCache: true } });
 
-    const response = await classroomio.account.$get();
+    const response = await digitTalent.account.$get();
     const accountData = (await response.json()) as AccountResponse;
     if (accountData?.success) {
       this.data = accountData;

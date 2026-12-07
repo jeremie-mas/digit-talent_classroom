@@ -201,8 +201,8 @@ export function assertSupportedCustomDomain(domain: string) {
     );
   }
 
-  if (domain.includes('classroomio.com') || domain.includes('myclassroomio.com')) {
-    throw new AppError("Domain cannot contain 'classroomio'", ErrorCodes.VALIDATION_ERROR, 400, 'domain');
+  if (domain.includes('digit-talent.com') || domain.includes('mydigit-talent.com')) {
+    throw new AppError("Domain cannot contain 'digit-talent'", ErrorCodes.VALIDATION_ERROR, 400, 'domain');
   }
 }
 

@@ -6,7 +6,7 @@ ENV CI=true
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 
-ARG PUBLIC_IS_SELFHOSTED=true
+ARG PUBLIC_IS_SELFHOSTED=false
 
 RUN corepack enable && corepack prepare pnpm@10.19.0 --activate
 
@@ -28,11 +28,11 @@ RUN NODE_OPTIONS="--max-old-space-size=8072" \
 
 RUN test -f apps/dashboard/build/index.js || (echo "ERROR: Dashboard build output not found at apps/dashboard/build/index.js" && exit 1)
 
-EXPOSE 3000
+EXPOSE 3082
 
 ENV NODE_ENV=production \
-    PORT=3000 \
-    PUBLIC_IS_SELFHOSTED=true
+    PORT=3082 \
+    PUBLIC_IS_SELFHOSTED=${PUBLIC_IS_SELFHOSTED}
 
 WORKDIR /app/apps/dashboard
 CMD ["node", "build/index.js"]

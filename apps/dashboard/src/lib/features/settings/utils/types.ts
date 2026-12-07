@@ -1,12 +1,12 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type UpdateProfileRequest = typeof classroomio.account.profile.$put;
+export type UpdateProfileRequest = typeof digitTalent.account.profile.$put;
 export type UpdateProfileSuccess = Extract<InferResponseType<UpdateProfileRequest>, { success: true }>;
 export type UpdateProfileResponseProfile = UpdateProfileSuccess['profile'];
 
-export type GetUsageRequest = typeof classroomio.agent.usage.$get;
-export type GetPurchasedRequest = (typeof classroomio.agent.usage)['purchased']['$get'];
-export type GetLeaderboardRequest = (typeof classroomio.agent.usage)['leaderboard']['$get'];
+export type GetUsageRequest = typeof digitTalent.agent.usage.$get;
+export type GetPurchasedRequest = (typeof digitTalent.agent.usage)['purchased']['$get'];
+export type GetLeaderboardRequest = (typeof digitTalent.agent.usage)['leaderboard']['$get'];
 
 type GetUsageSuccess = Extract<InferResponseType<GetUsageRequest>, { success: true }>;
 type GetPurchasedSuccess = Extract<InferResponseType<GetPurchasedRequest>, { success: true }>;

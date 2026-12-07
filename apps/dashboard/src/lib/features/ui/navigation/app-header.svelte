@@ -11,7 +11,7 @@
   import { currentOrg } from '$lib/utils/store/org';
   import { setupProgressApi } from '$features/setup/api/setup-progress.svelte';
   import AppSetup from './app-setup.svelte';
-  import VisitOrgSiteBtn from '$features/ui/visit-org-site-btn.svelte';
+  import InterfaceSwitcher from './interface-switcher.svelte';
 
   const siteName = $derived($currentOrg.siteName);
 
@@ -37,7 +37,7 @@
     <span class="grow"></span>
 
     <AppSetup />
-    <VisitOrgSiteBtn variant="outline" labelKey="dashboard.open_academy" />
+    <InterfaceSwitcher current="admin" />
 
     <Search />
 

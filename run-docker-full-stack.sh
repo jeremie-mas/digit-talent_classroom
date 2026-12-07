@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_COMPOSE_FILE="${ROOT_DIR}/docker-compose.yaml"
 IMAGES_COMPOSE_FILE="${ROOT_DIR}/docker-compose.images.yaml"
-PROJECT_NAME="classroomio"
+PROJECT_NAME="digit-talent"
 ENV_FILE="${ROOT_DIR}/.env"
 # Default to PULLING pre-built images (fast). Pass --build to build from source instead.
 USE_IMAGES=true
@@ -17,7 +17,7 @@ print_usage() {
   cat <<'USAGE'
 Usage: ./run-docker-full-stack.sh [--build] [--no-build] [--no-minio]
 
-By default this PULLS the pre-built classroomio/* images from Docker Hub at the tag in
+By default this PULLS the pre-built digit-talent/* images from Docker Hub at the tag in
 CIO_VERSION (.env) — no local build, no full repo needed.
 
 Options:
@@ -273,7 +273,7 @@ else
   derive_public_storage_urls
 fi
 
-echo "Starting ClassroomIO Docker full stack..."
+echo "Starting digit-talent Docker full stack..."
 if [[ "${COMPOSE_PROFILES}" != "" ]]; then
   echo "Including MinIO (object storage, default)..."
 fi

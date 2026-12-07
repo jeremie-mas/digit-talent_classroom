@@ -43,7 +43,7 @@ function makeCourse(
     createdAt: partial.createdAt ?? new Date().toISOString(),
     tags: partial.tags ?? [],
     featured: partial.featured ?? false,
-    url: partial.url ?? `https://demo.classroomio.com/course/${partial.id}`
+    url: partial.url ?? `https://demo.digit-talent.com/course/${partial.id}`
   };
 }
 
@@ -273,9 +273,9 @@ export function makeFixturePayload(layoutType: TWidgetLayoutType): TWidgetPayloa
 
   const orderedCourses = featuredId
     ? [
-        COURSES.find((course) => course.id === featuredId)!,
-        ...COURSES.filter((course) => course.id !== featuredId)
-      ].map((course, index) => ({ ...course, featured: index === 0 }))
+      COURSES.find((course) => course.id === featuredId)!,
+      ...COURSES.filter((course) => course.id !== featuredId)
+    ].map((course, index) => ({ ...course, featured: index === 0 }))
     : COURSES;
 
   return {
@@ -297,12 +297,12 @@ export function makeFixturePayload(layoutType: TWidgetLayoutType): TWidgetPayloa
       canUseCustomCss: true,
       canToggleBranding: true,
       isBrandingForced: false,
-      availableThemes: ['classroomio', 'graphite', 'linen', 'spruce'],
-      selectedTheme: 'classroomio'
+      availableThemes: ['digit-talent', 'graphite', 'linen', 'spruce'],
+      selectedTheme: 'digit-talent'
     },
     labels: {
       loadMoreLabel: 'Load more',
-      poweredByLabel: 'Powered by Classroomio'
+      poweredByLabel: 'Powered by digit-talent'
     },
     courses: orderedCourses,
     tagPool: layoutType === 'tag_filter' ? TAGS : [],

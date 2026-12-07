@@ -89,7 +89,7 @@ export function resolveOrgSiteOgWarmUrl(options: {
   }
 
   if (!options.isSelfHosted) {
-    return buildOrgSiteOgApiUrl(siteName, 'https://api.classroomio.com');
+    return buildOrgSiteOgApiUrl(siteName, 'https://api.digit-talent.com');
   }
 
   return null;

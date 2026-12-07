@@ -441,7 +441,7 @@ export async function seedCompliance({ enterpriseOrgId }: SeedComplianceArgs) {
     {
       id: HIPAA_GROUP_ID,
       name: 'HIPAA Awareness 2026',
-      description: 'Mandatory annual HIPAA awareness refresher for all Digit Talent Enterprise staff handling PHI.',
+      description: 'Mandatory annual HIPAA awareness refresher for all Institut Conformité staff handling PHI.',
       organizationId: enterpriseOrgId
     },
     {
@@ -580,7 +580,7 @@ export async function seedCompliance({ enterpriseOrgId }: SeedComplianceArgs) {
       courseId: SOC2_COURSE_ID,
       sectionId: SOC2_SECTION_ID,
       title: 'Passwords, MFA, and not getting phished',
-      note: '<p>Strong-credential hygiene + recognizing the four most common phishing patterns we see at Digit Talent Enterprise.</p>',
+      note: '<p>Strong-credential hygiene + recognizing the four most common phishing patterns we see at Institut Conformité.</p>',
       isUnlocked: true
     },
     {

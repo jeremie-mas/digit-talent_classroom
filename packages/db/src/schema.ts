@@ -70,6 +70,7 @@ export const organizationInviteEventType = pgEnum('ORGANIZATION_INVITE_EVENT_TYP
   'ABUSE_BLOCKED'
 ]);
 export const organizationInviteType = pgEnum('ORGANIZATION_INVITE_TYPE', ['EMAIL', 'LINK']);
+export const accessRequestStatus = pgEnum('ACCESS_REQUEST_STATUS', ['PENDING', 'APPROVED', 'REJECTED']);
 
 export const user = pgTable('user', {
   id: uuid()
@@ -408,7 +409,7 @@ export const profile = pgTable(
     telegramChatId: bigint('telegram_chat_id', { mode: 'number' }),
     isEmailVerified: boolean('is_email_verified').default(false),
     verifiedAt: timestamp('verified_at', { withTimezone: true, mode: 'string' }),
-    locale: locale().default('en'),
+    locale: locale().default('fr'),
     isRestricted: boolean('is_restricted').default(false).notNull(),
     settings: jsonb().default({}).$type<{
       emailNotifications?: {
@@ -1468,6 +1469,51 @@ export const organizationInvite = pgTable(
     index('idx_organization_invite_created_by').on(table.createdByProfileId),
     index('idx_organization_invite_accepted_by').on(table.acceptedByProfileId),
     index('idx_organization_invite_revoked_by').on(table.revokedByProfileId)
+  ]
+);
+
+/**
+ * Someone without an account asking a school for access (from the login page). Sign-up is closed:
+ * the school's admins approve the request, which creates the account and sends an activation link.
+ */
+export const accessRequest = pgTable(
+  'access_request',
+  {
+    id: uuid()
+      .default(sql`gen_random_uuid()`)
+      .primaryKey()
+      .notNull(),
+    organizationId: uuid('organization_id').notNull(),
+    fullname: text().notNull(),
+    email: text().notNull(),
+    message: text(),
+    status: accessRequestStatus('status').default('PENDING').notNull(),
+    // Role granted on approval (ADMIN, TUTOR or STUDENT)
+    roleId: bigint('role_id', { mode: 'number' }),
+    handledByProfileId: uuid('handled_by_profile_id'),
+    handledAt: timestamp('handled_at', { withTimezone: true, mode: 'string' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'string' })
+      .default(sql`timezone('utc'::text, now())`)
+      .notNull()
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.organizationId],
+      foreignColumns: [organization.id],
+      name: 'access_request_organization_id_fkey'
+    }).onDelete('cascade'),
+    foreignKey({
+      columns: [table.roleId],
+      foreignColumns: [role.id],
+      name: 'access_request_role_id_fkey'
+    }),
+    foreignKey({
+      columns: [table.handledByProfileId],
+      foreignColumns: [profile.id],
+      name: 'access_request_handled_by_profile_id_fkey'
+    }),
+    index('idx_access_request_organization_status').on(table.organizationId, table.status),
+    index('idx_access_request_email').on(table.email)
   ]
 );
 

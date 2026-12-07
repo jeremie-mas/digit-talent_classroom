@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# Docker Hub Push Script for ClassroomIO
+# Docker Hub Push Script for digit-talent
 # Builds and pushes the API, Dashboard, and Jobs worker images to Docker Hub.
 # Uses buildx for native multi-arch (linux/amd64 + linux/arm64).
 
 set -e  # Exit on error
 
 # Configuration
-DOCKERHUB_USERNAME="${DOCKERHUB_USERNAME:-classroomio}"  # Change this to your Docker Hub username
+DOCKERHUB_USERNAME="${DOCKERHUB_USERNAME:-digit-talent}"  # Change this to your Docker Hub username
 VERSION="${VERSION:?set VERSION to the tag to publish, e.g. VERSION=1.4.2 — this script never pushes :latest (CI owns latest from main)}"
 PUBLIC_IS_SELFHOSTED="${PUBLIC_IS_SELFHOSTED:-true}"
 PLATFORMS="${PLATFORMS:-linux/amd64,linux/arm64}"
@@ -23,7 +23,7 @@ RED='\033[0;31m'
 NC='\033[0m' # No Color
 
 echo -e "${BLUE}================================${NC}"
-echo -e "${BLUE}ClassroomIO Docker Hub Publisher${NC}"
+echo -e "${BLUE}digit-talent Docker Hub Publisher${NC}"
 echo -e "${BLUE}================================${NC}"
 echo ""
 echo "Platforms: ${PLATFORMS}"

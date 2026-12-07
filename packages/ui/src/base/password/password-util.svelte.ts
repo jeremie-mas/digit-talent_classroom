@@ -1,19 +1,36 @@
 import { Context, watch } from 'runed';
 import type { ReadableBoxedValues, WritableBoxedValues } from 'svelte-toolbelt';
-import { zxcvbn, zxcvbnOptions } from '@zxcvbn-ts/core';
-import * as zxcvbnCommonPackage from '@zxcvbn-ts/language-common';
-import * as zxcvbnEnPackage from '@zxcvbn-ts/language-en';
+import type { ZxcvbnResult } from '@zxcvbn-ts/core';
 
-const passwordOptions = {
-  translations: zxcvbnEnPackage.translations,
-  graphs: zxcvbnCommonPackage.adjacencyGraphs,
-  dictionary: {
-    ...zxcvbnCommonPackage.dictionary,
-    ...zxcvbnEnPackage.dictionary
-  }
-};
+type StrengthChecker = (password: string) => ZxcvbnResult;
 
-zxcvbnOptions.setOptions(passwordOptions);
+let strengthCheckerLoader: Promise<StrengthChecker> | null = null;
+
+/**
+ * The strength checker and its dictionaries weigh ~1.6 MB, and this module is re-exported by the
+ * `@cio/ui` barrel: importing them statically put them in the bundle of every page. They now load
+ * on demand, the first time a strength meter is shown.
+ */
+function loadStrengthChecker(): Promise<StrengthChecker> {
+  strengthCheckerLoader ??= Promise.all([
+    import('@zxcvbn-ts/core'),
+    import('@zxcvbn-ts/language-common'),
+    import('@zxcvbn-ts/language-en')
+  ]).then(([zxcvbnCore, zxcvbnCommonPackage, zxcvbnEnPackage]) => {
+    zxcvbnCore.zxcvbnOptions.setOptions({
+      translations: zxcvbnEnPackage.translations,
+      graphs: zxcvbnCommonPackage.adjacencyGraphs,
+      dictionary: {
+        ...zxcvbnCommonPackage.dictionary,
+        ...zxcvbnEnPackage.dictionary
+      }
+    });
+
+    return zxcvbnCore.zxcvbn;
+  });
+
+  return strengthCheckerLoader;
+}
 
 type PasswordRootStateProps = WritableBoxedValues<{
   hidden: boolean;
@@ -41,10 +58,26 @@ const defaultPasswordState: PasswordState = {
 class PasswordRootState {
   passwordState = $state(defaultPasswordState);
 
+  strengthChecker = $state<StrengthChecker | null>(null);
+
   constructor(readonly opts: PasswordRootStateProps) {}
 
-  // only re-run when the password changes
-  strength = $derived.by(() => zxcvbn(this.passwordState.value));
+  // only re-run when the password changes; null until the checker has loaded
+  strength = $derived.by(() => this.strengthChecker?.(this.passwordState.value) ?? null);
+
+  async loadStrengthChecker() {
+    if (this.strengthChecker) return;
+
+    const strengthChecker = await loadStrengthChecker();
+    this.strengthChecker = strengthChecker;
+  }
+
+  /** Below the minimum score; false while the strength is still unknown */
+  get isTooWeak() {
+    const score = this.strength?.score;
+
+    return score !== undefined && score < this.opts.minScore.current;
+  }
 }
 
 type PasswordInputStateProps = WritableBoxedValues<{
@@ -73,7 +106,7 @@ class PasswordInputState {
       if (!this.root.passwordState.strengthMounted) return;
 
       // if the password is empty, we let the `required` attribute handle the validation
-      if (this.root.passwordState.value !== '' && this.root.strength.score < this.root.opts.minScore.current) {
+      if (this.root.passwordState.value !== '' && this.root.isTooWeak) {
         this.opts.ref.current?.setCustomValidity('Password is too weak');
       } else {
         this.opts.ref.current?.setCustomValidity('');
@@ -82,10 +115,7 @@ class PasswordInputState {
   }
 
   props = $derived.by(() => ({
-    'aria-invalid':
-      this.root.strength.score < this.root.opts.minScore.current &&
-      this.root.passwordState.tainted &&
-      this.root.passwordState.strengthMounted
+    'aria-invalid': this.root.isTooWeak && this.root.passwordState.tainted && this.root.passwordState.strengthMounted
   }));
 }
 
@@ -118,6 +148,7 @@ class PasswordCopyState {
 class PasswordStrengthState {
   constructor(readonly root: PasswordRootState) {
     this.root.passwordState.strengthMounted = true;
+    void this.root.loadStrengthChecker();
 
     $effect(() => {
       return () => {

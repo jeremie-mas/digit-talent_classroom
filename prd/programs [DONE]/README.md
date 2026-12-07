@@ -342,7 +342,7 @@ Enable instructors and org admins to group multiple courses — along with a sha
 
 ## Problem Statement
 
-Currently, ClassroomIO has no entity above the individual course. Every course has its own independent enrollment roster. This creates several pain points:
+Currently, digit-talent has no entity above the individual course. Every course has its own independent enrollment roster. This creates several pain points:
 
 - An instructor running a structured path (e.g., a bootcamp, onboarding track, or certification pathway) must enroll students in each constituent course one by one.
 - There is no shared space for program-wide announcements or discussions that span multiple courses.
@@ -966,18 +966,18 @@ pnpm --filter @cio/api build
 File: `apps/dashboard/src/lib/features/program/utils/types.ts`
 
 ```typescript
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type ListProgramsRequest = typeof classroomio.program.$get;
-export type CreateProgramRequest = typeof classroomio.program.$post;
-export type GetProgramRequest = (typeof classroomio.program)[':programId']['$get'];
-export type UpdateProgramRequest = (typeof classroomio.program)[':programId']['$put'];
-export type ListProgramCoursesRequest = (typeof classroomio.program)[':programId']['courses']['$get'];
-export type AddCourseToProgramRequest = (typeof classroomio.program)[':programId']['courses']['$post'];
-export type ListProgramMembersRequest = (typeof classroomio.program)[':programId']['members']['$get'];
-export type AddProgramMembersRequest = (typeof classroomio.program)[':programId']['members']['$post'];
-export type ListProgramNewsfeedRequest = (typeof classroomio.program)[':programId']['newsfeed']['$get'];
-export type CreateProgramNewsfeedRequest = (typeof classroomio.program)[':programId']['newsfeed']['$post'];
+export type ListProgramsRequest = typeof digitTalent.program.$get;
+export type CreateProgramRequest = typeof digitTalent.program.$post;
+export type GetProgramRequest = (typeof digitTalent.program)[':programId']['$get'];
+export type UpdateProgramRequest = (typeof digitTalent.program)[':programId']['$put'];
+export type ListProgramCoursesRequest = (typeof digitTalent.program)[':programId']['courses']['$get'];
+export type AddCourseToProgramRequest = (typeof digitTalent.program)[':programId']['courses']['$post'];
+export type ListProgramMembersRequest = (typeof digitTalent.program)[':programId']['members']['$get'];
+export type AddProgramMembersRequest = (typeof digitTalent.program)[':programId']['members']['$post'];
+export type ListProgramNewsfeedRequest = (typeof digitTalent.program)[':programId']['newsfeed']['$get'];
+export type CreateProgramNewsfeedRequest = (typeof digitTalent.program)[':programId']['newsfeed']['$post'];
 
 export type ListProgramsSuccess = Extract<InferResponseType<ListProgramsRequest>, { success: true }>;
 export type ProgramItem = ListProgramsSuccess['data'][number];
@@ -994,7 +994,7 @@ export type ProgramMember = ListProgramMembersSuccess['data'][number];
 export type ListProgramNewsfeedSuccess = Extract<InferResponseType<ListProgramNewsfeedRequest>, { success: true }>;
 export type ProgramNewsfeedPost = ListProgramNewsfeedSuccess['data'][number];
 
-export type EnrolledProgramsRequest = typeof classroomio.organization.programs.enrolled['$get'];
+export type EnrolledProgramsRequest = typeof digitTalent.organization.programs.enrolled['$get'];
 export type EnrolledProgramsSuccess = Extract<InferResponseType<EnrolledProgramsRequest>, { success: true }>;
 export type EnrolledProgram = EnrolledProgramsSuccess['data'][number];
 ```

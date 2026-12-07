@@ -12,6 +12,7 @@ import {
 import type { AccountOrg } from '$features/app/types';
 import type { Component } from 'svelte';
 import { isActive } from '$lib/utils/functions/app';
+import { translateNestedRoutes } from './org-navigation';
 import { isOrgOnFreePlan } from '@cio/utils/plans';
 import { PUBLIC_IS_SELFHOSTED } from '$env/static/public';
 
@@ -101,7 +102,7 @@ export const baseNavConfig: NavItemConfig[] = [
     nestedRoutes: [
       {
         path: 'ask',
-        titleKey: 'Ask Question'
+        titleKey: 'community.ask_button'
       }
     ]
   },
@@ -151,7 +152,7 @@ export function getLmsNavigationItems(
       isActive: isActive(pagePathname, fullPath, config.matchPattern),
       isExpanded: config.items ? isActive(pagePathname, fullPath, config.matchPattern) : undefined,
       useHashUrl: config.useHashUrl,
-      nestedRoutes: config.nestedRoutes,
+      nestedRoutes: translateNestedRoutes(config.nestedRoutes, t),
       supportsDynamicSegment: config.supportsDynamicSegment,
       show: config.show ? () => config.show!(currentOrg) : undefined
     };

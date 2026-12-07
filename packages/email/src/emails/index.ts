@@ -7,6 +7,7 @@
 
 // Import all email definitions (side effect: registers them)
 export * from './forgot-password';
+export * from './account-activation';
 export * from './welcome';
 export * from './verify-email';
 export * from './on-password-reset';
@@ -33,6 +34,7 @@ import type { newsfeedCommentEmail, newsfeedPostEmail } from './newsfeed';
 
 // Import types for schema mapping (must be after exports to avoid circular dependency)
 import type { forgotPasswordEmail } from './forgot-password';
+import type { accountActivationEmail } from './account-activation';
 import type { inviteTeacherEmail } from './invite-teacher';
 import type { onPasswordResetEmail } from './on-password-reset';
 import type { studentCourseInviteEmail } from './student-course-invite';
@@ -62,6 +64,7 @@ import type { welcomeEmail } from './welcome';
  */
 export type EmailSchemas = {
   forgotPassword: typeof forgotPasswordEmail.template.schema;
+  accountActivation: typeof accountActivationEmail.template.schema;
   welcome: typeof welcomeEmail.template.schema;
   verifyEmail: typeof verifyEmailEmail.template.schema;
   onPasswordReset: typeof onPasswordResetEmail.template.schema;
