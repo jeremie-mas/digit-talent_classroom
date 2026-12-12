@@ -39,6 +39,24 @@ function buildOAuthProxyPlugin() {
   return [oAuthProxy({ productionURL: CONSTANTS.BASE_URL })];
 }
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+
+// Google sign-in is only registered when its OAuth credentials are set
+const socialProviders =
+  googleClientId && googleClientSecret
+    ? {
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          accessType: 'offline' as const,
+          prompt: 'select_account consent' as const,
+          // Google cannot create accounts (sign-up is closed); the login page no longer offers it
+          disableSignUp: true
+        }
+      }
+    : {};
+
 export const auth: ReturnType<typeof betterAuth> = betterAuth({
   baseURL: CONSTANTS.BASE_URL,
   database: drizzleAdapter(db, {
@@ -57,16 +75,7 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
     enabled: true,
     sendVerificationEmail
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      accessType: 'offline',
-      prompt: 'select_account consent',
-      // Google cannot create accounts (sign-up is closed); the login page no longer offers it
-      disableSignUp: true
-    }
-  },
+  socialProviders,
   trustedOrigins: (request) => {
     const origins = [...CONSTANTS.TRUSTED_ORIGINS];
     const originHeader = request?.headers.get('origin');

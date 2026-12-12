@@ -52,9 +52,6 @@ export const handle: Handle = async (args) => {
     return proxyRequestToApi(event.request);
   }
 
-  const cookieString = event.cookies.getAll().map((c) => `${c.name}=${c.value}`);
-  console.log('event.cookies', cookieString);
-  console.log('page path', event.url.pathname);
   const sessionData = await getSessionData(event.cookies);
 
   if (sessionData) {
@@ -92,7 +89,6 @@ const handlePagesRoutes: Handle = async ({ event, resolve }) => {
   }
 
   if (!event?.locals?.user && !hasCioCookie) {
-    console.log('no user and no cio cookie, redirecting to login');
     const shouldAddRedirectParam = !pathname.includes(ROUTE.LOGOUT);
     const fullPath = pathname + event.url.search;
     const redirectPath = shouldAddRedirectParam

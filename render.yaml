@@ -23,6 +23,9 @@ services:
         generateValue: true
       - key: PRIVATE_SERVER_KEY
         generateValue: true
+      # Signs the short-lived HLS playback cookies (lesson video streaming)
+      - key: HLS_SIGNING_SECRET
+        generateValue: true
       # Comma-separated emails of the platform super admins. On startup the API creates their
       # accounts and logs a link to set the password (public sign-up is closed).
       - key: SUPER_ADMIN_EMAILS
