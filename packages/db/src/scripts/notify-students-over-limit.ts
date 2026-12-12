@@ -50,7 +50,7 @@ async function main() {
     );
 
     if (execute) {
-      const upgradeUrl = `https://app.classroomio.com/org/${org.siteName ?? ''}?upgrade=true`;
+      const upgradeUrl = `https://app.digit-talent.com/org/${org.siteName ?? ''}?upgrade=true`;
 
       await Promise.all(
         admins.map((admin) =>
@@ -69,10 +69,10 @@ async function main() {
 
   console.log(
     `\nFound ${orgs.length} free-plan org(s) over the ${limit}-student limit: ` +
-      `${orgsToNotify} to notify (${adminsToNotify} admin email(s) total)` +
-      (alreadyNotified ? `, ${alreadyNotified} already notified` : '') +
-      (orgsOverWithoutAdmins ? `, ${orgsOverWithoutAdmins} skipped for having no admins` : '') +
-      '.'
+    `${orgsToNotify} to notify (${adminsToNotify} admin email(s) total)` +
+    (alreadyNotified ? `, ${alreadyNotified} already notified` : '') +
+    (orgsOverWithoutAdmins ? `, ${orgsOverWithoutAdmins} skipped for having no admins` : '') +
+    '.'
   );
   console.log(
     execute

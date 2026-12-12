@@ -60,15 +60,15 @@ export async function processSessionReminderScan(): Promise<ScanResult> {
       const ics =
         offset === 1440
           ? buildSessionIcs({
-              uid: `session-${row.lessonId}@classroomio`,
-              sequence: 0,
-              method: 'PUBLISH',
-              start: row.lessonAt,
-              title: row.lessonTitle,
-              description: `Join your live session: ${row.callUrl}`,
-              url: row.callUrl,
-              alarmsBeforeMinutes: [1440, 60]
-            })
+            uid: `session-${row.lessonId}@digit-talent`,
+            sequence: 0,
+            method: 'PUBLISH',
+            start: row.lessonAt,
+            title: row.lessonTitle,
+            description: `Join your live session: ${row.callUrl}`,
+            url: row.callUrl,
+            alarmsBeforeMinutes: [1440, 60]
+          })
           : undefined;
 
       try {

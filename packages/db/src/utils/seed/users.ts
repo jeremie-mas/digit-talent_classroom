@@ -1,4 +1,5 @@
 import { db, user } from '@db/drizzle';
+import { PLATFORM_ROLE } from '@cio/utils/constants';
 
 type TUserSeedData = {
   id: string;
@@ -9,6 +10,8 @@ type TUserSeedData = {
   /** Supabase auth: when set, email is confirmed */
   email_confirmed_at?: string | null;
   confirmed_at?: string | null;
+  /** Marks the platform super admin (creates organizations and appoints their admins) */
+  is_super_admin?: boolean | null;
 };
 
 const isEmailVerified = (u: TUserSeedData): boolean => u.emailVerified ?? !!(u.email_confirmed_at ?? u.confirmed_at);
@@ -36,7 +39,7 @@ export async function seedUsers({ usersData }: { usersData: TUserSeedData[] }) {
       email: userData.email,
       emailVerified: isEmailVerified(userData),
       image: null,
-      role: null,
+      role: userData.is_super_admin ? PLATFORM_ROLE.SUPER_ADMIN : null,
       banned: false,
       isAnonymous: false
     }))

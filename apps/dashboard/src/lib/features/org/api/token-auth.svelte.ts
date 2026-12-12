@@ -5,7 +5,7 @@ import type {
   GetTokenAuthRequest,
   RotateTokenAuthRequest
 } from '$features/org/utils/types';
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 
 import { snackbar } from '$features/ui/snackbar/store';
 
@@ -16,7 +16,7 @@ export interface TokenAuthStatus {
 }
 
 const tokenAuthClient = (
-  classroomio.organization as {
+  digitTalent.organization as {
     'token-auth': {
       $get: () => Promise<Response>;
       $post: () => Promise<Response>;
@@ -51,10 +51,10 @@ class TokenAuthApi extends BaseApiWithErrors {
         this.generatedSecret = response.data?.secret ?? null;
         this.tokenAuth = response.data
           ? {
-              isActive: response.data.isActive,
-              createdAt: response.data.createdAt,
-              secretLast4: response.data.secret ? response.data.secret.slice(-4) : null
-            }
+            isActive: response.data.isActive,
+            createdAt: response.data.createdAt,
+            secretLast4: response.data.secret ? response.data.secret.slice(-4) : null
+          }
           : null;
         snackbar.success('snackbar.token_auth.created');
       }

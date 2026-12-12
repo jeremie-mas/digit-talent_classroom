@@ -18,7 +18,7 @@ import { env } from '@cio/core/config/env';
 const BASE58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const DEFAULT_EMBED_CDN_BASE_URL = EMBED_PUBLIC_BASE_URL;
 const DEFAULT_LOCAL_EMBED_BASE_URL = 'http://localhost:5180';
-const DEFAULT_WIDGET_APP_BASE_URL = 'https://classroomio.com';
+const DEFAULT_WIDGET_APP_BASE_URL = 'https://digit-talent.com';
 
 const ALLOWED_CUSTOM_CSS_PROPERTIES = new Set([
   'align-items',
@@ -154,7 +154,7 @@ export function getCourseBaseUrl(siteName: string, customDomain?: string | null)
 function resolveEmbedBaseUrl(): string {
   return getEmbedBaseUrl(
     env.PUBLIC_EMBED_BASE_URL ||
-      (env.NODE_ENV === 'development' ? DEFAULT_LOCAL_EMBED_BASE_URL : DEFAULT_EMBED_CDN_BASE_URL)
+    (env.NODE_ENV === 'development' ? DEFAULT_LOCAL_EMBED_BASE_URL : DEFAULT_EMBED_CDN_BASE_URL)
   );
 }
 
@@ -269,7 +269,7 @@ export async function listWidgetAvailableEditorData(orgId: string) {
         groupId: group.id
       }))
     ),
-    planGatedFields: resolveWidgetPlanGatedFields(activePlan?.planName, 'classroomio'),
+    planGatedFields: resolveWidgetPlanGatedFields(activePlan?.planName, 'digit-talent'),
     planName: activePlan?.planName ?? null
   };
 }

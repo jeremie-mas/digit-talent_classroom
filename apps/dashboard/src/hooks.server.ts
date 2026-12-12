@@ -2,9 +2,20 @@ import { getSessionData } from '$lib/utils/services/auth/session';
 import { getHasCioCookies } from '$lib/utils/functions/cookies';
 import { applyCspExtensions } from '$lib/utils/csp';
 import { proxyRequestToApi, shouldForwardToApi } from '$lib/utils/proxy-api-request';
-import { type Handle, type HandleServerError, redirect } from '@sveltejs/kit';
+import { type Handle, type HandleServerError, type ServerInit, redirect } from '@sveltejs/kit';
+import { dev } from '$app/environment';
 import { isPublicApiRoute, isPublicRoute } from '$lib/utils/functions/routes/isPublicRoute';
 import { ROUTE } from '$lib/utils/constants/routes';
+
+export const init: ServerInit = async () => {
+  if (!dev) return;
+
+  // Dev SSR evaluates layerchart's .svelte files one by one, and its circular imports
+  // (Chart <-> TransformContext) throw "not yet fully initialized" when the first concurrent
+  // requests evaluate them at the same time. Loading it once (via @cio/ui, which depends on
+  // layerchart) before any request avoids the race.
+  await import('@cio/ui/base/chart');
+};
 
 export const handleError: HandleServerError = ({ error, event, status, message }) => {
   const err = error as Error;
@@ -41,9 +52,6 @@ export const handle: Handle = async (args) => {
     return proxyRequestToApi(event.request);
   }
 
-  const cookieString = event.cookies.getAll().map((c) => `${c.name}=${c.value}`);
-  console.log('event.cookies', cookieString);
-  console.log('page path', event.url.pathname);
   const sessionData = await getSessionData(event.cookies);
 
   if (sessionData) {
@@ -81,7 +89,6 @@ const handlePagesRoutes: Handle = async ({ event, resolve }) => {
   }
 
   if (!event?.locals?.user && !hasCioCookie) {
-    console.log('no user and no cio cookie, redirecting to login');
     const shouldAddRedirectParam = !pathname.includes(ROUTE.LOGOUT);
     const fullPath = pathname + event.url.search;
     const redirectPath = shouldAddRedirectParam

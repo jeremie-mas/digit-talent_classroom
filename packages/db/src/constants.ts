@@ -9,8 +9,8 @@ const dashboardOrigin = DASHBOARD_ORIGIN?.trim().replace(/\/$/, '');
 
 const DEFAULT_TRUSTED_ORIGINS = [
   'http://localhost:5173',
-  'https://*.classroomio.com',
-  'https://*.myclassroomio.com',
+  'https://*.digit-talent.com',
+  'https://*.mydigit-talent.com',
   // Common OIDC IdP discovery origins (SSO registration fetches .well-known/openid-configuration)
   'https://accounts.google.com',
   'https://account.google.com', // common typo for Google
@@ -27,8 +27,8 @@ export const TRUSTED_ORIGINS = [
   ...DEFAULT_TRUSTED_ORIGINS,
   ...(TRUSTED_ORIGINS_STRING
     ? TRUSTED_ORIGINS_STRING.split(',')
-        .map((origin) => origin.trim())
-        .filter(Boolean)
+      .map((origin) => origin.trim())
+      .filter(Boolean)
     : []),
   ...(dashboardOrigin ? [dashboardOrigin] : [])
 ];

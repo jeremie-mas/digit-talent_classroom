@@ -6,7 +6,7 @@
   }
 
   import * as Page from '@cio/ui/base/page';
-  import { OrgSettingsInlineTabs } from '$features/settings/components';
+  import { SettingsInlineTabs } from '$features/settings/components';
   import { settingsHeaderAction } from '$features/settings/utils/store';
   import { t } from '$lib/utils/functions/translations';
 
@@ -38,9 +38,10 @@
         </Button>
       </Page.Action>
     </Page.Header>
-
-    <OrgSettingsInlineTabs />
   {/if}
+
+  <!-- Tabs of the current settings group (account, organization, billing & AI) -->
+  <SettingsInlineTabs />
 
   {@render children?.()}
 </Page.Root>

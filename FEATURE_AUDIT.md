@@ -1,7 +1,7 @@
-# ClassroomIO — Feature & Flow Map (QA Audit)
+# digit-talent — Feature & Flow Map (QA Audit)
 
 > **Purpose of this document:** a reverse‑engineered, citation‑backed map of every
-> feature in the ClassroomIO application, produced for QA to build test cases and
+> feature in the digit-talent application, produced for QA to build test cases and
 > record demo videos. **Files are the source of truth.** Every claim is backed by a
 > file reference. Claims that could not be traced to code are marked
 > `⚠️ UNVERIFIED`. Ambiguities live in **§7 Open Questions**, not in the body.
@@ -16,7 +16,7 @@
 
 ## 1. System Overview
 
-**What it is.** ClassroomIO is an open‑source **Learning Management System (LMS) for
+**What it is.** digit-talent is an open‑source **Learning Management System (LMS) for
 companies** — compliance/employee training, customer education, and partner
 certification. It supports multi‑organization workspaces, courses/lessons/exercises,
 cohorts (cohorts), certificates, an AI course builder + in‑lesson tutor, a public
@@ -31,7 +31,7 @@ run as the **cloud** product. (`README.md` → lines 11–50 — feature summary
 - **Frontend**: SvelteKit + Svelte 5 + TailwindCSS. `README.md` → 52–58 ("Built With");
   `apps/dashboard/svelte.config.js`.
 - **Backend API**: Hono (TypeScript). `apps/api/src/app.ts` → `new Hono()` app;
-  `ARCHITECHTURE.md` → layered architecture (Routes → Services → Queries).
+  `ARCHITECTURE.md` → layered architecture (Routes → Services → Queries).
 - **Database**: PostgreSQL via Drizzle ORM. `packages/db/src/schema.ts` (~3,400 lines
   of `pgTable`/`pgEnum`); `packages/db/src/drizzle.ts`.
 - **Auth**: Better Auth (sessions, OAuth, SSO). `apps/api/src/app.ts` → 12, 107–188
@@ -44,7 +44,7 @@ run as the **cloud** product. (`README.md` → lines 11–50 — feature summary
 - **AI providers**: OpenAI / Google (Gemini) / Anthropic. `.env.example` → 110–115;
   `packages/utils/src/agent-models` (per `README.md` → 236).
 
-**High‑level architecture** (`ARCHITECHTURE.md` → 9–51):
+**High‑level architecture** (`ARCHITECTURE.md` → 9–51):
 ```
 SvelteKit dashboard (apps/dashboard)  ──RPC (Hono client)──▶  Hono API (apps/api)
         │  server-side SSR proxy (.server.ts, PRIVATE_SERVER_KEY)        │
@@ -55,9 +55,9 @@ SvelteKit dashboard (apps/dashboard)  ──RPC (Hono client)──▶  Hono API
                                               PostgreSQL · Redis/BullMQ · S3/MinIO
 ```
 - Layered API: **Routes** (HTTP/validation/auth) → **Services** (business logic/
-  transactions) → **Queries** (pure Drizzle). `ARCHITECHTURE.md` → 44–50.
+  transactions) → **Queries** (pure Drizzle). `ARCHITECTURE.md` → 44–50.
 - Shared **Zod validation** in `packages/utils/src/validation/*`, used by both API and
-  dashboard. `ARCHITECHTURE.md` → 45; `AGENTS.md` → 17–25.
+  dashboard. `ARCHITECTURE.md` → 45; `AGENTS.md` → 17–25.
 - Dashboard talks to the API through a typed Hono RPC client and an SSR auth proxy
   authenticated with `PRIVATE_SERVER_KEY`. `README.md` → 149–156.
 
@@ -98,7 +98,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 | 26 | Course widget embed | Embeddable course catalog widget | `apps/api/src/routes/widgets`, `apps/dashboard/src/routes/(app)/widgets`, `apps/embeds`, `schema.ts:2255` (`widget`) | Complete |
 | 27 | Public REST API (v1) | API‑key automation: courses, audience | `apps/api/src/routes/v1/*`, `apps/api/src/services/v1`, `schema.ts:2539` (`organizationApiKey`) | Complete |
 | 28 | Automation / API keys | Issue mcp/api/zapier keys with scopes | `apps/api/src/routes/organization/automation.ts`, `apps/api/src/middlewares/automation-key*.ts` | Complete |
-| 29 | MCP server | `@classroomio/mcp` AI‑native course authoring | `packages/mcp/src/*` | Complete |
+| 29 | MCP server | `@digit-talent/mcp` AI‑native course authoring | `packages/mcp/src/*` | Complete |
 | 30 | Enterprise SSO | OIDC SSO (Okta/Google Workspace/Auth0) | `apps/api/src/routes/organization/sso.ts`, `apps/api/src/routes/sso/discovery.ts`, `schema.ts:2479` (`organizationSsoConfig`) | Complete (licensed) |
 | 31 | Token auth | Token‑based auth policy | `apps/api/src/routes/organization/token-auth.ts`, `schema.ts:2513` (`organizationTokenAuth`) | Complete (licensed) |
 | 32 | Licensing | Self‑host license‑gated features | `apps/api/src/routes/license.ts`, `apps/api/src/middlewares/license.ts`, `packages/utils/src/license/*` | Complete |
@@ -107,8 +107,8 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 | 35 | Email / notifications | Transactional emails via jobs | `apps/api/src/routes/mail`, `packages/email`, `apps/api/src/services/jobs` | Complete |
 | 36 | Background jobs | Media/email queues, BullMQ dashboard | `apps/jobs`, `apps/api/src/routes/jobs`, `apps/api/src/routes/admin/queues.ts` | Complete |
 | 37 | Unsplash image search | Image picker for content | `apps/api/src/routes/unsplash/unsplash.ts` | Complete |
-| 38 | Marketing website | classroomio.com landing | `apps/website` | Complete |
-| 39 | Documentation site | classroomio.com/docs | `apps/docs` | Complete |
+| 38 | Marketing website | digit-talent.com landing | `apps/website` | **Removed** from the monorepo |
+| 39 | Documentation site | digit-talent.com/docs | `apps/docs` | **Removed** from the monorepo |
 | 40 | Outbound webhooks | Emit `certificate.issued`, etc. | `prd/webhooks` (todo) | **Stub/Planned ⚠️** |
 | 41 | SCORM support | SCORM package support | `prd/scorm-support` (todo) | **Stub/Planned ⚠️** |
 | 42 | Notification system | In‑app notifications | `prd/notification-system` (todo) | **Stub/Planned ⚠️** |
@@ -251,7 +251,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 ### 3.12 Community Q&A & Newsfeed
 - **Purpose:** per‑course discussion (questions/answers) and announcements.
 - **How it works:** `apps/api/src/routes/community/community.ts` with route‑specific
-  `middlewares/question-author-or-team` (`ARCHITECHTURE.md:241–252`); tables
+  `middlewares/question-author-or-team` (`ARCHITECTURE.md:241–252`); tables
   `communityQuestion`/`communityAnswer` (`schema.ts:1558`,`1522`), `courseNewsfeed`/
   `…Comment` (`1605`,`1632`). Comment‑author middlewares `newsfeed-comment-author-or-team.ts`,
   `cohort-newsfeed-comment-author-or-team.ts`.
@@ -266,7 +266,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
   conversation/model context/documents (`3083`,`3106`,`3138`). **Disabled until a provider
   key is set**; `GET /agent/status` flips to `enabled:true` when any of OPENAI/GOOGLE/
   ANTHROPIC key is present. `README.md:223–238`. Selected model persisted in `localStorage`
-  (`classroomio-ai-chat-model`), provider resolved server‑side; missing key → 503
+  (`digit-talent-ai-chat-model`), provider resolved server‑side; missing key → 503
   `AI_NOT_CONFIGURED` (`README.md:236`).
 - **User flow:** Course → AI button (only shown when enabled) → chat to build/edit course.
 - **Edge cases:** no key → AI button hidden / 503; per‑model provider resolution; optional
@@ -358,7 +358,7 @@ gated/limited or doc claims exceed code; **Stub/Planned** = PRD only, little/no 
 ### 3.23 MCP Server
 - **Purpose:** AI‑native course authoring through the Model Context Protocol.
 - **How it works:** `packages/mcp/src/{index.ts,api-client.ts,config.ts,tools/}`; published
-  as `@classroomio/mcp` (`README.md:258`). Talks to the public API using an automation key.
+  as `@digit-talent/mcp` (`README.md:258`). Talks to the public API using an automation key.
   PRD `mcp-course-authoring [DONE]`.
 - **User flow:** Configure MCP client with API key → AI tools create/update courses.
 
@@ -437,7 +437,7 @@ per‑request DB lookup** (`apps/api/src/middlewares/org-team-member.ts:5–53`)
 **Resource‑scoped middlewares** (`apps/api/src/middlewares/`):
 - `authMiddleware` — requires a session (`auth.ts`).
 - `orgMemberMiddleware` — must be org member; `orgTeamMemberMiddleware` — ADMIN|TUTOR;
-  `orgAdminMiddleware` — ADMIN only (`ARCHITECHTURE.md:233–237`).
+  `orgAdminMiddleware` — ADMIN only (`ARCHITECTURE.md:233–237`).
 - `courseMemberMiddleware` / `courseTeamMemberMiddleware` — course‑level membership/team.
 - `cohortMemberMiddleware` / `cohortTeamMemberMiddleware` — cohort-level.
 - `apiKeyMiddleware` / `automationKeyMiddleware` (+ `automationKeyScopesMiddleware`) —
@@ -610,10 +610,6 @@ These exist in source but are infra/dev tooling rather than demoable product fea
   (paired with `apps/api/src/routes/jobs`, `mediaJob`/`jobStep` tables). Dev queue UI at
   `/admin/queues` (`apps/api/src/routes/admin/queues.ts`).
 - `apps/tenant-router` — multi‑tenant/custom‑domain request routing (backs §3.20).
-- `apps/course-app` / `packages/course-app` — course‑app runtime modules
-  (`pnpm-workspace.yaml:4`).
-- `apps/docs` — documentation site (`pnpm docs:dev`).
-- `apps/website` — marketing site (`pnpm website:dev`).
 - `packages/core` — shared config incl. env access (`packages/core/src/config/env.ts`,
   used by `signup-guard.ts`, `license.ts`, `onboarding.ts`).
 - `packages/storybook` — UI component stories (`pnpm storybook:dev`).
@@ -628,7 +624,7 @@ These exist in source but are infra/dev tooling rather than demoable product fea
 ---
 
 ### How this audit was verified
-Every section traces to files read during the audit: `README.md`, `ARCHITECHTURE.md`,
+Every section traces to files read during the audit: `README.md`, `ARCHITECTURE.md`,
 `AGENTS.md`, `.env.example`, `PRD-TRACKER.md`, `apps/api/src/app.ts`,
 `packages/db/src/schema.ts`, the role/RBAC middlewares, `signup-guard.ts`,
 `onboarding.ts`, `appSetup.ts`, the Polar webhook, the v1 public‑API router, and the

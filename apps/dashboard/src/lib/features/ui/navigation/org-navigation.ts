@@ -1,10 +1,8 @@
 import {
-  ApiIcon,
   ChartColumnIcon,
   AttachmentIcon,
   CommunityIcon,
   CourseIcon,
-  DashboardIcon,
   GoalIcon,
   HomeIcon,
   LandingPageIcon,
@@ -15,8 +13,8 @@ import {
   ZapIcon
 } from '@cio/ui/custom/moving-icons';
 
+import UserPlusIcon from '@lucide/svelte/icons/user-plus';
 import type { AccountOrg } from '$features/app/types';
-import BotIcon from '@lucide/svelte/icons/bot';
 import type { Component } from 'svelte';
 import { isActive } from '$lib/utils/functions/app';
 import type { PlanLimitResource } from '@cio/utils/plans';
@@ -79,19 +77,17 @@ export const baseNavConfig: NavItemConfig[] = [
   },
   {
     group: 'home',
-    titleKey: 'org_navigation.dashboard',
-    path: '/dash',
-    icon: DashboardIcon,
-    matchPattern: '^/org/[^/]+/dash(/.*)?$'
-  },
-  {
-    group: 'home',
     titleKey: 'org_navigation.stats',
     path: '/stats',
     icon: ChartColumnIcon,
     useHashUrl: true,
-    matchPattern: '^/org/[^/]+/(analytics|compliance)(/.*)?$',
+    matchPattern: '^/org/[^/]+/(dash|analytics|compliance)(/.*)?$',
     items: [
+      {
+        titleKey: 'org_navigation.dashboard',
+        path: '/dash',
+        matchPattern: '^/org/[^/]+/dash(/.*)?$'
+      },
       {
         titleKey: 'org_navigation.analytics',
         path: '/analytics',
@@ -125,7 +121,7 @@ export const baseNavConfig: NavItemConfig[] = [
     titleKey: 'org_navigation.cohorts',
     path: '/cohorts',
     icon: GoalIcon,
-    matchPattern: '^/org/[^/]+/cohorts(/.*)?$'
+    matchPattern: '^/org/[^/]+/(cohorts|teams-overview)(/.*)?$'
   },
   {
     group: 'content',
@@ -159,7 +155,7 @@ export const baseNavConfig: NavItemConfig[] = [
     nestedRoutes: [
       {
         path: 'ask',
-        titleKey: 'Ask Question' // Could be translated
+        titleKey: 'community.ask_button'
       }
     ]
   },
@@ -172,31 +168,40 @@ export const baseNavConfig: NavItemConfig[] = [
     matchPattern: '^/org/[^/]+/audience(/.*)?$' // Matches nested routes
   },
   {
-    group: 'automation',
-    titleKey: 'automation.tabs.mcp',
-    path: '/mcp',
-    icon: BotIcon,
+    group: 'people',
+    titleKey: 'org_navigation.access_requests',
+    path: '/access-requests',
+    icon: UserPlusIcon,
     requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/mcp(/.*)?$'
+    matchPattern: '^/org/[^/]+/access-requests/?$'
   },
   {
-    group: 'automation',
-    titleKey: 'automation.tabs.api',
-    path: '/api',
-    icon: ApiIcon,
-    requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/api(/.*)?$'
-  },
-  {
-    group: 'automation',
-    titleKey: 'automation.tabs.zapier',
-    path: '/zapier',
+    titleKey: 'org_navigation.automation',
+    path: '/automation',
     icon: ZapIcon,
     requiresAdmin: true,
-    disableWhenNotAdmin: true,
-    matchPattern: '^/org/[^/]+/zapier(/.*)?$'
+    useHashUrl: true,
+    matchPattern: '^/org/[^/]+/(mcp|api|zapier)(/.*)?$',
+    items: [
+      {
+        titleKey: 'automation.tabs.mcp',
+        path: '/mcp',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/mcp(/.*)?$'
+      },
+      {
+        titleKey: 'automation.tabs.api',
+        path: '/api',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/api(/.*)?$'
+      },
+      {
+        titleKey: 'automation.tabs.zapier',
+        path: '/zapier',
+        requiresAdmin: true,
+        matchPattern: '^/org/[^/]+/zapier(/.*)?$'
+      }
+    ]
   },
   {
     titleKey: 'org_navigation.settings',
@@ -204,63 +209,36 @@ export const baseNavConfig: NavItemConfig[] = [
     icon: SettingsIcon,
     useHashUrl: true, // Use '#' for collapsible parent
     matchPattern: '^/org/[^/]+/settings(/.*)?$', // Matches nested routes
+    // Three groups; each group's pages are tabs on top of the page (see features/settings/utils/settings-tabs.ts)
     items: [
       {
-        titleKey: 'settings.tabs.profile_tab',
+        titleKey: 'settings.groups.account',
         path: '/settings',
-        matchPattern: '^/org/[^/]+/settings/?$'
-      },
-      {
-        titleKey: 'settings.tabs.notifications_tab',
-        path: '/settings/notifications',
-        matchPattern: '^/org/[^/]+/settings/notifications/?$'
+        matchPattern: '^/org/[^/]+/settings(/notifications)?/?$'
       },
       {
         titleKey: 'settings.tabs.organization_tab',
         path: '/settings/org',
-        matchPattern: '^/org/[^/]+/settings/(org|customize-lms|domains|teams)(/.*)?$',
-        nestedRoutes: [
-          {
-            path: 'domains',
-            titleKey: 'settings.organization.organization_profile.custom_domain.heading'
-          },
-          {
-            path: 'teams',
-            titleKey: 'settings.organization.organization_profile.team.heading'
-          },
-          {
-            path: 'customize-lms',
-            titleKey: 'settings.tabs.customize_lms_tab'
-          }
-        ]
+        matchPattern: '^/org/[^/]+/settings/(org|customize-lms|domains|teams|landingpage|auth)(/.*)?$'
       },
       {
-        titleKey: 'settings.tabs.landing_page_tab',
-        path: '/settings/landingpage'
-      },
-      {
-        titleKey: 'settings.tabs.billing_tab',
-        path: '/settings/billing'
-      },
-      {
-        titleKey: 'settings.tabs.ai_credits_tab',
-        path: '/settings/ai-credits'
-      },
-      {
-        titleKey: 'settings.tabs.ai_tutor_tab',
-        path: '/settings/ai-tutor'
-      },
-      {
-        titleKey: 'settings.tabs.auth_tab',
-        matchPattern: '^/org/[^/]+/settings/auth(/.*)?$',
-        path: '/settings/auth',
-        isPaid: true
+        titleKey: 'settings.groups.billing_ai',
+        path: '/settings/billing',
+        matchPattern: '^/org/[^/]+/settings/(billing|ai-credits|ai-tutor)/?$'
       }
     ],
     nestedRoutes: [
       {
         path: 'notifications',
         titleKey: 'settings.tabs.notifications_tab'
+      },
+      {
+        path: 'workspaces',
+        titleKey: 'account.workspaces.page_title'
+      },
+      {
+        path: 'landingpage',
+        titleKey: 'settings.tabs.landing_page_tab'
       },
       {
         path: 'billing',
@@ -303,6 +281,16 @@ export const baseNavConfig: NavItemConfig[] = [
 ];
 
 /**
+ * Breadcrumbs render nested route titles as-is, so resolve the translation keys here.
+ */
+export function translateNestedRoutes(
+  nestedRoutes: NestedRouteConfig[] | undefined,
+  t: (key: string) => string
+): NestedRouteConfig[] | undefined {
+  return nestedRoutes?.map((nestedRoute) => ({ ...nestedRoute, titleKey: t(nestedRoute.titleKey) }));
+}
+
+/**
  * Get navigation items based on organization context and permissions
  */
 export function getOrgNavigationItems(
@@ -343,7 +331,7 @@ export function getOrgNavigationItems(
       isExpanded: config.items ? isActive(pagePathname, fullPath, matchPattern) : undefined,
       disabled: Boolean(config.disableWhenNotAdmin && !isOrgAdmin),
       useHashUrl: config.useHashUrl,
-      nestedRoutes: config.nestedRoutes,
+      nestedRoutes: translateNestedRoutes(config.nestedRoutes, t),
       supportsDynamicSegment: config.supportsDynamicSegment,
       isPaid: config.isPaid
     };
@@ -364,7 +352,7 @@ export function getOrgNavigationItems(
           path: subConfig.path,
           matchPattern: subMatchPattern,
           isPaid: subConfig.isPaid,
-          nestedRoutes: subConfig.nestedRoutes
+          nestedRoutes: translateNestedRoutes(subConfig.nestedRoutes, t)
         };
       });
     }
@@ -379,7 +367,6 @@ const GROUP_ORDER: Array<{ key: string | null; labelKey: string | null }> = [
   { key: 'home', labelKey: 'org_navigation.home' },
   { key: 'content', labelKey: 'org_navigation.content' },
   { key: 'people', labelKey: 'org_navigation.people' },
-  { key: 'automation', labelKey: 'org_navigation.automation' },
   { key: null, labelKey: null }
 ];
 
@@ -427,7 +414,7 @@ export function getOrgNavigationGroups(
       isExpanded: config.items ? isActive(pathnameOnly, fullPath, matchPattern) : undefined,
       disabled: Boolean(config.disableWhenNotAdmin && !isOrgAdmin),
       useHashUrl: config.useHashUrl,
-      nestedRoutes: config.nestedRoutes,
+      nestedRoutes: translateNestedRoutes(config.nestedRoutes, t),
       supportsDynamicSegment: config.supportsDynamicSegment,
       isPaid: config.isPaid,
       upgrade: config.upgradeResource ? Boolean(limitsReached[config.upgradeResource]) : undefined
@@ -447,7 +434,7 @@ export function getOrgNavigationGroups(
           path: subConfig.path,
           matchPattern: subMatchPattern,
           isPaid: subConfig.isPaid,
-          nestedRoutes: subConfig.nestedRoutes
+          nestedRoutes: translateNestedRoutes(subConfig.nestedRoutes, t)
         };
       });
     }

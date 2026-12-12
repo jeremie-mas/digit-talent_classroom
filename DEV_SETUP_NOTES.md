@@ -1,6 +1,6 @@
-# ClassroomIO — Local Dev Setup Guide
+# digit-talent — Local Dev Setup Guide
 
-A practical guide to running classroomio locally for development, plus a
+A practical guide to running digit-talent locally for development, plus a
 troubleshooting reference for the errors you're likely to hit. Use it to set up a
 fresh machine or to onboard a new contributor.
 
@@ -24,6 +24,17 @@ fresh machine or to onboard a new contributor.
 
 ## 2. Setup steps
 
+### Fast path (recommended)
+```bash
+pnpm i
+pnpm bootstrap   # does Steps 2–5 below for you; safe to re-run
+pnpm dev         # Step 6
+```
+`pnpm bootstrap` (`scripts/bootstrap.mjs`) creates the four `.env` files with local
+values and freshly generated secrets (only filling keys that are missing), starts
+Postgres + Redis, runs `db:setup:seed` (`--no-seed` to skip demo data) and builds the
+shared packages. The manual steps below are what it does, for when you need control.
+
 ### Step 1 — Install dependencies
 ```bash
 pnpm i
@@ -38,7 +49,7 @@ into both files.
 
 **`apps/api/.env`**
 ```bash
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/classroomio"
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/classroom_dt"
 REDIS_URL="redis://localhost:6379"
 PUBLIC_SERVER_URL="http://localhost:3002"
 TRUSTED_ORIGINS="http://localhost:5173"        # the dashboard dev origin
@@ -72,7 +83,17 @@ cp apps/api/.env apps/jobs/.env
 docker compose -f docker-compose.yaml up -d postgres redis
 ```
 (Optional — object storage for uploads:
-`docker compose -f docker-compose.yaml --profile minio up -d minio minio-init`.)
+`docker compose -f docker-compose.yaml --profile minio up -d minio minio-init`.
+Console http://localhost:9001 (`minioadmin` / `minioadmin`); buckets `videos`, `documents`,
+`media`. Then add to `apps/api/.env`:)
+```bash
+OBJECT_STORAGE_ENDPOINT=http://localhost:9000
+OBJECT_STORAGE_PUBLIC_ENDPOINT=http://localhost:9000
+OBJECT_STORAGE_ACCESS_KEY_ID=minioadmin
+OBJECT_STORAGE_SECRET_ACCESS_KEY=minioadmin
+OBJECT_STORAGE_FORCE_PATH_STYLE=true
+OBJECT_STORAGE_MEDIA_PUBLIC_BASE_URL=http://localhost:9000/media
+```
 
 ### Step 4 — Set up + seed the database
 ```bash
@@ -82,21 +103,22 @@ pnpm --filter @cio/db db:setup:seed              # creates schema + demo data
 
 ### Step 5 — Build the shared packages once
 ```bash
-pnpm build
+pnpm turbo run build --filter=@cio/dashboard... --filter=@cio/jobs-worker... --filter=!@cio/dashboard --filter=!@cio/jobs-worker
 ```
 The dashboard/api import workspace libs (`@cio/ui`, `@cio/api`, `@cio/db`, …) from
 their `dist/`, which only exists after a build. (If `@cio/jobs-worker` fails here on
 `ffmpegProbeLuma`, that's a known branch bug — see Known issues; it doesn't block
 dashboard/api.)
 
-### Step 6 — Run the app (two terminals)
+### Step 6 — Run the app
+```bash
+pnpm dev              # API + workers + dashboard + UI watcher, one terminal
+```
+Or split across two terminals:
 ```bash
 pnpm api:dev          # API (port 3002) + background workers
-pnpm dashboard:dev    # dashboard UI (port 5173)
+pnpm dashboard:dev    # dashboard UI (port 5173) + UI watcher
 ```
-> Don't use `pnpm dev` — it tries to start the whole monorepo (~20 services) and
-> currently trips a turbo concurrency limit. The two scoped commands above are the
-> day-to-day workflow.
 
 ### Step 7 — Log in
 Open http://localhost:5173/login → `admin@test.com` / `123456`.
@@ -124,20 +146,31 @@ enough — developing costs nothing.
 
 | Service     | URL / Port            | Notes                            |
 |-------------|-----------------------|----------------------------------|
-| API         | http://localhost:3002 | backend (`API_PORT` default)     |
+| API         | http://localhost:3002 | backend (default when `PORT` unset) |
 | Dashboard   | http://localhost:5173 | Vite dev server                  |
-| Postgres    | localhost:5432        | Docker container `cio-postgres`  |
+| Postgres    | localhost:5433        | Docker container `cio-postgres`  |
 | Redis       | localhost:6379        | Docker container `cio-redis`     |
 | MinIO       | 9000 / console 9001   | only if started (optional)       |
 | jobs-worker | (none)                | background worker, no HTTP port  |
 
 ## 4. Demo accounts
 
-Seeded accounts use password **`123456`** (verified against the seed's bcrypt hashes):
+Seeded accounts use password **`123456`** (verified against the seed's bcrypt hashes).
+Each person lands on their own interface after signing in:
 
-- `admin@test.com` / `123456`  (admin — "Elon Gates")
-- `enterprise@test.com`, `early-adopter@test.com`, and the `*-student@test.com`
-  accounts — also `123456`
+| Account | Role | Lands on |
+|---------|------|----------|
+| `superadmin@test.com` | **Super admin** (platform): creates organizations, appoints their admins | `/platform` |
+| `admin@test.com` | Admin of `udemy-test` and `coursera-test` | org dashboard |
+| `enterprise@test.com` | Admin of `coursera-test` | org dashboard |
+| `early-adopter@test.com` | Admin of `skillshare-test` | org dashboard |
+| `student@test.com` | Learner in `udemy-test` and `coursera-test` | `/lms` |
+| `enterprise-student@test.com` | Learner in `coursera-test` | `/lms` |
+| `early-adopter-student@test.com` | Learner in `skillshare-test` | `/lms` |
+
+The super admin is the auth user with `role = 'admin'` (Better Auth admin plugin), seeded from
+`is_super_admin: true` in `packages/db/users.json`. With `PUBLIC_IS_SELFHOSTED=false` only the super
+admin can create organizations.
 
 > `test@test.com`'s seed hash doesn't match common passwords — use `admin@test.com`.
 
@@ -149,10 +182,9 @@ Seeded accounts use password **`123456`** (verified against the seed's bcrypt ha
 |---------|-------|-----|
 | `no such service: db-init` | `db-init` was removed; the `api` container now runs DB setup | Don't reference `db-init`. For host dev use `db:setup:seed` (Step 4). |
 | `DATABASE_URL or PRIVATE_DATABASE_URL ... required` | `packages/db/.env` missing (db scripts read their own dir) | `cp packages/db/.env.example packages/db/.env` |
-| `password authentication failed for user "postgres"` | `localhost:5432` is another project's Postgres, not classroomio's | Stop the other container / free port 5432, then recreate: `docker compose -f docker-compose.yaml up -d postgres` |
-| `Failed to resolve entry for package "@cio/*"` | shared packages not built (`dist/` missing) | `pnpm build`, then re-run the dev commands |
+| `password authentication failed for user "postgres"` | `localhost:5433` is another project's Postgres, not digit-talent's | Stop the other container / free port 5433, then recreate: `docker compose -f docker-compose.yaml up -d postgres` |
+| `Failed to resolve entry for package "@cio/*"` | shared packages not built (`dist/` missing) | `pnpm bootstrap` (or Step 5), then re-run the dev commands |
 | `'rm'/'cp' is not recognized` or `spawn EINVAL` (Windows) | Unix command / `.cmd` spawn in a script | Already fixed in-repo (rimraf, Node copy, `shell:true`). Run `pnpm i` to get latest. |
-| `invalid task configuration … N persistent tasks … concurrency` | `pnpm dev` starts the whole monorepo past turbo's cap | Use scoped `pnpm api:dev` + `pnpm dashboard:dev` instead |
 | `ZodError … REDIS_URL ... expected string, received undefined` | `apps/jobs/.env` missing `REDIS_URL` | `cp apps/api/.env apps/jobs/.env` and set `REDIS_URL=redis://localhost:6379` |
 | `API upstream not configured` (502) on login | dashboard SSR proxy has no upstream | Set `PRIVATE_SERVER_URL=http://localhost:3002` in `apps/dashboard/.env`, restart dashboard |
 | Login `Invalid email or password` | wrong demo password | Use `admin@test.com` / **`123456`** |
@@ -172,8 +204,6 @@ Seeded accounts use password **`123456`** (verified against the seed's bcrypt ha
   thumbnail-feature owner.
 - **ffmpeg/ffprobe not installed** — media jobs need these binaries on `PATH` (or set
   `FFMPEG_PATH` / `FFPROBE_PATH`). Other workers are unaffected.
-- **`pnpm dev` concurrency** — full-stack run needs a turbo `--concurrency` bump;
-  intentionally not changed. Use the scoped workflow.
 
 ## 7. Windows notes
 

@@ -1,21 +1,18 @@
 import type { Cookies } from '@sveltejs/kit';
 import { authServerClient } from './server';
-import { classroomio } from '$lib/utils/services/api';
+import { digitTalent } from '$lib/utils/services/api';
 import { getCioCookieString } from '$lib/utils/functions/cookies';
-import { getRequestBaseUrl } from '$lib/utils/services/api';
 
 export const getSessionData = async (cookies: Cookies): Promise<App.Locals | null> => {
   try {
     const cioCookies = getCioCookieString(cookies);
-    console.log('cioCookies', cioCookies);
 
     if (!cioCookies) return null;
 
     const locals = await getThroughAuthClient(cioCookies);
-    console.log('has locals', !!locals);
     if (!locals) return null;
 
-    // This will always be true because if we don't have classroomio cookies, we won't be able to this line of code.
+    // This will always be true because if we don't have digit-talent cookies, we won't be able to this line of code.
     locals.fromSessions = true;
 
     return locals;
@@ -26,7 +23,7 @@ export const getSessionData = async (cookies: Cookies): Promise<App.Locals | nul
 };
 
 export async function getThroughTrpc(allCookies: string) {
-  const session = await classroomio.session.$get(undefined, {
+  const session = await digitTalent.session.$get(undefined, {
     headers: {
       cookie: allCookies
     }
@@ -38,9 +35,6 @@ export async function getThroughTrpc(allCookies: string) {
 }
 
 export async function getThroughAuthClient(allCookies: string) {
-  const baseURL = getRequestBaseUrl();
-  console.log('baseURL', baseURL);
-  console.log('allCookies', allCookies);
   const session = await authServerClient.getSession({
     fetchOptions: {
       headers: {

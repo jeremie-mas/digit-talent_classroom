@@ -1,4 +1,4 @@
-# ClassroomIO Docker Self-Hosting
+# digit-talent Docker Self-Hosting
 
 ## Prerequisites
 
@@ -8,68 +8,26 @@
 ## Quick Start
 
 ```bash
-git clone https://github.com/classroomio/classroomio.git
-cd classroomio
-cp .env.example .env
-# Edit .env — set your dashboard domain and secrets
-./run-docker-full-stack.sh
+git clone https://github.com/jeremie-mas/digit-talent_classroom.git
+cd digit-talent_classroom
+pnpm install
+pnpm docker
 ```
 
-The script builds and starts: **postgres**, **redis**, **minio** (object storage), **api** (`localhost:3081`), **dashboard** (`localhost:3082`), and the **jobs** worker (background processing). Database schema setup runs automatically inside the `api` container on startup (see [`docker/entrypoint-api.sh`](../entrypoint-api.sh); skip with `SKIP_DB_SETUP=true`).
+`pnpm docker` creates `.env` from `.env.example` if it is missing, then builds and starts: **postgres**, **redis**, **minio** (object storage), **api** (`localhost:3081`), **dashboard** (`localhost:3082`), and the **jobs** worker (background processing). Database schema setup runs automatically inside the `api` container on startup (see [`docker/entrypoint-api.sh`](../entrypoint-api.sh); skip with `SKIP_DB_SETUP=true`).
 
 It auto-generates secure values for `PRIVATE_SERVER_KEY` and `BETTER_AUTH_SECRET` when they are missing or left at placeholders, and randomizes MinIO credentials on first provision.
 
 > **The jobs worker is required, not optional.** Without it, video processing, captions/transcription, AI course generation, and most emails are enqueued in Redis but never run — uploads stay stuck "processing" with no error. See [Background Jobs Worker](#background-jobs-worker) below.
 
-## Run from Pre-built Images (no build)
+## Upgrades
 
-The Quick Start builds images from source — that needs the full repo and ~8 GB RAM for the
-dashboard build. Most self-hosters should instead **pull** the published `classroomio/{api,dashboard,jobs}`
-images. You only need [`docker-compose.images.yaml`](../../docker-compose.images.yaml) and a `.env`:
-
-```bash
-# 1. Get just the compose file + env template (no full clone required)
-curl -O https://raw.githubusercontent.com/classroomio/classroomio/main/docker-compose.images.yaml
-curl -o .env https://raw.githubusercontent.com/classroomio/classroomio/main/.env.example
-# 2. Edit .env — set CIO_VERSION (pin a release!), DASHBOARD_ORIGIN, secrets, SMTP
-# 3. Pull and start
-CIO_VERSION=1.4.2 docker compose -f docker-compose.images.yaml --env-file .env pull
-CIO_VERSION=1.4.2 docker compose -f docker-compose.images.yaml --env-file .env up -d
-```
-
-From a full clone you can also use the helper: `./run-docker-full-stack.sh --images`.
-
-> Secrets aren't auto-generated in this path (the helper script does that). Set `BETTER_AUTH_SECRET`
-> and `PRIVATE_SERVER_KEY` to strong random values yourself.
-
-## Versioning & Upgrades
-
-Published images use a **rolling `latest` + pinned releases** tag policy:
-
-| Tag | Meaning | Use it for |
-|-----|---------|-----------|
-| `1.4.2` (exact) | An immutable, smoke-tested release | **Production — always pin this** |
-| `1.4`, `1` | Latest patch/minor of that line | Tracking a line |
-| `latest` | The freshest `main` build (rolling; may include unreleased code) | Trying the newest code |
-
-`latest` moves on **every merge to `main`**, so it can change under you. **Pin `CIO_VERSION` to an
-exact version in production** so a merge can't break you unattended.
-
-```bash
-# Upgrade: bump the version, pull, recreate
-CIO_VERSION=1.5.0 docker compose -f docker-compose.images.yaml --env-file .env pull
-CIO_VERSION=1.5.0 docker compose -f docker-compose.images.yaml --env-file .env up -d
-
-# Rollback: set CIO_VERSION back to the previous release and repeat
-```
+Pull the new code and run `pnpm docker` again to rebuild the images.
 
 Schema migrations run automatically on `api` startup (`db:setup`), so upgrades need no manual DB
 step. If a release consolidates ("squashes") older migrations, the startup baseline detects an
 existing instance and adopts the new baseline as already-applied — your database is upgraded in
 place without re-running schema that already exists.
-
-(Maintainers: every published image is boot-smoke-tested in CI before it ships — see
-[`PUBLISHING_IMAGES.md`](PUBLISHING_IMAGES.md).)
 
 ## Environment Variables
 
@@ -77,12 +35,13 @@ All Docker services read from a single root `.env` file. See [`.env.example`](..
 
 Key points:
 
-- **Required:** `PUBLIC_IS_SELFHOSTED=true`, `DASHBOARD_ORIGIN` (set this to your real domain in production — it also drives public media URLs, see [Production Object Storage](#production-object-storage)).
+- **Required:** `DASHBOARD_ORIGIN` (set this to your real domain in production — it also drives public media URLs, see [Production Object Storage](#production-object-storage)).
+- **Platform mode:** `PUBLIC_IS_SELFHOSTED=false` (default) runs the multi-school platform — set `SUPER_ADMIN_EMAILS` to the email(s) of the platform super admin, who signs up with it and creates the schools and their admins from `/platform`. `PUBLIC_IS_SELFHOSTED=true` runs a single school instead (the first sign-up creates it). The dashboard bakes this flag in at build time, so rebuild after changing it.
 - **API routing:** Browser dashboard calls go to the dashboard origin and are proxied to `PRIVATE_SERVER_URL` (default: `http://api:3081`). You do not need API/dashboard cookie-domain matching for normal dashboard auth.
 - **Direct API access (optional):** Set `PUBLIC_SERVER_URL` and `TRUSTED_ORIGINS` only if browsers or third-party clients need to call the API origin directly.
 - **CSP (runtime):** `ALLOWED_EXTERNAL_DOMAINS` (overrides all) or per-directive: `CSP_SCRIPT_SRC_DOMAINS`, `CSP_STYLE_SRC_DOMAINS`, `CSP_CONNECT_SRC_DOMAINS`, `CSP_FRAME_SRC_DOMAINS`, `CSP_FONT_SRC_DOMAINS`, `CSP_MEDIA_SRC_DOMAINS`. These are read at container startup — no image rebuild needed. The API does not need to be added for normal dashboard calls.
 - **Auth cookies:** No cookie-domain env is needed. The dashboard proxy makes auth first-party and Better Auth sets host-only dashboard cookies.
-- **Auto-generated:** `PRIVATE_SERVER_KEY`, `BETTER_AUTH_SECRET` (by `./run-docker-full-stack.sh`). A strong value you set yourself is never overwritten.
+- **Auto-generated:** `PRIVATE_SERVER_KEY`, `BETTER_AUTH_SECRET` (by `pnpm docker`). A strong value you set yourself is never overwritten.
 - **Auto-configured:** All `MINIO_*` / `OBJECT_STORAGE_*` vars (by the startup script, with randomized MinIO credentials).
 - **Email (effectively required):** SMTP (or Zoho). See [Email](#email) — without it, signup verification, password reset, and invites do not send.
 - **Optional:** Google OAuth, Unsplash, `LICENSE_KEY` (enterprise).
@@ -93,7 +52,7 @@ Key points:
 ## Verify
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml ps
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml ps
 curl -sS http://localhost:3081/    # API — returns JSON
 curl -I  http://localhost:3082/    # Dashboard — returns 200
 ```
@@ -112,14 +71,13 @@ docker exec cio-api pnpm --filter @cio/db db:setup:seed
 All commands use this prefix — abbreviated as `dc` below:
 
 ```
-dc = docker compose --env-file .env -p classroomio -f docker-compose.yaml
+dc = docker compose --env-file .env -p digit-talent -f docker-compose.yaml
 ```
 
 | Task | Command |
 |------|---------|
-| Full stack (pulls pre-built images, with MinIO) | `./run-docker-full-stack.sh` |
-| Build from source instead of pulling | `./run-docker-full-stack.sh --build` |
-| Exclude MinIO | `./run-docker-full-stack.sh --no-minio` |
+| Full stack (build from source, with MinIO) | `pnpm docker` |
+| Stop the full stack | `pnpm docker:down` |
 | API-only smoke test | `dc up --build -d postgres redis api` |
 | Service status | `dc ps` |
 | Stream logs | `dc logs -f api dashboard` |
@@ -131,8 +89,8 @@ dc = docker compose --env-file .env -p classroomio -f docker-compose.yaml
 ### Build Images Locally
 
 ```bash
-docker build -f docker/Dockerfile.api -t classroomio/api:latest .
-docker build -f docker/Dockerfile.dashboard -t classroomio/dashboard:latest .
+docker build -f docker/Dockerfile.api -t digit-talent/api:latest .
+docker build -f docker/Dockerfile.dashboard -t digit-talent/dashboard:latest .
 ```
 
 ### Inspect Container Env Vars
@@ -174,7 +132,7 @@ Data is preserved in the `minio-data` volume.
 
 ## Background Jobs Worker
 
-The `jobs` service (`cio-jobs`) is a BullMQ worker that processes everything ClassroomIO does
+The `jobs` service (`cio-jobs`) is a BullMQ worker that processes everything digit-talent does
 asynchronously:
 
 - **Video processing** — probe, thumbnails, audio extraction, transcoding
@@ -187,7 +145,7 @@ It shares Redis and the database with the API. It is started automatically by th
 script. If it is not running, jobs accumulate in Redis and silently never complete.
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml logs -f jobs
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml logs -f jobs
 ```
 
 > Note: the in-course **AI tutor chat** runs synchronously inside the API and does not need the
@@ -227,7 +185,7 @@ data.** Back up regularly:
 
 ```bash
 # Database (most important)
-docker exec cio-postgres pg_dump -U postgres classroomio > backup-$(date +%F).sql
+docker exec cio-postgres pg_dump -U postgres digit-talent > backup-$(date +%F).sql
 
 # Object storage — copy the minio-data volume, or use `mc mirror` to an off-box bucket
 ```
@@ -244,9 +202,8 @@ run setup once out-of-band. The worker queues can also be scaled independently b
 
 ## HLS Video Playback
 
-Signed HLS playback (`HLS_SIGNING_SECRET`) is validated by the `tenant-router` Cloudflare Worker,
-which is **not** part of this compose stack. Self-hosted deployments serve media via the object
-storage public URL above; signed-HLS delivery is out of scope for the compose setup.
+HLS segments are streamed by the API's `/hls/*` route (reached through the dashboard's `/proxy`),
+which checks the signed `cio_hls` playback cookie (`HLS_SIGNING_SECRET`) before reading from object storage.
 
 ## Rebuild After Code Changes
 
@@ -254,13 +211,13 @@ This setup builds images from source (no live hot reload). Code changes require 
 
 ```bash
 # One service
-docker compose --env-file .env -p classroomio -f docker-compose.yaml up -d --build api
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --build api
 
 # Both (e.g. shared packages/* changed)
-docker compose --env-file .env -p classroomio -f docker-compose.yaml up -d --build api dashboard
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --build api dashboard
 
 # Full stack
-./run-docker-full-stack.sh
+pnpm docker
 ```
 
 ## Troubleshooting
@@ -277,7 +234,7 @@ docker container prune -f      # free stopped containers
 
 > **Warning:** `docker volume prune` removes volumes not used by any container. If run after `docker compose ... down`, it deletes `postgres-data`, `redis-data`, and `minio-data`. Use only the prunes above to free space safely.
 
-Then restart: `./run-docker-full-stack.sh`
+Then restart: `pnpm docker`
 
 ### "The database system is in recovery mode" (57P03)
 
@@ -288,7 +245,7 @@ Postgres has not finished starting. Wait 30-60 seconds and retry. The compose he
 Same root cause as disk full. Free space using the steps above and restart MinIO:
 
 ```bash
-docker compose --env-file .env -p classroomio -f docker-compose.yaml restart minio
+docker compose --env-file .env -p digit-talent -f docker-compose.yaml restart minio
 ```
 
 ### SMTP Errors in Logs
@@ -304,5 +261,4 @@ lsof -nP -iTCP:3082 -sTCP:LISTEN
 
 ## Related
 
-- [Self-hosting docs](https://classroomio.com/docs/self-hosted/docker) — published guide with Docker, Railway, and Coolify instructions
-- [`docker/docs/PUBLISHING_IMAGES.md`](PUBLISHING_IMAGES.md) — publishing Docker images to Docker Hub
+- [`render.yaml`](../../render.yaml) — Render Blueprint (API, dashboard, workers, Postgres, Redis)

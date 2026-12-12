@@ -1,4 +1,4 @@
-import { BaseApiWithErrors, classroomio } from '$lib/utils/services/api';
+import { BaseApiWithErrors, digitTalent } from '$lib/utils/services/api';
 import { snackbar } from '$features/ui/snackbar/store';
 import type { DeleteCourseContentRequest, UpdateCourseContentRequest } from '../utils/types';
 import { ContentType } from '@cio/utils/constants/content';
@@ -16,7 +16,7 @@ export class ContentApi extends BaseApiWithErrors {
   ) {
     const result = await this.execute<UpdateCourseContentRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].content.$put({
+        digitTalent.course[':courseId'].content.$put({
           param: { courseId },
           json: { items }
         }),
@@ -40,7 +40,7 @@ export class ContentApi extends BaseApiWithErrors {
   ) {
     const result = await this.execute<DeleteCourseContentRequest>({
       requestFn: () =>
-        classroomio.course[':courseId'].content.$delete({
+        digitTalent.course[':courseId'].content.$delete({
           param: { courseId },
           json: payload
         }),

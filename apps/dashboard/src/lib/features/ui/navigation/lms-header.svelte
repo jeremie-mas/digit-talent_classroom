@@ -6,6 +6,7 @@
   import * as Popover from '@cio/ui/base/popover';
   import Search from '../search.svelte';
   import LmsBreadcrumbs from './lms-breadcrumbs.svelte';
+  import InterfaceSwitcher from './interface-switcher.svelte';
   import RefreshCcwIcon from '@lucide/svelte/icons/refresh-ccw';
   import * as Empty from '@cio/ui/base/empty';
 
@@ -29,6 +30,8 @@
     <LmsBreadcrumbs />
 
     <span class="grow"></span>
+
+    <InterfaceSwitcher current="learner" />
 
     {#if !hideSearch}
       <Search scope="lms" />

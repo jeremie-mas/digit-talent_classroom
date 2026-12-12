@@ -24,8 +24,8 @@
   {#if !disableSignup}
     <li class={isMobile ? '' : 'block'}>
       <div class="flex">
-        <Button variant="link" size="sm" href={'/signup' + redirect} onclick={onMobileClick}>
-          {$t('navigation.signup')}
+        <Button variant="link" size="sm" href="/request-access" onclick={onMobileClick}>
+          {$t('login.request_access')}
         </Button>
       </div>
     </li>

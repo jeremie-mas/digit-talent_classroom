@@ -276,6 +276,33 @@
     });
   }
 
+  function getQuestionExplanation(question: Question) {
+    const explanation = question.settings?.explanation;
+    return typeof explanation === 'string' ? explanation : '';
+  }
+
+  function updateQuestionExplanation(questionId: string | number, explanation: string) {
+    questionnaire.update((currentQuestionnaire) => {
+      const questionIndex = currentQuestionnaire.questions.findIndex(
+        (question) => String(question.id) === String(questionId)
+      );
+      if (questionIndex === -1) return currentQuestionnaire;
+
+      const questions = [...currentQuestionnaire.questions];
+      const question = questions[questionIndex];
+      questions[questionIndex] = {
+        ...question,
+        settings: {
+          ...question.settings,
+          explanation
+        },
+        isDirty: true
+      };
+
+      return { ...currentQuestionnaire, questions };
+    });
+  }
+
   function moveSection(sectionId: string, direction: -1 | 1) {
     const currentIndex = activeSections.findIndex((section) => section.id === sectionId);
     const targetIndex = currentIndex + direction;
@@ -407,6 +434,16 @@
           />
         {/snippet}
       </ExerciseQuestion.QuestionRenderer>
+
+      <TextareaField
+        label={$t('course.navItem.lessons.exercises.all_exercises.explanation_label')}
+        helperMessage={$t('course.navItem.lessons.exercises.all_exercises.explanation_helper')}
+        value={getQuestionExplanation(question)}
+        rows={3}
+        oninput={(event) => updateQuestionExplanation(question.id, event.currentTarget.value)}
+        placeholder={$t('course.navItem.lessons.exercises.all_exercises.explanation_placeholder')}
+        className="mt-4"
+      />
 
       {#if getQuestionErrorMsg(errors, question, 'option')}
         <p class="text-sm text-red-500">{getQuestionErrorMsg(errors, question, 'option')}</p>

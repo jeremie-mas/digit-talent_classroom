@@ -11,6 +11,8 @@ import { sendEmail } from '@cio/email';
  */
 export const config: BetterAuthOptions['emailAndPassword'] = {
   enabled: true,
+  // No public sign-up: accounts are created when an access request is approved (see auth/activation.ts)
+  disableSignUp: true,
   password: {
     hash: async (password) => {
       return await bcrypt.hash(password, 10);

@@ -48,7 +48,7 @@ export function getDashboardBaseUrl(org?: DashboardOrg): string {
 }
 
 /**
- * Returns the admin dashboard origin (`app.classroomio.com` in cloud).
+ * Returns the admin dashboard origin (`app.digit-talent.com` in cloud).
  * Use for team-member invite links (admin/tutor) — not student-facing URLs.
  */
 export function getAppBaseUrl(): string {

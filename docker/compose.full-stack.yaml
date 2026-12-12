@@ -1,0 +1,9 @@
+# Overlay used by `pnpm docker` (scripts/docker.mjs) on top of docker-compose.yaml.
+# In the full stack the api/jobs containers reach Postgres and Redis over the compose
+# network, so they don't need host ports — dropping them avoids clashes with other
+# local projects (or a `pnpm dev` Postgres) already bound to 5433/6379.
+services:
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []

@@ -7,10 +7,7 @@ supabase
 static
 dist
 docker
-packages/storybook/storybook-static
 
-**/course-app
-apps/docs
 apps/api/static
 
 pnpm-lock.yaml

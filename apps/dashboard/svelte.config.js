@@ -5,9 +5,9 @@ import { getCspDomains } from './src/lib/utils/csp-domains.js';
 import path from 'path';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
-const IS_CLOUDFLARE = process.env.CI_ENVIRONMENT === 'cloudflare';
-
-const adapterCloudflare = IS_CLOUDFLARE ? (await import('@sveltejs/adapter-cloudflare')).default : null;
+// precompress: the Node server then sends brotli/gzip copies of the JS/CSS assets (it serves them
+// uncompressed otherwise, ~4× more to download on the first visit)
+const adapter = adapterNode({ precompress: true });
 const isSelfHosted = process.env.PUBLIC_IS_SELFHOSTED === 'true';
 const csp = getCspDomains(isSelfHosted, process.env.PUBLIC_SERVER_URL);
 
@@ -15,20 +15,19 @@ const csp = getCspDomains(isSelfHosted, process.env.PUBLIC_SERVER_URL);
 const config = {
   preprocess: [vitePreprocess({})],
   kit: {
-    // Default: Node server (Render, Docker). Opt into Cloudflare Pages only when CI_ENVIRONMENT=cloudflare.
-    adapter: IS_CLOUDFLARE ? adapterCloudflare() : adapterNode(),
+    // Node server (Render, Docker)
+    adapter,
     alias: {
       $lib: path.resolve('./src/lib'),
       $features: path.resolve('./src/lib/features'),
-      $mail: path.resolve('./src/mail'),
       '$src/tools': path.resolve('./node_modules/@cio/ui/src/tools/index.ts'),
-      '$src/base/*': path.resolve('./node_modules/@cio/ui/src/base/*'),
+      '$src/base/*': path.resolve('./node_modules/@cio/ui/src/base'),
       '@cio/ui': path.resolve('./node_modules/@cio/ui/src'),
-      '@cio/ui/*': path.resolve('./node_modules/@cio/ui/src/*'),
+      '@cio/ui/*': path.resolve('./node_modules/@cio/ui/src'),
       '@cio/api': path.resolve('./node_modules/@cio/api/dist'),
-      '@cio/api/*': path.resolve('./node_modules/@cio/api/dist/*'),
+      '@cio/api/*': path.resolve('./node_modules/@cio/api/dist'),
       '@cio/utils': path.resolve('./node_modules/@cio/utils/dist'),
-      '@cio/utils/*': path.resolve('./node_modules/@cio/utils/dist/*'),
+      '@cio/utils/*': path.resolve('./node_modules/@cio/utils/dist'),
       '@cio/db/types': path.resolve('./node_modules/@cio/db/src/types.ts')
     },
     csp: {

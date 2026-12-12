@@ -6,6 +6,8 @@ import { sendChangeEmailConfirmation, sendVerificationEmail } from './auth/email
 
 import { betterAuth } from 'better-auth/minimal';
 import { createProfileHook } from './auth/hooks/create-profile';
+import { isConfiguredSuperAdminEmail } from './auth/hooks/super-admin';
+import { PLATFORM_ROLE } from '@cio/utils/constants';
 import { customSession } from 'better-auth/plugins/custom-session';
 import { db } from '@db/drizzle';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
@@ -25,7 +27,7 @@ export { mintLoginLinkToken } from './auth/login-link';
 /**
  * Cloud (multi-tenant) only. Routes OAuth/SSO callbacks to the canonical
  * production URL while completing the flow on whichever tenant host the
- * user signed in from (<org>.myclassroomio.com or a BYOD domain).
+ * user signed in from (<org>.mydigit-talent.com or a BYOD domain).
  *
  * Self-hosted instances proxy browser auth through the dashboard origin, so
  * the OAuth proxy plugin is only needed for cloud tenant/BYOD domains.
@@ -36,6 +38,24 @@ function buildOAuthProxyPlugin() {
   }
   return [oAuthProxy({ productionURL: CONSTANTS.BASE_URL })];
 }
+
+const googleClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+
+// Google sign-in is only registered when its OAuth credentials are set
+const socialProviders =
+  googleClientId && googleClientSecret
+    ? {
+        google: {
+          clientId: googleClientId,
+          clientSecret: googleClientSecret,
+          accessType: 'offline' as const,
+          prompt: 'select_account consent' as const,
+          // Google cannot create accounts (sign-up is closed); the login page no longer offers it
+          disableSignUp: true
+        }
+      }
+    : {};
 
 export const auth: ReturnType<typeof betterAuth> = betterAuth({
   baseURL: CONSTANTS.BASE_URL,
@@ -55,14 +75,7 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
     enabled: true,
     sendVerificationEmail
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      accessType: 'offline',
-      prompt: 'select_account consent'
-    }
-  },
+  socialProviders,
   trustedOrigins: (request) => {
     const origins = [...CONSTANTS.TRUSTED_ORIGINS];
     const originHeader = request?.headers.get('origin');
@@ -75,7 +88,7 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
     return origins;
   },
   advanced: {
-    cookiePrefix: 'classroomio',
+    cookiePrefix: 'digit-talent',
     // Browser auth is first-party through tenant-router or the dashboard proxy,
     // so cookies should stay host-only on the dashboard/public-site origin.
     crossSubDomainCookies: { enabled: false },
@@ -97,6 +110,12 @@ export const auth: ReturnType<typeof betterAuth> = betterAuth({
   databaseHooks: {
     user: {
       create: {
+        // Accounts signing up with an email listed in SUPER_ADMIN_EMAILS become platform super admins
+        before: async (user) => {
+          if (!isConfiguredSuperAdminEmail(user.email)) return;
+
+          return { data: { ...user, role: PLATFORM_ROLE.SUPER_ADMIN } };
+        },
         after: async (user) => {
           console.log('[auth] databaseHooks.user.create.after: running', { userId: user.id });
           await createProfileHook(user);

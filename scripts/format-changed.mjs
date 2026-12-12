@@ -1,5 +1,11 @@
 import { lstatSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+
+const require = createRequire(import.meta.url);
+const prettierPackageJsonPath = require.resolve('prettier/package.json');
+const prettierBinPath = join(dirname(prettierPackageJsonPath), require(prettierPackageJsonPath).bin);
 
 const prettierMode = process.argv.includes('--check') ? '--check' : '--write';
 const stagedOnly = process.argv.includes('--staged');
@@ -52,7 +58,8 @@ function runPrettier(filePaths) {
 
   for (let index = 0; index < filePaths.length; index += chunkSize) {
     const chunk = filePaths.slice(index, index + chunkSize);
-    const result = spawnSync('prettier', [prettierMode, '--ignore-unknown', ...chunk], {
+    // Run Prettier's JS entry with Node directly: spawning the bare `prettier` bin fails on Windows (`prettier.cmd`)
+    const result = spawnSync(process.execPath, [prettierBinPath, prettierMode, '--ignore-unknown', ...chunk], {
       cwd: process.cwd(),
       stdio: 'inherit'
     });

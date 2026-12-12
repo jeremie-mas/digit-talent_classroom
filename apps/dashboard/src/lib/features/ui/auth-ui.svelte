@@ -4,14 +4,10 @@
   import * as Avatar from '@cio/ui/base/avatar';
   import { t } from '$lib/utils/functions/translations';
   import { currentOrg } from '$lib/utils/store/org';
-  import { GoogleIconColored } from '$features/ui/icons';
-  import { authClient } from '$lib/utils/services/auth/client';
-  import { snackbar } from '$features/ui/snackbar/store';
   import * as Card from '@cio/ui/base/card';
   import { Button } from '@cio/ui/base/button';
   import { Separator } from '@cio/ui/base/separator';
   import { preventDefault } from '$lib/utils/functions/svelte';
-  import { ROUTE } from '$lib/utils/constants/routes';
   import { DotPattern } from '@cio/ui/custom/animation/dot-pattern';
 
   interface Props {
@@ -19,8 +15,8 @@
     showOnlyContent?: boolean;
     isLoading?: boolean;
     showLogo?: boolean;
-    hideGoogleAuth?: boolean;
-    redirectPathname?: string;
+    /** Overrides the default card title ("Welcome back" / "Create an account") */
+    title?: string;
     handleSubmit?: () => void;
     children?: Snippet;
     getPasswordAuthAlternative?: Snippet;
@@ -31,41 +27,11 @@
     showOnlyContent = false,
     isLoading = false,
     showLogo = false,
-    hideGoogleAuth = false,
-    redirectPathname = '',
+    title,
     handleSubmit = () => {},
     children,
     getPasswordAuthAlternative
   }: Props = $props();
-
-  async function signInWithGoogle() {
-    if (isLoading) {
-      return;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    console.log({ params });
-    // const redirectTo = `https://app.classroomio.com?forwardTo=${
-    //   window.location.origin + params.get('redirect')
-    // }`;
-    const pathname = redirectPathname || params.get('redirect') || '';
-    const redirectTo = `${window.location.origin + pathname}`;
-    const errorCallbackURL = `${window.location.origin + ROUTE.AUTH_FAILED}`;
-
-    try {
-      const result = await authClient.signIn.social({
-        provider: 'google',
-        callbackURL: redirectTo,
-        errorCallbackURL: errorCallbackURL
-      });
-
-      if (result?.error) {
-        snackbar.error('snackbar.social_auth_not_enabled');
-      }
-    } catch (error) {
-      console.log('catch error', error);
-    }
-  }
 
   const authBackgroundUrl = $derived($currentOrg.customization.auth?.backgroundImage?.trim() ?? '');
 </script>
@@ -93,7 +59,7 @@
         {#if !showOnlyContent}
           <a href="/">
             <Card.Title class="ui:text-2xl font-normal!">
-              {isLogin ? $t('login.welcome') : $t('login.create_account')}
+              {title ?? (isLogin ? $t('login.welcome') : $t('login.create_account'))}
             </Card.Title>
           </a>
           {#if isLogin}
@@ -108,23 +74,14 @@
         {@render children?.()}
       </form>
 
-      {#if !showOnlyContent && !hideGoogleAuth}
+      {#if !showOnlyContent && getPasswordAuthAlternative}
         <div class="mt-6 flex flex-col gap-6">
           <div class="relative flex items-center justify-center">
             <Separator />
             <span class="ui:bg-card ui:text-muted-foreground absolute px-2 text-sm"> Or continue With </span>
           </div>
 
-          {#if getPasswordAuthAlternative}
-            {@render getPasswordAuthAlternative()}
-          {:else}
-            <Button variant="outline" onclick={signInWithGoogle} disabled={isLoading} class="w-full">
-              <GoogleIconColored />
-              <span>
-                {isLogin ? $t('login.login_with_google') : $t('login.signup_with_google')}
-              </span>
-            </Button>
-          {/if}
+          {@render getPasswordAuthAlternative()}
         </div>
       {/if}
     </Card.Content>
@@ -132,8 +89,10 @@
       <Card.Footer class="flex-col gap-2 border-t pt-6">
         <p class="text-muted-foreground text-center text-sm">
           {#if isLogin}
-            {$t('login.not_registered_yet')}
-            <a class="text-primary hover:underline" href="/signup{page.url.search}">{$t('login.signup')}</a>
+            {$t('login.no_access_yet')}
+            <a class="text-primary hover:underline" href="/request-access{page.url.search}"
+              >{$t('login.request_access')}</a
+            >
           {:else}
             {$t('login.already_have_account')}
             <a class="text-primary hover:underline" href="/login{page.url.search}">{$t('login.login')}</a>

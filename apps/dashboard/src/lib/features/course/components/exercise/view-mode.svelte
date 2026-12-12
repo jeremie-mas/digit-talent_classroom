@@ -81,6 +81,19 @@
   const sectionFallbackTitle = $derived($t('course.navItem.lessons.exercises.all_exercises.section.fallback_title'));
 
   const submissionList = $derived(Array.isArray(mySubmissions) ? mySubmissions : []);
+  const questionExplanations = $derived(
+    [...$questionnaire.questions]
+      .filter((question) => !question.deletedAt)
+      .sort((leftQuestion, rightQuestion) => leftQuestion.order - rightQuestion.order)
+      .map((question, index) => {
+        const explanation = question.settings?.explanation;
+        return {
+          index: index + 1,
+          explanation: typeof explanation === 'string' ? explanation.trim() : ''
+        };
+      })
+      .filter((question) => question.explanation.length > 0)
+  );
 
   function handleStart() {
     questionnaireMetaData.update((m) => ({
@@ -892,6 +905,20 @@
       grades={$questionnaireMetaData.grades}
       disableGrading={true}
     />
+
+    {#if questionExplanations.length > 0}
+      <div class="mt-6 space-y-3">
+        {#each questionExplanations as questionExplanation}
+          <Alert.Callout
+            variant="information"
+            title={$t('course.navItem.lessons.exercises.all_exercises.explanation_title', {
+              question: questionExplanation.index
+            })}
+            description={questionExplanation.explanation}
+          />
+        {/each}
+      </div>
+    {/if}
 
     <RoleBasedSecurity allowedRoles={[3]}>
       {#if $questionnaire.allowMultipleAttempts}

@@ -17,6 +17,7 @@
   import ShieldIcon from '@lucide/svelte/icons/shield';
   import { buildSsoRedirectUrl, createSsoEmailChecker, type SsoAuthState } from '$features/auth/utils/auth-sso';
   import { authSsoStore, ensureSsoInfoLoaded } from '$features/auth/utils/auth-sso-store';
+  import { markJustSignedIn } from '$features/auth/utils/post-login';
 
   const emailFromUrl = page.url.searchParams.get('email') ?? '';
   const isEmailPrefilled = !!emailFromUrl;
@@ -30,8 +31,6 @@
   let discoveryState = $state<SsoAuthState | null>(null);
 
   const redirectUrl = $derived(page.url.searchParams.get('redirect'));
-
-  const hideGoogleAuth = $derived(!!($globalStore.isOrgSite && $currentOrg.disableGoogleAuth));
 
   const ssoState = $derived(discoveryState ?? $authSsoStore.ssoState);
   const orgSupportsSso = $derived($authSsoStore.orgSupportsSso);
@@ -106,6 +105,9 @@
               });
             }
 
+            // Lets the app send the user to their role's home (dashboard or LMS) instead of the public landing page
+            markJustSignedIn();
+
             const redirect = redirectUrl || '/';
             window.location.href = redirect.startsWith('/') ? redirect : `/?redirect=${encodeURIComponent(redirect)}`;
           }
@@ -150,7 +152,6 @@
   isLogin={true}
   {handleSubmit}
   isLoading={loading}
-  {hideGoogleAuth}
   getPasswordAuthAlternative={ssoState.available ? getPasswordAuthAlternative : undefined}
 >
   <div class="ui:flex ui:flex-col ui:gap-6">

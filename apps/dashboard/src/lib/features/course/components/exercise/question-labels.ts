@@ -3,10 +3,6 @@ import { t } from '$lib/utils/functions/translations';
 
 /**
  * Returns translated labels for ExerciseQuestion UI components.
- *
- * Note: The same label keys exist in packages/storybook/src/molecules/exercise-question/question-labels.ts
- * with hardcoded English values for Storybook demos. When adding or changing labels for a question type,
- * update both files to keep them in sync.
  */
 export function getExerciseQuestionLabels(): ExerciseQuestionLabels {
   return {

@@ -4,7 +4,9 @@
   import { Empty } from '@cio/ui/custom/empty';
   import { GoalIcon } from '@cio/ui/custom/moving-icons';
   import Plus from '@lucide/svelte/icons/plus';
+  import Target from '@lucide/svelte/icons/target';
   import { t } from '$lib/utils/functions/translations';
+  import { currentOrgPath } from '$lib/utils/store/org';
   import { cohortApi } from '$features/cohort/api';
   import { CohortsPage } from '$features/cohort/pages';
   import type { Cohort } from '$features/cohort/utils/types';
@@ -106,6 +108,10 @@
       </Page.Subtitle>
     </Page.HeaderContent>
     <Page.Action>
+      <Button variant="outline" href={`${$currentOrgPath}/teams-overview`}>
+        <Target size={16} />
+        {$t('cohorts.goals.heading')}
+      </Button>
       <Button onclick={() => (showCreateModal = true)}>
         <Plus size={16} />
         {$t('cohorts.create') || 'New Cohort'}

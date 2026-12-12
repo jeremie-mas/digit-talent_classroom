@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { resolve } from '$app/paths';
 
   import { appInitApi } from '$features/app/init.svelte';
   import { Spinner } from '@cio/ui/base/spinner';
@@ -8,66 +7,28 @@
   import FrownIcon from '@lucide/svelte/icons/frown';
   import { Empty } from '@cio/ui/custom/empty';
   import { SimpleLogoNav } from '@cio/ui/custom/simple-logo-nav';
-  import { buildOrgLandingPageProps, normalizeLandingPageSettings } from '$features/org/utils/landing-page';
-  import { basePath } from '$lib/utils/store/app';
-  import { t } from '$lib/utils/functions/translations';
-  import { user } from '$lib/utils/store/user';
 
   let { data } = $props();
 
   const hasSetupError = $derived(!appInitApi.loading && !!appInitApi.error);
 
-  const pageTitle = $derived(
-    data.isOrgSite && data.org
-      ? data.org.name
-      : 'Digit Talent - One Platform for Customer, Partner, and Employee Training'
-  );
-
-  const authAction = $derived(
-    $user.isLoggedIn
-      ? {
-          label: t.get($basePath === '/lms' || $basePath === '#' ? 'navigation.goto_lms' : 'navigation.goto_dashboard'),
-          href: resolve($basePath !== '#' ? $basePath : '/lms', {})
-        }
-      : {
-          label: t.get('navigation.login'),
-          href: '/login'
-        }
-  );
-
-  const landingPageProps = $derived.by(() => {
-    if (!data.isOrgSite || !data.org) return null;
-
-    return buildOrgLandingPageProps(
-      data.org,
-      normalizeLandingPageSettings(data.org.landingpage),
-      data.courses,
-      data.hasMoreCourses,
-      authAction
-    );
-  });
-
+  // Signed-in users only (signed-out visitors are redirected to /login by the server load):
+  // the app setup routes them to their dashboard, LMS or super admin console
   onMount(() => {
-    if (!data.isOrgSite || !data.org) {
-      if (!appInitApi.loading) {
-        appInitApi.setupApp(data.locals, {
-          isOrgSite: data.isOrgSite,
-          orgSiteName: data.orgSiteName
-        });
-      }
+    if (!appInitApi.loading) {
+      appInitApi.setupApp(data.locals, {
+        isOrgSite: data.isOrgSite,
+        orgSiteName: data.orgSiteName
+      });
     }
   });
 </script>
 
 <svelte:head>
-  <title>{pageTitle}</title>
+  <title>Digit Talent</title>
 </svelte:head>
 
-{#if data.isOrgSite && data.org}
-  {#if data.ThemeComponent && landingPageProps}
-    <svelte:component this={data.ThemeComponent} {...landingPageProps} />
-  {/if}
-{:else if hasSetupError}
+{#if hasSetupError}
   <Empty
     title="Something Went Wrong"
     description="We encountered an unexpected error. Please reload the page or contact us for support."

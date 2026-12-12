@@ -1,11 +1,11 @@
-import { classroomio, type InferResponseType } from '$lib/utils/services/api';
+import { digitTalent, type InferResponseType } from '$lib/utils/services/api';
 
-export type ListAutomationKeysRequest = (typeof classroomio.organization)['automation']['keys']['$get'];
-export type GetAutomationUsageRequest = (typeof classroomio.organization)['automation']['usage']['$get'];
-export type CreateAutomationKeyRequest = (typeof classroomio.organization)['automation']['keys']['$post'];
-export type RevokeAutomationKeyRequest = (typeof classroomio.organization)['automation']['keys'][':keyId']['$delete'];
+export type ListAutomationKeysRequest = (typeof digitTalent.organization)['automation']['keys']['$get'];
+export type GetAutomationUsageRequest = (typeof digitTalent.organization)['automation']['usage']['$get'];
+export type CreateAutomationKeyRequest = (typeof digitTalent.organization)['automation']['keys']['$post'];
+export type RevokeAutomationKeyRequest = (typeof digitTalent.organization)['automation']['keys'][':keyId']['$delete'];
 export type RotateAutomationKeyRequest =
-  (typeof classroomio.organization)['automation']['keys'][':keyId']['rotate']['$post'];
+  (typeof digitTalent.organization)['automation']['keys'][':keyId']['rotate']['$post'];
 
 export type ListAutomationKeysSuccess = Extract<InferResponseType<ListAutomationKeysRequest>, { success: true }>;
 export type GetAutomationUsageSuccess = Extract<InferResponseType<GetAutomationUsageRequest>, { success: true }>;

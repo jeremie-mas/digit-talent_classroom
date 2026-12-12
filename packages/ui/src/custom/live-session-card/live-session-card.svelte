@@ -125,7 +125,7 @@
       'VERSION:2.0',
       'PRODID:-//Digit Talent//Live Session//EN',
       'BEGIN:VEVENT',
-      `UID:session-${startMs}@classroomio`,
+      `UID:session-${startMs}@digit-talent`,
       `DTSTAMP:${toIcsUtc(now)}`,
       `DTSTART:${toIcsUtc(startMs)}`,
       `DTEND:${toIcsUtc(endMs)}`,
