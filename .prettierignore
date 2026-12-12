@@ -7,7 +7,6 @@ supabase
 static
 dist
 docker
-packages/storybook/storybook-static
 
 apps/api/static
 

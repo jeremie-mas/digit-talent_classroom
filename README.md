@@ -86,15 +86,13 @@ apps/
   dashboard/      SvelteKit LMS — admin dashboard + student app            → :5173
   jobs/           BullMQ background workers (media, emails, notifications)
   embeds/         Embeddable widgets (course catalog, question-type picker)
-  tenant-router/  Cloudflare Worker routing tenant subdomains / custom domains
 packages/
   db/             Drizzle schema, migrations, queries, seed
   core/ utils/    Shared config, env access, validation schemas
   ui/             Svelte component library (Tailwind, `ui:` prefix)
   email/ jobs/    Email templates, job queue definitions
-  ai-assistant/ analytics/ certificates/ question-types/ mcp/ storybook/ tsconfig/
+  ai-assistant/ analytics/ certificates/ question-types/ mcp/ tsconfig/
 docker/           Dockerfiles + self-hosting guide
-prd/              Product specs
 scripts/          Repo tooling (bootstrap, formatting, postinstall)
 ```
 
@@ -162,7 +160,6 @@ For a server deployment, see [`docker/docs/SELF_HOST.md`](docker/docs/SELF_HOST.
 
 When cutting releases for hosted assets or the npm MCP package, run:
 
-- **Storybook** — `pnpm --filter @cio/storybook storybook:publish`
 - **Course widget embed** — `pnpm --filter @cio/embeds embeds:publish`
 - **Question type picker** — `pnpm --filter @cio/embeds embeds:publish` (same script builds and uploads both embeds)
 - **MCP (`@digit-talent/mcp`)** — bump the version in `packages/mcp/package.json`, then `pnpm mcp:build` and `pnpm --filter @digit-talent/mcp publish`

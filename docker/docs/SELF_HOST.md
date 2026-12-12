@@ -9,67 +9,25 @@
 
 ```bash
 git clone https://github.com/jeremie-mas/digit-talent_classroom.git
-cd digit-talent
-cp .env.example .env
-# Edit .env — set your dashboard domain and secrets
-./run-docker-full-stack.sh
+cd digit-talent_classroom
+pnpm install
+pnpm docker
 ```
 
-The script builds and starts: **postgres**, **redis**, **minio** (object storage), **api** (`localhost:3081`), **dashboard** (`localhost:3082`), and the **jobs** worker (background processing). Database schema setup runs automatically inside the `api` container on startup (see [`docker/entrypoint-api.sh`](../entrypoint-api.sh); skip with `SKIP_DB_SETUP=true`).
+`pnpm docker` creates `.env` from `.env.example` if it is missing, then builds and starts: **postgres**, **redis**, **minio** (object storage), **api** (`localhost:3081`), **dashboard** (`localhost:3082`), and the **jobs** worker (background processing). Database schema setup runs automatically inside the `api` container on startup (see [`docker/entrypoint-api.sh`](../entrypoint-api.sh); skip with `SKIP_DB_SETUP=true`).
 
 It auto-generates secure values for `PRIVATE_SERVER_KEY` and `BETTER_AUTH_SECRET` when they are missing or left at placeholders, and randomizes MinIO credentials on first provision.
 
 > **The jobs worker is required, not optional.** Without it, video processing, captions/transcription, AI course generation, and most emails are enqueued in Redis but never run — uploads stay stuck "processing" with no error. See [Background Jobs Worker](#background-jobs-worker) below.
 
-## Run from Pre-built Images (no build)
+## Upgrades
 
-The Quick Start builds images from source — that needs the full repo and ~8 GB RAM for the
-dashboard build. Most self-hosters should instead **pull** the published `digit-talent/{api,dashboard,jobs}`
-images. You only need [`docker-compose.images.yaml`](../../docker-compose.images.yaml) and a `.env`:
-
-```bash
-# 1. Get just the compose file + env template (no full clone required)
-curl -O https://raw.githubusercontent.com/digit-talent/digit-talent/main/docker-compose.images.yaml
-curl -o .env https://raw.githubusercontent.com/digit-talent/digit-talent/main/.env.example
-# 2. Edit .env — set CIO_VERSION (pin a release!), DASHBOARD_ORIGIN, secrets, SMTP
-# 3. Pull and start
-CIO_VERSION=1.4.2 docker compose -f docker-compose.images.yaml --env-file .env pull
-CIO_VERSION=1.4.2 docker compose -f docker-compose.images.yaml --env-file .env up -d
-```
-
-From a full clone you can also use the helper: `./run-docker-full-stack.sh --images`.
-
-> Secrets aren't auto-generated in this path (the helper script does that). Set `BETTER_AUTH_SECRET`
-> and `PRIVATE_SERVER_KEY` to strong random values yourself.
-
-## Versioning & Upgrades
-
-Published images use a **rolling `latest` + pinned releases** tag policy:
-
-| Tag | Meaning | Use it for |
-|-----|---------|-----------|
-| `1.4.2` (exact) | An immutable, smoke-tested release | **Production — always pin this** |
-| `1.4`, `1` | Latest patch/minor of that line | Tracking a line |
-| `latest` | The freshest `main` build (rolling; may include unreleased code) | Trying the newest code |
-
-`latest` moves on **every merge to `main`**, so it can change under you. **Pin `CIO_VERSION` to an
-exact version in production** so a merge can't break you unattended.
-
-```bash
-# Upgrade: bump the version, pull, recreate
-CIO_VERSION=1.5.0 docker compose -f docker-compose.images.yaml --env-file .env pull
-CIO_VERSION=1.5.0 docker compose -f docker-compose.images.yaml --env-file .env up -d
-
-# Rollback: set CIO_VERSION back to the previous release and repeat
-```
+Pull the new code and run `pnpm docker` again to rebuild the images.
 
 Schema migrations run automatically on `api` startup (`db:setup`), so upgrades need no manual DB
 step. If a release consolidates ("squashes") older migrations, the startup baseline detects an
 existing instance and adopts the new baseline as already-applied — your database is upgraded in
 place without re-running schema that already exists.
-
-(Maintainers: every published image is boot-smoke-tested in CI before it ships — see
-[`PUBLISHING_IMAGES.md`](PUBLISHING_IMAGES.md).)
 
 ## Environment Variables
 
@@ -83,7 +41,7 @@ Key points:
 - **Direct API access (optional):** Set `PUBLIC_SERVER_URL` and `TRUSTED_ORIGINS` only if browsers or third-party clients need to call the API origin directly.
 - **CSP (runtime):** `ALLOWED_EXTERNAL_DOMAINS` (overrides all) or per-directive: `CSP_SCRIPT_SRC_DOMAINS`, `CSP_STYLE_SRC_DOMAINS`, `CSP_CONNECT_SRC_DOMAINS`, `CSP_FRAME_SRC_DOMAINS`, `CSP_FONT_SRC_DOMAINS`, `CSP_MEDIA_SRC_DOMAINS`. These are read at container startup — no image rebuild needed. The API does not need to be added for normal dashboard calls.
 - **Auth cookies:** No cookie-domain env is needed. The dashboard proxy makes auth first-party and Better Auth sets host-only dashboard cookies.
-- **Auto-generated:** `PRIVATE_SERVER_KEY`, `BETTER_AUTH_SECRET` (by `./run-docker-full-stack.sh`). A strong value you set yourself is never overwritten.
+- **Auto-generated:** `PRIVATE_SERVER_KEY`, `BETTER_AUTH_SECRET` (by `pnpm docker`). A strong value you set yourself is never overwritten.
 - **Auto-configured:** All `MINIO_*` / `OBJECT_STORAGE_*` vars (by the startup script, with randomized MinIO credentials).
 - **Email (effectively required):** SMTP (or Zoho). See [Email](#email) — without it, signup verification, password reset, and invites do not send.
 - **Optional:** Google OAuth, Unsplash, `LICENSE_KEY` (enterprise).
@@ -118,9 +76,8 @@ dc = docker compose --env-file .env -p digit-talent -f docker-compose.yaml
 
 | Task | Command |
 |------|---------|
-| Full stack (pulls pre-built images, with MinIO) | `./run-docker-full-stack.sh` |
-| Build from source instead of pulling | `./run-docker-full-stack.sh --build` |
-| Exclude MinIO | `./run-docker-full-stack.sh --no-minio` |
+| Full stack (build from source, with MinIO) | `pnpm docker` |
+| Stop the full stack | `pnpm docker:down` |
 | API-only smoke test | `dc up --build -d postgres redis api` |
 | Service status | `dc ps` |
 | Stream logs | `dc logs -f api dashboard` |
@@ -245,9 +202,8 @@ run setup once out-of-band. The worker queues can also be scaled independently b
 
 ## HLS Video Playback
 
-Signed HLS playback (`HLS_SIGNING_SECRET`) is validated by the `tenant-router` Cloudflare Worker,
-which is **not** part of this compose stack. Self-hosted deployments serve media via the object
-storage public URL above; signed-HLS delivery is out of scope for the compose setup.
+HLS segments are streamed by the API's `/hls/*` route (reached through the dashboard's `/proxy`),
+which checks the signed `cio_hls` playback cookie (`HLS_SIGNING_SECRET`) before reading from object storage.
 
 ## Rebuild After Code Changes
 
@@ -261,7 +217,7 @@ docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --bu
 docker compose --env-file .env -p digit-talent -f docker-compose.yaml up -d --build api dashboard
 
 # Full stack
-./run-docker-full-stack.sh
+pnpm docker
 ```
 
 ## Troubleshooting
@@ -278,7 +234,7 @@ docker container prune -f      # free stopped containers
 
 > **Warning:** `docker volume prune` removes volumes not used by any container. If run after `docker compose ... down`, it deletes `postgres-data`, `redis-data`, and `minio-data`. Use only the prunes above to free space safely.
 
-Then restart: `./run-docker-full-stack.sh`
+Then restart: `pnpm docker`
 
 ### "The database system is in recovery mode" (57P03)
 
@@ -305,5 +261,4 @@ lsof -nP -iTCP:3082 -sTCP:LISTEN
 
 ## Related
 
-- [Self-hosting docs](https://digit-talent.com/docs/self-hosted/docker) — published guide with Docker, Railway, and Coolify instructions
-- [`docker/docs/PUBLISHING_IMAGES.md`](PUBLISHING_IMAGES.md) — publishing Docker images to Docker Hub
+- [`render.yaml`](../../render.yaml) — Render Blueprint (API, dashboard, workers, Postgres, Redis)

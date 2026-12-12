@@ -15,7 +15,7 @@ How `/hls/*` resolves depends on the environment:
 
 |                         | URL the browser hits                           | Who serves the bytes                                                                                                                       |
 | ----------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Cloud production        | `https://<tenant-host>/hls/...`                | Cloudflare Worker (`apps/tenant-router`) — intercepts the path and streams directly from an R2 binding. Render is never in the bytestream. |
+| Production (Render)     | `https://<dashboard-host>/proxy/hls/...`       | Dashboard proxy → Hono streaming route on the API — signed `cio_hls` cookie, then `getS3Client().send(GetObjectCommand)`.                  |
 | Local dev / self-hosted | `${PUBLIC_SERVER_URL}/hls/...` (direct to API) | Hono streaming route on the API — session-auth, then `getS3Client().send(GetObjectCommand)`.                                               |
 
 **Self-hosted (`PUBLIC_IS_SELFHOSTED=true`) skips HLS entirely** and falls
@@ -43,7 +43,6 @@ REDIS_URL=redis://localhost:6379
 # Only required when you want to exercise the production cookie-mint path
 # (`POST /organization/assets/:assetId/hls/cookie`). Locally the Hono /hls/*
 # route uses session auth, so most of the time you can leave this unset.
-# Same value must also be set as a Cloudflare secret on tenant-router for prod.
 HLS_SIGNING_SECRET=…
 ```
 
@@ -69,8 +68,8 @@ segments arrive under `videos/{assetId}/hls/…` in R2 and an `assets` row with
 
 ### Production setup (one-time)
 
-For Cloud deployment, generate the HMAC signing key the Worker uses to verify
-playback cookies and set it on both sides:
+For production, generate the HMAC signing key the API uses to sign and verify
+playback cookies:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
@@ -79,10 +78,6 @@ node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 ```bash
 # On Render (apps/api service env):
 HLS_SIGNING_SECRET=<paste>
-
-# On Cloudflare (apps/tenant-router):
-pnpm --filter @cio/tenant-router exec wrangler secret put HLS_SIGNING_SECRET
-# paste the same value when prompted
 ```
 
 ## Debugging Fly.io
